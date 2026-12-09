@@ -1,0 +1,650 @@
+{
+ "defis": {
+  "684": {
+   "n": "Conquête du repaire",
+   "d": "Vaincre la version classique de niveau 60 d'Onyxia."
+  },
+  "61499": {
+   "n": "Guerrier novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "61500": {
+   "n": "Guerrier expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "61501": {
+   "n": "Guerrier expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "61502": {
+   "n": "Druide novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un druide ou une druidesse."
+  },
+  "61503": {
+   "n": "Druide expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un druide ou une druidesse."
+  },
+  "61504": {
+   "n": "Druide expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un druide ou une druidesse."
+  },
+  "61989": {
+   "n": "Chasseur novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "61992": {
+   "n": "Chasseur expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "61993": {
+   "n": "Maître chasseur",
+   "d": "Atteindre le niveau 60 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "61994": {
+   "n": "Mage novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un ou une mage."
+  },
+  "61995": {
+   "n": "Mage expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un ou une mage."
+  },
+  "61996": {
+   "n": "Maître mage",
+   "d": "Atteindre le niveau 60 pour la première fois avec un ou une mage."
+  },
+  "61997": {
+   "n": "Paladin novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un paladin ou une paladine."
+  },
+  "61998": {
+   "n": "Paladin expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un paladin ou une paladine."
+  },
+  "61999": {
+   "n": "Maître paladin",
+   "d": "Atteindre le niveau 60 pour la première fois avec un paladin ou une paladine."
+  },
+  "62000": {
+   "n": "Prêtre novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "62001": {
+   "n": "Prêtre expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "62002": {
+   "n": "Prêtre expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "62003": {
+   "n": "Voleur novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un voleur ou une voleuse."
+  },
+  "62004": {
+   "n": "Voleur expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un voleur ou une voleuse."
+  },
+  "62005": {
+   "n": "Voleur expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un voleur ou une voleuse."
+  },
+  "62006": {
+   "n": "Chaman novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un chaman ou une chamane."
+  },
+  "62007": {
+   "n": "Chaman expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un chaman ou une chamane."
+  },
+  "62008": {
+   "n": "Chaman expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un chaman ou une chamane."
+  },
+  "62009": {
+   "n": "Démoniste novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un ou une démoniste."
+  },
+  "62010": {
+   "n": "Démoniste expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un ou une démoniste."
+  },
+  "62011": {
+   "n": "Démoniste expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un ou une démoniste."
+  },
+  "62012": {
+   "n": "Alchimiste (compagnon)",
+   "d": "Atteindre 150 points de compétence en alchimie pour la première fois."
+  },
+  "62013": {
+   "n": "Alchimiste (expert)",
+   "d": "Atteindre 225 points de compétence en alchimie pour la première fois."
+  },
+  "62014": {
+   "n": "Artisan alchimiste",
+   "d": "Atteindre 300 points de compétence en alchimie pour la première fois."
+  },
+  "62015": {
+   "n": "Forgeron (compagnon)",
+   "d": "Atteindre 150 points de compétence en forge pour la première fois."
+  },
+  "62016": {
+   "n": "Forgeron (expert)",
+   "d": "Atteindre 225 points de compétence en forge pour la première fois."
+  },
+  "62017": {
+   "n": "Artisan forgeron",
+   "d": "Atteindre 300 points de compétence en forge pour la première fois."
+  },
+  "62018": {
+   "n": "Enchanteur (compagnon)",
+   "d": "Atteindre 150 points de compétence en enchantement pour la première fois."
+  },
+  "62019": {
+   "n": "Enchanteur (expert)",
+   "d": "Atteindre 225 points de compétence en enchantement pour la première fois."
+  },
+  "62020": {
+   "n": "Artisan enchanteur",
+   "d": "Atteindre 300 points de compétence en enchantement pour la première fois."
+  },
+  "62021": {
+   "n": "Ingénieur (compagnon)",
+   "d": "Atteindre 150 points de compétence en ingénierie pour la première fois."
+  },
+  "62022": {
+   "n": "Ingénieur (expert)",
+   "d": "Atteindre 225 points de compétence en ingénierie pour la première fois."
+  },
+  "62023": {
+   "n": "Artisan ingénieur",
+   "d": "Atteindre 300 points de compétence en ingénierie pour la première fois."
+  },
+  "62024": {
+   "n": "Travailleur du cuir (compagnon)",
+   "d": "Atteindre 150 points de compétence en travail du cuir pour la première fois."
+  },
+  "62025": {
+   "n": "Travailleur du cuir (expert)",
+   "d": "Atteindre 225 points de compétence en travail du cuir pour la première fois."
+  },
+  "62026": {
+   "n": "Artisan travailleur du cuir",
+   "d": "Atteindre 300 points de compétence en travail du cuir pour la première fois."
+  },
+  "62028": {
+   "n": "Tailleur (compagnon)",
+   "d": "Atteindre 150 points de compétence en couture pour la première fois."
+  },
+  "62029": {
+   "n": "Tailleur (expert)",
+   "d": "Atteindre 225 points de compétence en couture pour la première fois."
+  },
+  "62030": {
+   "n": "Artisan tailleur",
+   "d": "Atteindre 300 points de compétence en couture pour la première fois."
+  },
+  "62031": {
+   "n": "Spéléologue novice",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "62032": {
+   "n": "Spéléologue expérimenté",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "62033": {
+   "n": "Spéléologue expert",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "62034": {
+   "n": "Conquête de la nature sauvage",
+   "d": "Vaincre les boss suivants au sommet d’Hyjal."
+  },
+  "62035": {
+   "n": "Conquête des profondeurs",
+   "d": "Vaincre les boss suivants dans les profondeurs des Saisons."
+  },
+  "62041": {
+   "n": "Rang 3",
+   "d": "Atteindre le rang de sergent dans le système d’honneur JcJ."
+  },
+  "62042": {
+   "n": "Rang 7",
+   "d": "Atteindre le rang de chevalier-lieutenant ou de garde de sang dans le système d’honneur JcJ."
+  },
+  "62043": {
+   "n": "Rang 10",
+   "d": "Atteindre le rang de lieutenant-commandant ou de champion dans le système d’honneur JcJ."
+  },
+  "62044": {
+   "n": "Rang 13",
+   "d": "Atteindre le rang de grand maréchal ou de seigneur de guerre dans le système d’honneur JcJ."
+  },
+  "62045": {
+   "n": "Rang 14",
+   "d": "Atteindre le rang de connétable ou de grand seigneur de guerre dans le système d’honneur JcJ."
+  },
+  "62046": {
+   "n": "Maîtrise de la vallée d’Alterac",
+   "d": "Être exalté auprès du clan Loup-de-givre ou de la garde Foudrepique."
+  },
+  "62047": {
+   "n": "Maîtrise du bassin Arathi",
+   "d": "Être exalté auprès des Profanateurs ou de la ligue d’Arathor."
+  },
+  "62048": {
+   "n": "Maîtrise du goulet des Chanteguerres",
+   "d": "Être exalté auprès des voltigeurs Chanteguerre ou des sentinelles d’Aile-argent."
+  },
+  "62049": {
+   "n": "Maîtrise des îles des Sombrelances",
+   "d": "Être exalté auprès des chevaucheurs sombrelances ou de la troupe d’intervention de Theramore."
+  },
+  "62054": {
+   "n": "Seigneur Valthalak tué",
+   "d": "Terminer la suite de quêtes qui commence par Une proposition sérieuse et finit par Garder le meilleur pour la fin."
+  },
+  "62382": {
+   "n": "Exploration",
+   "d": "Accomplir le haut fait Exploration d’Azeroth avec un personnage."
+  },
+  "63340": {
+   "n": "Champ d’honneur : semaine 4",
+   "d": "Terminer la 4e semaine du périple du champ d’honneur."
+  },
+  "63341": {
+   "n": "Champ d’honneur : semaine 7",
+   "d": "Terminer la 7e semaine du périple du champ d’honneur."
+  },
+  "63342": {
+   "n": "Champ d’honneur : semaine 10",
+   "d": "Terminer la 10e semaine du périple du champ d’honneur."
+  },
+  "63969": {
+   "n": "Guerrier novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "63970": {
+   "n": "Guerrier expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "63971": {
+   "n": "Guerrier expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un guerrier ou une guerrière."
+  },
+  "63972": {
+   "n": "Druide novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un druide ou une druidesse."
+  },
+  "63973": {
+   "n": "Druide expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un druide ou une druidesse."
+  },
+  "63974": {
+   "n": "Druide expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un druide ou une druidesse."
+  },
+  "63975": {
+   "n": "Chasseur novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "63976": {
+   "n": "Chasseur expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "63977": {
+   "n": "Maître chasseur",
+   "d": "Atteindre le niveau 60 pour la première fois avec un chasseur ou une chasseresse."
+  },
+  "63978": {
+   "n": "Mage novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un ou une mage."
+  },
+  "63979": {
+   "n": "Mage expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un ou une mage."
+  },
+  "63980": {
+   "n": "Maître mage",
+   "d": "Atteindre le niveau 60 pour la première fois avec un ou une mage."
+  },
+  "63981": {
+   "n": "Paladin novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un paladin ou une paladine."
+  },
+  "63982": {
+   "n": "Paladin expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un paladin ou une paladine."
+  },
+  "63983": {
+   "n": "Maître paladin",
+   "d": "Atteindre le niveau 60 pour la première fois avec un paladin ou une paladine."
+  },
+  "63984": {
+   "n": "Prêtre novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "63985": {
+   "n": "Prêtre expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "63986": {
+   "n": "Prêtre expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un prêtre ou une prêtresse."
+  },
+  "63987": {
+   "n": "Voleur novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un voleur ou une voleuse."
+  },
+  "63988": {
+   "n": "Voleur expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un voleur ou une voleuse."
+  },
+  "63989": {
+   "n": "Voleur expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un voleur ou une voleuse."
+  },
+  "63990": {
+   "n": "Chaman novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un chaman ou une chamane."
+  },
+  "63991": {
+   "n": "Chaman expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un chaman ou une chamane."
+  },
+  "63992": {
+   "n": "Chaman expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un chaman ou une chamane."
+  },
+  "63993": {
+   "n": "Démoniste novice",
+   "d": "Atteindre le niveau 25 pour la première fois avec un ou une démoniste."
+  },
+  "63994": {
+   "n": "Démoniste expérimenté",
+   "d": "Atteindre le niveau 45 pour la première fois avec un ou une démoniste."
+  },
+  "63995": {
+   "n": "Démoniste expert",
+   "d": "Atteindre le niveau 60 pour la première fois avec un ou une démoniste."
+  },
+  "63996": {
+   "n": "Alchimiste (compagnon)",
+   "d": "Atteindre 150 points de compétence en alchimie pour la première fois."
+  },
+  "63997": {
+   "n": "Alchimiste (expert)",
+   "d": "Atteindre 225 points de compétence en alchimie pour la première fois."
+  },
+  "63998": {
+   "n": "Artisan alchimiste",
+   "d": "Atteindre 300 points de compétence en alchimie pour la première fois."
+  },
+  "63999": {
+   "n": "Forgeron (compagnon)",
+   "d": "Atteindre 150 points de compétence en forge pour la première fois."
+  },
+  "64000": {
+   "n": "Forgeron (expert)",
+   "d": "Atteindre 225 points de compétence en forge pour la première fois."
+  },
+  "64001": {
+   "n": "Artisan forgeron",
+   "d": "Atteindre 300 points de compétence en forge pour la première fois."
+  },
+  "64002": {
+   "n": "Enchanteur (compagnon)",
+   "d": "Atteindre 150 points de compétence en enchantement pour la première fois."
+  },
+  "64003": {
+   "n": "Enchanteur (expert)",
+   "d": "Atteindre 225 points de compétence en enchantement pour la première fois."
+  },
+  "64004": {
+   "n": "Artisan enchanteur",
+   "d": "Atteindre 300 points de compétence en enchantement pour la première fois."
+  },
+  "64005": {
+   "n": "Ingénieur (compagnon)",
+   "d": "Atteindre 150 points de compétence en ingénierie pour la première fois."
+  },
+  "64006": {
+   "n": "Ingénieur (expert)",
+   "d": "Atteindre 225 points de compétence en ingénierie pour la première fois."
+  },
+  "64007": {
+   "n": "Artisan ingénieur",
+   "d": "Atteindre 300 points de compétence en ingénierie pour la première fois."
+  },
+  "64008": {
+   "n": "Travailleur du cuir (compagnon)",
+   "d": "Atteindre 150 points de compétence en travail du cuir pour la première fois."
+  },
+  "64009": {
+   "n": "Travailleur du cuir (expert)",
+   "d": "Atteindre 225 points de compétence en travail du cuir pour la première fois."
+  },
+  "64010": {
+   "n": "Artisan travailleur du cuir",
+   "d": "Atteindre 300 points de compétence en travail du cuir pour la première fois."
+  },
+  "64011": {
+   "n": "Tailleur (compagnon)",
+   "d": "Atteindre 150 points de compétence en couture pour la première fois."
+  },
+  "64012": {
+   "n": "Tailleur (expert)",
+   "d": "Atteindre 225 points de compétence en couture pour la première fois."
+  },
+  "64013": {
+   "n": "Artisan tailleur",
+   "d": "Atteindre 300 points de compétence en couture pour la première fois."
+  },
+  "64014": {
+   "n": "Seigneur Valthalak tué",
+   "d": "Terminer la suite de quêtes qui commence par Une proposition sérieuse et finit par Garder le meilleur pour la fin."
+  },
+  "64015": {
+   "n": "Explorateur",
+   "d": "Accomplir le haut fait Exploration d’Azeroth avec un personnage."
+  },
+  "64016": {
+   "n": "Spéléologue novice",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "64017": {
+   "n": "Spéléologue expérimenté",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "64018": {
+   "n": "Spéléologue expert",
+   "d": "Terminer les donjons listés ci-dessous."
+  },
+  "64019": {
+   "n": "Conquête de la nature sauvage",
+   "d": "Vaincre les boss suivants au sommet d’Hyjal."
+  },
+  "64020": {
+   "n": "Conquête des profondeurs",
+   "d": "Vaincre les boss suivants dans les profondeurs des Saisons."
+  },
+  "64021": {
+   "n": "Rang 3",
+   "d": "Atteindre le rang de sergent dans le système d’honneur JcJ."
+  },
+  "64022": {
+   "n": "Rang 7",
+   "d": "Atteindre le rang de chevalier-lieutenant ou de garde de sang dans le système d’honneur JcJ."
+  },
+  "64023": {
+   "n": "Rang 10",
+   "d": "Atteindre le rang de lieutenant-commandant ou de champion dans le système d’honneur JcJ."
+  },
+  "64024": {
+   "n": "Rang 13",
+   "d": "Atteindre le rang de grand maréchal ou de seigneur de guerre dans le système d’honneur JcJ."
+  },
+  "64025": {
+   "n": "Rang 14",
+   "d": "Atteindre le rang de connétable ou de grand seigneur de guerre dans le système d’honneur JcJ."
+  },
+  "64026": {
+   "n": "Maîtrise de la vallée d’Alterac",
+   "d": "Être exalté auprès du clan Loup-de-givre ou de la garde Foudrepique."
+  },
+  "64027": {
+   "n": "Maîtrise du bassin Arathi",
+   "d": "Être exalté auprès des Profanateurs ou de la Ligue d’Arathor."
+  },
+  "64028": {
+   "n": "Maîtrise du goulet des Chanteguerres",
+   "d": "Être exalté auprès des voltigeurs Chanteguerre ou des sentinelles d’Aile-argent."
+  },
+  "64029": {
+   "n": "Maîtrise des îles des Sombrelances",
+   "d": "Être exalté auprès des chevaucheurs sombrelances ou de la troupe d’intervention de Theramore."
+  },
+  "64030": {
+   "n": "Conquête du repaire",
+   "d": "Vaincre Onyxia."
+  },
+  "64031": {
+   "n": "Champ d’honneur : semaine 4",
+   "d": "Terminer la 4e semaine du périple du champ d’honneur."
+  },
+  "64032": {
+   "n": "Champ d’honneur : semaine 7",
+   "d": "Terminer la 7e semaine du périple du champ d’honneur."
+  },
+  "64033": {
+   "n": "Champ d’honneur : semaine 10",
+   "d": "Terminer la 10e semaine du périple du champ d’honneur."
+  },
+  "64048": {
+   "n": "Masqué : Rang 3",
+   "d": "Atteindre le rang de sergent dans le système d’honneur JcJ."
+  },
+  "64051": {
+   "n": "Masqué : Rang 7",
+   "d": "Atteindre le rang de chevalier-lieutenant ou de garde de sang dans le système d’honneur JcJ."
+  },
+  "64052": {
+   "n": "Masqué : Rang 10",
+   "d": "Atteindre le rang de lieutenant-commandant ou de champion dans le système d’honneur JcJ."
+  },
+  "64053": {
+   "n": "Masqué : Rang 1",
+   "d": "Atteindre le rang de soldat ou d’éclaireur dans le système d’honneur JcJ."
+  },
+  "64054": {
+   "n": "Masqué : Rang 2",
+   "d": "Atteindre le rang de caporal ou de grunt dans le système d’honneur JcJ."
+  },
+  "64055": {
+   "n": "Masqué : Rang 4",
+   "d": "Atteindre le rang de sergent-chef dans le système d’honneur JcJ."
+  },
+  "64056": {
+   "n": "Masqué : Rang 5",
+   "d": "Atteindre le rang de sergent-major ou d’adjudant dans le système d’honneur JcJ."
+  },
+  "64057": {
+   "n": "Masqué : Rang 6",
+   "d": "Atteindre le rang de chevalier ou de garde de pierre dans le système d’honneur JcJ."
+  },
+  "64058": {
+   "n": "Masqué : Rang 8",
+   "d": "Atteindre le rang de chevalier-capitaine ou de légionnaire dans le système d’honneur JcJ."
+  },
+  "64059": {
+   "n": "Masqué : Rang 9",
+   "d": "Atteindre le rang de chevalier-champion ou de centurion dans le système d’honneur JcJ."
+  },
+  "64060": {
+   "n": "Masqué : Rang 11",
+   "d": "Atteindre le rang de commandant ou de lieutenant-général dans le système d’honneur JcJ."
+  },
+  "64061": {
+   "n": "Masqué : Rang 12",
+   "d": "Atteindre le rang de maréchal ou de général dans le système d’honneur JcJ."
+  },
+  "64062": {
+   "n": "Masqué : Rang 13",
+   "d": "Atteindre le rang de grand maréchal ou de seigneur de guerre dans le système d’honneur JcJ."
+  },
+  "64063": {
+   "n": "Masqué : Rang 14",
+   "d": "Atteindre le rang de connétable ou de grand seigneur de guerre dans le système d’honneur JcJ."
+  }
+ },
+ "cats": {
+  "15577": "Druide",
+  "15578": "Chasseur",
+  "15579": "Mage",
+  "15580": "Paladin",
+  "15581": "Prêtre",
+  "15582": "Voleur",
+  "15583": "Chaman",
+  "15584": "Démoniste",
+  "15585": "Guerrier",
+  "15587": "Alchimie",
+  "15588": "Forge",
+  "15589": "Enchantement",
+  "15590": "Ingénierie",
+  "15591": "Travail du cuir",
+  "15592": "Couture",
+  "15593": "Donjons",
+  "15594": "Raids",
+  "15596": "Aventure",
+  "15597": "Rangs",
+  "15598": "Réputations",
+  "15620": "Parcours de saison",
+  "15568": "Classes",
+  "15586": "Artisanat",
+  "15595": "Joueur contre Joueur"
+ },
+ "recompenses": {
+  "Holstered Replica Ironforge Air Rifle": {
+   "id": 276236,
+   "fr": "Réplique de carabine à air comprimé de Forgefer dans son étui"
+  },
+  "Spectral Bear Cub": {
+   "id": 277714,
+   "fr": "Ourson spectral"
+  },
+  "Spectral Bear Tabard": {
+   "id": 277717,
+   "fr": "Tabard d’ours spectral"
+  },
+  "Reins of the Spectral Bear": {
+   "id": 277718,
+   "fr": "Rênes d’ours spectral"
+  }
+ },
+ "parents": {
+  "15577": "15568",
+  "15578": "15568",
+  "15579": "15568",
+  "15580": "15568",
+  "15581": "15568",
+  "15582": "15568",
+  "15583": "15568",
+  "15584": "15568",
+  "15585": "15568",
+  "15587": "15586",
+  "15588": "15586",
+  "15589": "15586",
+  "15590": "15586",
+  "15591": "15586",
+  "15592": "15586",
+  "15593": "-1",
+  "15594": "-1",
+  "15596": "-1",
+  "15597": "15595",
+  "15598": "15595",
+  "15620": "15595",
+  "15568": "-1",
+  "15586": "-1",
+  "15595": "-1"
+ }
+}

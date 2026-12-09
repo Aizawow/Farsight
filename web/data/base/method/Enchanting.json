@@ -1,0 +1,351 @@
+{
+ "metier": "Enchanting",
+ "url": "https://www.method.gg/wow-forever/enchanting-in-wow-forever-1-300-leveling-guide-and-trainers",
+ "date": "2026-11-17",
+ "auteur": "Celz",
+ "date_texte": "Written by Celz - 17th November 2026",
+ "rangs": [
+  "Enchanting Rank | Skill Range | Skill Needed | Character level",
+  "Apprentice | 1–75 | 0 | 1",
+  "Journeyman | 75–150 | 50 | 10",
+  "Expert | 150–225 | 125 | 20",
+  "Artisan | 225–300 | 200 | 35"
+ ],
+ "etapes": [
+  {
+   "de": 1,
+   "a": 2,
+   "recette": "Runed Copper Rod",
+   "nb": 1,
+   "note": "Quantity: 1x; Reagents: 1 x Copper Rod 1 x Mote Of Magic",
+   "texte": "1-2 | 1x | Runed Copper Rod | 1 x Copper Rod 1 x Mote Of Magic",
+   "section": "Leveling Enchanting: 1-75"
+  },
+  {
+   "de": 2,
+   "a": 20,
+   "recette": "Enchant Bracer - Inferior Stamina",
+   "nb": 18,
+   "note": "Quantity: 18x; Reagents: 18 x Mote Of Magic",
+   "texte": "2-20 | 18x | Enchant Bracer - Inferior Stamina | 18 x Mote Of Magic",
+   "section": "Leveling Enchanting: 1-75"
+  },
+  {
+   "de": 20,
+   "a": 75,
+   "recette": "Enchant Chest - Inferior Stamina",
+   "nb": 57,
+   "note": "Quantity: ~57x; Reagents: ~57 x Strange Dust (quantity approximate on the page)",
+   "texte": "20-75 | ~57x | Enchant Chest - Inferior Stamina | ~57 x Strange Dust",
+   "section": "Leveling Enchanting: 1-75"
+  },
+  {
+   "de": 75,
+   "a": 104,
+   "recette": "Enchant Bracer - Minor Stamina",
+   "nb": 30,
+   "note": "Quantity: ~30x; Reagents: ~60 x Strange Dust (quantity approximate on the page). Before: \"Train Journeyman Enchanting to increase your skill cap to 150. This only requires a Character Level of 10.\"",
+   "texte": "75-104 | ~30x | Enchant Bracer - Minor Stamina | ~60 x Strange Dust",
+   "section": "Leveling Enchanting: 75-130"
+  },
+  {
+   "de": 104,
+   "a": 105,
+   "recette": "Runed Silver Rod",
+   "nb": 1,
+   "note": "Quantity: 1x; Reagents: 1 x Silver Rod 3 x Strange Dust 4 x Lesser Magic Essence 1 x Shadowgem",
+   "texte": "104-105 | 1x | Runed Silver Rod | 1 x Silver Rod 3 x Strange Dust 4 x Lesser Magic Essence 1 x Shadowgem",
+   "section": "Leveling Enchanting: 75-130"
+  },
+  {
+   "de": 105,
+   "a": 130,
+   "recette": "Enchant Shield - Minor Stamina",
+   "nb": 25,
+   "note": "Quantity: 25x; Reagents: 25 x Lesser Astral Essence 25 x Strange Dust",
+   "texte": "105-130 | 25x | Enchant Shield - Minor Stamina | 25 x Lesser Astral Essence 25 x Strange Dust",
+   "section": "Leveling Enchanting: 75-130"
+  },
+  {
+   "de": 130,
+   "a": 155,
+   "recette": "Enchant Bracer - Lesser Stamina",
+   "nb": 25,
+   "note": "Quantity: 25x; Reagents: 25 x Soul Dust. Before: \"Train Expert Enchanting to allow you to level up to 225. Requires Level 20.\"",
+   "texte": "130-155 | 25x | Enchant Bracer - Lesser Stamina | 25 x Soul Dust",
+   "section": "Leveling Enchanting: 130-200"
+  },
+  {
+   "de": 155,
+   "a": 156,
+   "recette": "Runed Golden Rod",
+   "nb": 1,
+   "note": "Quantity: 1x; Reagents: 1 x Golden Rod 1 x Iridescent Pearl 1 x Greater Astral Essence 1 x Soul Dust",
+   "texte": "155-156 | 1x | Runed Golden Rod | 1 x Golden Rod 1 x Iridescent Pearl 1 x Greater Astral Essence 1 x Soul Dust",
+   "section": "Leveling Enchanting: 130-200"
+  },
+  {
+   "de": 156,
+   "a": 160,
+   "recette": "Enchant Shield - Lesser Stamina",
+   "nb": 4,
+   "note": "Quantity: 4x; Reagents: 4 x Lesser Mystic Essence",
+   "texte": "156-160 | 4x | Enchant Shield - Lesser Stamina | 4 x Lesser Mystic Essence",
+   "section": "Leveling Enchanting: 130-200"
+  },
+  {
+   "de": 160,
+   "a": 180,
+   "recette": "Enchant Boots - Lesser Agility",
+   "nb": 20,
+   "note": "Quantity: 20x; Reagents: 20 x Soul Dust",
+   "texte": "160-180 | 20x | Enchant Boots - Lesser Agility | 20 x Soul Dust",
+   "section": "Leveling Enchanting: 130-200"
+  },
+  {
+   "de": 180,
+   "a": 200,
+   "recette": "Enchant Bracer - Strength",
+   "nb": 20,
+   "note": "Quantity: 20x; Reagents: 20 x Vision Dust",
+   "texte": "180-200 | 20x | Enchant Bracer - Strength | 20 x Vision Dust",
+   "section": "Leveling Enchanting: 130-200"
+  },
+  {
+   "de": 200,
+   "a": 201,
+   "recette": "Runed Truesilver Rod",
+   "nb": 1,
+   "note": "Quantity: 1x; Reagents: 1 x Truesilver Rod 1 x Black Pearl 1 x Greater Mystic Essence 1 x Vision Dust. Before: \"Before you progress further, train Artisan Enchanting from Annora in Uldaman! Requires level 35.\"",
+   "texte": "200-201 | 1x | Runed Truesilver Rod | 1 x Truesilver Rod 1 x Black Pearl 1 x Greater Mystic Essence 1 x Vision Dust",
+   "section": "Leveling Enchanting: 200-300"
+  },
+  {
+   "de": 201,
+   "a": 205,
+   "recette": "Enchant Chest - Greater Intellect",
+   "nb": 4,
+   "note": "Quantity: 4x; Reagents: 4 x Lesser Mystic Essence",
+   "texte": "201-205 | 4x | Enchant Chest - Greater Intellect | 4 x Lesser Mystic Essence",
+   "section": "Leveling Enchanting: 200-300"
+  },
+  {
+   "de": 205,
+   "a": 225,
+   "recette": "Enchant Cloak - Greater Defense",
+   "nb": 20,
+   "note": "Quantity: 20x; Reagents: 20 x Vision Dust",
+   "texte": "205-225 | 20x | Enchant Cloak - Greater Defense | 20 x Vision Dust",
+   "section": "Leveling Enchanting: 200-300"
+  },
+  {
+   "de": 225,
+   "a": 250,
+   "recette": "Enchant Gloves - Agility",
+   "nb": 35,
+   "note": "Quantity: ~35x; Reagents: ~35 x Vision Dust (quantity approximate on the page)",
+   "texte": "225-250 | ~35x | Enchant Gloves - Agility | ~35 x Vision Dust",
+   "section": "Leveling Enchanting: 200-300"
+  },
+  {
+   "de": 250,
+   "a": 270,
+   "recette": "Lesser Mana Oil",
+   "nb": 25,
+   "note": "Quantity: ~25x; Reagents: ~25 x Dream Dust ~25 x Purple Lotus ~25 x Crystal Vial (quantity approximate on the page)",
+   "texte": "250-270 | ~25x | Lesser Mana Oil | ~25 x Dream Dust ~25 x Purple Lotus ~25 x Crystal Vial",
+   "section": "Leveling Enchanting: 200-300"
+  },
+  {
+   "de": 270,
+   "a": 300,
+   "recette": "Enchant Shield - Greater Stamina",
+   "nb": 35,
+   "note": "Quantity: ~35x; Reagents: ~210 x Dream Dust (quantity approximate on the page)",
+   "texte": "270-300 | ~35x | Enchant Shield - Greater Stamina | ~210 x Dream Dust",
+   "section": "Leveling Enchanting: 200-300"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Copper Rod",
+   "nb": 1,
+   "tranche": "1-75",
+   "texte": "1x Copper Rod"
+  },
+  {
+   "objet": "Mote Of Magic",
+   "nb": 19,
+   "tranche": "1-75",
+   "texte": "19x Mote Of Magic"
+  },
+  {
+   "objet": "Strange Dust",
+   "nb": 57,
+   "tranche": "1-75",
+   "texte": "~57x Strange Dust",
+   "approx": true
+  },
+  {
+   "objet": "Strange Dust",
+   "nb": 88,
+   "tranche": "75-130",
+   "texte": "~88x Strange Dust",
+   "approx": true
+  },
+  {
+   "objet": "Silver Rod",
+   "nb": 1,
+   "tranche": "75-130",
+   "texte": "1x Silver Rod"
+  },
+  {
+   "objet": "Lesser Magic Essence",
+   "nb": 4,
+   "tranche": "75-130",
+   "texte": "4x Lesser Magic Essence"
+  },
+  {
+   "objet": "Shadowgem",
+   "nb": 1,
+   "tranche": "75-130",
+   "texte": "1x Shadowgem"
+  },
+  {
+   "objet": "Lesser Astral Essence",
+   "nb": 25,
+   "tranche": "75-130",
+   "texte": "25x Lesser Astral Essence"
+  },
+  {
+   "objet": "Soul Dust",
+   "nb": 46,
+   "tranche": "130-200",
+   "texte": "46 x Soul Dust"
+  },
+  {
+   "objet": "Golden Rod",
+   "nb": 1,
+   "tranche": "130-200",
+   "texte": "1 x Golden Rod"
+  },
+  {
+   "objet": "Iridescent Pearl",
+   "nb": 1,
+   "tranche": "130-200",
+   "texte": "1 x Iridescent Pearl"
+  },
+  {
+   "objet": "Greater Astral Essence",
+   "nb": 1,
+   "tranche": "130-200",
+   "texte": "1 x Greater Astral Essence"
+  },
+  {
+   "objet": "Lesser Mystic Essence",
+   "nb": 4,
+   "tranche": "130-200",
+   "texte": "4 x Lesser Mystic Essence"
+  },
+  {
+   "objet": "Vision Dust",
+   "nb": 20,
+   "tranche": "130-200",
+   "texte": "20 x Vision Dust"
+  },
+  {
+   "objet": "Truesilver Rod",
+   "nb": 1,
+   "tranche": "200-300",
+   "texte": "1 x Truesilver Rod"
+  },
+  {
+   "objet": "Black Pearl",
+   "nb": 1,
+   "tranche": "200-300",
+   "texte": "1 x Black Pearl"
+  },
+  {
+   "objet": "Greater Mystic Essence",
+   "nb": 1,
+   "tranche": "200-300",
+   "texte": "1 x Greater Mystic Essence"
+  },
+  {
+   "objet": "Vision Dust",
+   "nb": 56,
+   "tranche": "200-300",
+   "texte": "~56 x Vision Dust",
+   "approx": true
+  },
+  {
+   "objet": "Lesser Mystic Essence",
+   "nb": 4,
+   "tranche": "200-300",
+   "texte": "4 x Lesser Mystic Essence"
+  },
+  {
+   "objet": "Formula: Lesser Mana Oil",
+   "nb": 1,
+   "tranche": "200-300",
+   "texte": "1 x Formula: Lesser Mana Oil"
+  },
+  {
+   "objet": "Dream Dust",
+   "nb": 235,
+   "tranche": "200-300",
+   "texte": "~235 x Dream Dust",
+   "approx": true
+  },
+  {
+   "objet": "Purple Lotus",
+   "nb": 25,
+   "tranche": "200-300",
+   "texte": "~25 x Purple Lotus",
+   "approx": true
+  },
+  {
+   "objet": "Crystal Vial",
+   "nb": 25,
+   "tranche": "200-300",
+   "texte": "~25 x Crystal Vial",
+   "approx": true
+  }
+ ],
+ "formateurs": [
+  "Alliance Apprentice: Betty Quin | Stormwind | /way #1453 53.03 73.73",
+  "Alliance Apprentice: Alanna Raveneye | Teldrassil | /way #1438 36.71 34.16",
+  "Alliance Apprentice: Thonys Pillarstone | Ironforge | /way #1455 60.27 45.37",
+  "Alliance Apprentice: Nasalanna Windsinger | Zephras Isle | /way #2521 43.2 43.2",
+  "Alliance Apprentice: Eaysaa Brightgust | Zephras Isle | /way #2521 59.2 76.3",
+  "Alliance Apprentice: Lalina Summermoon | Darnassus | /way #1457 58.9 12.8",
+  "Alliance Apprentice: Vanessa Sellers | Dalaran | /way #1416 16.8 62.2",
+  "Alliance Journeyman: Taladan | Darnassus | /way #1457 58.6 13.2",
+  "Alliance Journeyman: Gimble Thistlefuzz | Ironforge | /way #1455 59.8 45.5",
+  "Alliance Journeyman: Lucan Cordell | Stormwind | /way #1453 53.1 74.3",
+  "Alliance Journeyman: Vanessa Sellers | Dalaran | /way #1416 16.8 62.2",
+  "Alliance Journeyman: Xylinnia Starshine | Feralas | /way #1444 31.5 44.2",
+  "Alliance Expert: Vanessa Sellers | Dalaran | /way #1416 16.8 62.2",
+  "Alliance Expert: Kitta Firewind | Elwynn Forest | /way #1429 64.9 70.6",
+  "Alliance Expert: Melanie Sable | Riverglades | /way #2548 66.2 83.2",
+  "Horde Apprentice: Pa'zula | Durotar | /way #1411 56.5 73.6",
+  "Horde Apprentice: Vance Undergloom | Tirisfal Glades | /way #1420 61.77 51.56",
+  "Horde Apprentice: Mot Dawnstrider | Thunder Bluff | /way #1456 44.61 38.5",
+  "Horde Apprentice: Nasalanna Windsinger | Zephras Isle | /way #2521 43.2 43.2",
+  "Horde Apprentice: Eaysaa Brightgust | Zephras Isle | /way #2521 59.2 76.3",
+  "Horde Apprentice: Jhag | Orgrimmar | /way #1454 53.5 38.4",
+  "Horde Apprentice: Malcomb Wynn | Undercity | /way #1458 62.4 60.8",
+  "Horde Journeyman: Godan | Orgrimmar | /way #1454 53.8 38.5",
+  "Horde Journeyman: Teg Dawnstrider | Thunder Bluff | /way #1456 44.9 37.7",
+  "Horde Journeyman: Lavinia Crowe | Undercity | /way #1458 62.4 61.6",
+  "Horde Expert: Hgarth | Stonetalon Mountains | /way #1442 49.2 57.1",
+  "Alliance and Horde Artisan: Annora, in Uldaman, is the only trainer that teaches Artisan Enchanting. The fastest way to reach her is using the backdoor of Uldaman in the eastern Badlands, located at: /way #1418 65.3 42.6",
+  "Using this backdoor requires you to clear a few elites and a room of non-elite scorpions, which is doable solo assuming you're slightly overleveled, as opposed to running the dungeon normally in a party of 5.",
+  "Horde Expert: Hgarth is the only trainer that teaches Expert Enchanting - while he is at these coordinates, he is on top of a cliff. The path to reach him begins to the northeast of the largest tent (on the right side) in Sun Rock Retreat."
+ ],
+ "macro": [
+  "/run ProfessionsFrame.CraftingPage.CreateButton:Click()",
+  "/run StaticPopup1Button1:Click()"
+ ],
+ "remarques": "Steps continuous 1-300, no overlap. Many quantities are approximate on the page ('~57x', '~30x', '~35x', '~25x'); nb keeps the number and the note says approximate. Reagents per step are copied in the note (column 'Reagents'). Tiers are not 1-75/75-150: page uses 1-75, 75-130, 130-200, 200-300 (said on purpose, 'based on recipe requirements and efficiency'). Mismatch on the page: 75-104 step uses '~60 x Strange Dust' and 105-130 uses '25 x Strange Dust' + Runed Silver Rod 3, but the 75-130 shopping list says '~88x Strange Dust'. 270-300 Enchant Shield - Greater Stamina uses '~210 x Dream Dust' and 250-270 '~25 x Dream Dust' (shopping list '~235 x Dream Dust', consistent). 225-250 '~35 x Vision Dust' + 205-225 '20' + 200-201 '1' = 56, shopping list '~56 x Vision Dust'. Shopping list 200-300 includes '1 x Formula: Lesser Mana Oil' (recipe, source not given on this page). Artisan trainer Annora in Uldaman for both factions; Horde Expert only Hgarth (Stonetalon Mountains). Rank table: Apprentice char level 1, Journeyman 10, Expert 20, Artisan 35. Item tip: Enchantresses' Spire (rare drop, Strashaz Enchantress, Alcaz Prison) reduces Disenchant cast time by 25%."
+}

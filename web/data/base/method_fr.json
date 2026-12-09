@@ -1,0 +1,894 @@
+{
+ "alterac swiss": {
+  "id": 8932,
+  "fr": "Emmental d'Alterac"
+ },
+ "arclight spanner": {
+  "id": 6219,
+  "fr": "Clé plate"
+ },
+ "azure silk hood": {
+  "id": 7048,
+  "fr": "Chaperon azur en soie"
+ },
+ "barbaric shoulders": {
+  "id": 5964,
+  "fr": "Epaulières barbares"
+ },
+ "black dye": {
+  "id": 2325,
+  "fr": "Teinture noire"
+ },
+ "black mageweave gloves": {
+  "id": 10003,
+  "fr": "Gants noirs en tisse-mage"
+ },
+ "black pearl": {
+  "id": 7971,
+  "fr": "Perle noire"
+ },
+ "blight": {
+  "id": 7959,
+  "fr": "Corruptrice"
+ },
+ "blue dye": {
+  "id": 6260,
+  "fr": "Teinture bleue"
+ },
+ "bolt of linen cloth": {
+  "id": 2996,
+  "fr": "Rouleau d'étoffe en lin"
+ },
+ "bolt of mageweave": {
+  "id": 4339,
+  "fr": "Rouleau de tisse-mage"
+ },
+ "bolt of runecloth": {
+  "id": 14048,
+  "fr": "Rouleau d'étoffe runique"
+ },
+ "bolt of silk cloth": {
+  "id": 4305,
+  "fr": "Rouleau d'étoffe de soie"
+ },
+ "bolt of woolen cloth": {
+  "id": 2997,
+  "fr": "Rouleau d'étoffe de laine"
+ },
+ "briarthorn": {
+  "id": 2450,
+  "fr": "Eglantine"
+ },
+ "brilliant smallfish": {
+  "id": 6290,
+  "fr": "Goujon brillant"
+ },
+ "bristle whisker catfish": {
+  "id": 4593,
+  "fr": "Poisson-chat moustachu"
+ },
+ "bronze bar": {
+  "id": 2841,
+  "fr": "Barre de bronze"
+ },
+ "bronze battle axe": {
+  "id": 7958,
+  "fr": "Hache de guerre en bronze"
+ },
+ "bronze framework": {
+  "id": 4382,
+  "fr": "Structure en bronze"
+ },
+ "bronze tube": {
+  "id": 4371,
+  "fr": "Tube en bronze"
+ },
+ "bronze warhammer": {
+  "id": 7956,
+  "fr": "Marteau de guerre en bronze"
+ },
+ "coarse blasting powder": {
+  "id": 4364,
+  "fr": "Poudre d'explosion grossière"
+ },
+ "coarse dynamite": {
+  "id": 4365,
+  "fr": "Dynamite grossière"
+ },
+ "coarse grinding stone": {
+  "id": 3478,
+  "fr": "Silex à aiguiser grossier"
+ },
+ "coarse stone": {
+  "id": 2836,
+  "fr": "Pierre grossière"
+ },
+ "coarse thread": {
+  "id": 2320,
+  "fr": "Bobine de fil grossier"
+ },
+ "copper bar": {
+  "id": 2840,
+  "fr": "Barre de cuivre"
+ },
+ "copper rod": {
+  "id": 6217,
+  "fr": "Bâtonnet en cuivre"
+ },
+ "crimson silk pantaloons": {
+  "id": 7062,
+  "fr": "Culotte cramoisie en soie"
+ },
+ "crimson silk vest": {
+  "id": 7058,
+  "fr": "Gilet cramoisi en soie"
+ },
+ "crystal vial": {
+  "id": 8925,
+  "fr": "Fiole de cristal"
+ },
+ "cured heavy hide": {
+  "id": 4236,
+  "fr": "Peau lourde traitée"
+ },
+ "cured light hide": {
+  "id": 4231,
+  "fr": "Peau légère traitée"
+ },
+ "cured medium hide": {
+  "id": 4233,
+  "fr": "Peau moyenne traitée"
+ },
+ "cured rugged hide": {
+  "id": 15407,
+  "fr": "Peau robuste traitée"
+ },
+ "cured thick hide": {
+  "id": 8172,
+  "fr": "Peau épaisse traitée"
+ },
+ "curiously tasty omelet": {
+  "id": 3665,
+  "fr": "Omelette au goût étrange"
+ },
+ "dense blasting powder": {
+  "id": 15992,
+  "fr": "Poudre d'explosion dense"
+ },
+ "dense sharpening stone": {
+  "id": 12404,
+  "fr": "Pierre à aiguiser dense"
+ },
+ "dense stone": {
+  "id": 12365,
+  "fr": "Pierre dense"
+ },
+ "double-stitched woolen shoulders": {
+  "id": 4314,
+  "fr": "Épaulières à double couture en laine"
+ },
+ "dream dust": {
+  "id": 11176,
+  "fr": "Poussière de rêve"
+ },
+ "dreamless sleep potion": {
+  "id": 12190,
+  "fr": "Potion de sommeil sans rêve"
+ },
+ "earthroot": {
+  "id": 2449,
+  "fr": "Terrestrine"
+ },
+ "elixir of fire power": {
+  "id": 6373,
+  "fr": "Élixir de puissance du feu"
+ },
+ "elixir of greater defense": {
+  "id": 13445,
+  "fr": "Élixir de défense supérieure"
+ },
+ "elixir of minor defense": {
+  "id": 5997,
+  "fr": "Elixir de défense mineure"
+ },
+ "elixir of minor fortitude": {
+  "id": 2458,
+  "fr": "Elixir de Robustesse mineure"
+ },
+ "elixir of wisdom": {
+  "id": 3383,
+  "fr": "Elixir de Sagesse"
+ },
+ "embossed leather gloves": {
+  "id": 4239,
+  "fr": "Gants en cuir estampé"
+ },
+ "empty vial": {
+  "id": 3371,
+  "fr": "Fiole vide"
+ },
+ "enchant boots - lesser agility": {
+  "id": 273500,
+  "fr": "Enchantement de bottes (Agilité inférieure)"
+ },
+ "enchant bracer - inferior stamina": {
+  "id": 273458,
+  "fr": "Enchantement de brassards (Endurance médiocre)"
+ },
+ "enchant bracer - lesser stamina": {
+  "id": 273486,
+  "fr": "Enchantement de brassards (Endurance inférieure)"
+ },
+ "enchant bracer - minor stamina": {
+  "id": 273464,
+  "fr": "Enchantement de brassards (Endurance mineure)"
+ },
+ "enchant bracer - strength": {
+  "id": 273510,
+  "fr": "Enchantement de brassards (Force)"
+ },
+ "enchant chest - greater intellect": {
+  "id": 273511,
+  "fr": "Enchantement de plastron (Intelligence supérieure)"
+ },
+ "enchant chest - inferior stamina": {
+  "id": 273459,
+  "fr": "Enchantement de plastron (Endurance médiocre)"
+ },
+ "enchant cloak - greater defense": {
+  "id": 273518,
+  "fr": "Enchantement de cape (Défense supérieure)"
+ },
+ "enchant gloves - agility": {
+  "id": 273520,
+  "fr": "Enchantement de gants (Agilité)"
+ },
+ "enchant shield - greater stamina": {
+  "id": 273554,
+  "fr": "Enchantement de bouclier (Endurance supérieure)"
+ },
+ "enchant shield - lesser stamina": {
+  "id": 273498,
+  "fr": "Enchantement de bouclier (Endurance inférieure)"
+ },
+ "enchant shield - minor stamina": {
+  "id": 273480,
+  "fr": "Enchantement de bouclier (Endurance mineure)"
+ },
+ "explosive sheep": {
+  "id": 4384,
+  "fr": "Mouton explosif"
+ },
+ "fine thread": {
+  "id": 2321,
+  "fr": "Bobine de fil raffiné"
+ },
+ "fire oil": {
+  "id": 6371,
+  "fr": "Huile de feu"
+ },
+ "firefin snapper": {
+  "id": 6359,
+  "fr": "Lutjan de nagefeu"
+ },
+ "formula: lesser mana oil": {
+  "id": 20754,
+  "fr": "Formule : Huile de mana inférieure"
+ },
+ "giant egg": {
+  "id": 12207,
+  "fr": "Oeuf géant"
+ },
+ "golden rod": {
+  "id": 11128,
+  "fr": "Bâtonnet doré"
+ },
+ "golden scale bracers": {
+  "id": 6040,
+  "fr": "Brassards en écailles dorées"
+ },
+ "gray dye": {
+  "id": 4340,
+  "fr": "Teinture grise"
+ },
+ "gray woolen shirt": {
+  "id": 2587,
+  "fr": "Chemise grise en laine"
+ },
+ "greater astral essence": {
+  "id": 11082,
+  "fr": "Essence astrale supérieure"
+ },
+ "greater mystic essence": {
+  "id": 11135,
+  "fr": "Essence mystique supérieure"
+ },
+ "green dye": {
+  "id": 2605,
+  "fr": "Teinture verte"
+ },
+ "green iron bracers": {
+  "id": 3835,
+  "fr": "Brassards en fer émeraude"
+ },
+ "guardian gloves": {
+  "id": 5966,
+  "fr": "Gants de gardien"
+ },
+ "gyromatic micro-adjustor": {
+  "id": 10498,
+  "fr": "Micro-ajusteur gyromatique"
+ },
+ "handful of copper bolts": {
+  "id": 4359,
+  "fr": "Poignée de boulons en cuivre"
+ },
+ "heavy blasting powder": {
+  "id": 4377,
+  "fr": "Poudre d'explosion majeure"
+ },
+ "heavy grinding stone": {
+  "id": 3486,
+  "fr": "Silex à aiguiser lourd"
+ },
+ "heavy hide": {
+  "id": 4235,
+  "fr": "Peau lourde"
+ },
+ "heavy leather": {
+  "id": 4234,
+  "fr": "Cuir lourd"
+ },
+ "heavy linen bandage": {
+  "id": 2581,
+  "fr": "Bandage épais en lin"
+ },
+ "heavy linen gloves": {
+  "id": 4307,
+  "fr": "Gants en lin épais"
+ },
+ "heavy mageweave bandage": {
+  "id": 8545,
+  "fr": "Bandage épais en tisse-mage"
+ },
+ "heavy mithril boots": {
+  "id": 7933,
+  "fr": "Bottes lourdes en mithril"
+ },
+ "heavy mithril gauntlet": {
+  "id": 7919,
+  "fr": "Gantelets lourds en mithril"
+ },
+ "heavy scorpid helm": {
+  "id": 15080,
+  "fr": "Casque en écailles de scorpide épaisses"
+ },
+ "heavy scorpid scale": {
+  "id": 15408,
+  "fr": "Ecaille de scorpide épaisse"
+ },
+ "heavy silk bandage": {
+  "id": 6451,
+  "fr": "Bandage épais en soie"
+ },
+ "heavy silken thread": {
+  "id": 8343,
+  "fr": "Bobine de soie lourde"
+ },
+ "heavy stone": {
+  "id": 2838,
+  "fr": "Pierre lourde"
+ },
+ "heavy wool bandage": {
+  "id": 3531,
+  "fr": "Bandage épais en laine"
+ },
+ "hi-explosive bomb": {
+  "id": 10562,
+  "fr": "Bombe explosive"
+ },
+ "hillman's leather gloves": {
+  "id": 4247,
+  "fr": "Gants d'homme des collines en cuir"
+ },
+ "hillman's shoulders": {
+  "id": 4251,
+  "fr": "Epaulières d'homme des collines"
+ },
+ "hot spices": {
+  "id": 2692,
+  "fr": "Epices fortes"
+ },
+ "iridescent pearl": {
+  "id": 5500,
+  "fr": "Perle iridescente"
+ },
+ "iron bar": {
+  "id": 3575,
+  "fr": "Barre de fer"
+ },
+ "ironweb spider silk": {
+  "id": 14227,
+  "fr": "Soie d'araignée toilacier"
+ },
+ "kingsblood": {
+  "id": 3356,
+  "fr": "Sang-royal"
+ },
+ "leaded vial": {
+  "id": 3372,
+  "fr": "Fiole plombée"
+ },
+ "lesser astral essence": {
+  "id": 10998,
+  "fr": "Essence astrale inférieure"
+ },
+ "lesser magic essence": {
+  "id": 10938,
+  "fr": "Essence de magie inférieure"
+ },
+ "lesser mana oil": {
+  "id": 20747,
+  "fr": "Huile de mana inférieure"
+ },
+ "lesser mana potion": {
+  "id": 3385,
+  "fr": "Potion de mana inférieure"
+ },
+ "lesser mystic essence": {
+  "id": 11134,
+  "fr": "Essence mystique inférieure"
+ },
+ "liferoot": {
+  "id": 3357,
+  "fr": "Vietérule"
+ },
+ "light armor kit": {
+  "id": 2304,
+  "fr": "Renfort d'armure léger"
+ },
+ "light hide": {
+  "id": 783,
+  "fr": "Peau légère"
+ },
+ "light leather": {
+  "id": 2318,
+  "fr": "Cuir léger"
+ },
+ "light leather pants": {
+  "id": 7282,
+  "fr": "Pantalon en cuir léger"
+ },
+ "linen bandage": {
+  "id": 1251,
+  "fr": "Bandage en lin"
+ },
+ "linen cloth": {
+  "id": 2589,
+  "fr": "Etoffe de lin"
+ },
+ "longjaw mud snapper": {
+  "id": 4592,
+  "fr": "Lutjan à longue mâchoire"
+ },
+ "mageroyal": {
+  "id": 785,
+  "fr": "Mage royal"
+ },
+ "mageweave bag": {
+  "id": 10050,
+  "fr": "Sac en tisse-mage"
+ },
+ "mageweave bandage": {
+  "id": 8544,
+  "fr": "Bandage en tisse-mage"
+ },
+ "mageweave cloth": {
+  "id": 4338,
+  "fr": "Etoffe de tisse-mage"
+ },
+ "mana potion": {
+  "id": 3827,
+  "fr": "Potion de mana"
+ },
+ "medium hide": {
+  "id": 4232,
+  "fr": "Peau moyenne"
+ },
+ "medium leather": {
+  "id": 2319,
+  "fr": "Cuir moyen"
+ },
+ "mild spices": {
+  "id": 2678,
+  "fr": "Epices douces"
+ },
+ "mining": {
+  "sp": 2575,
+  "fr": "Minage"
+ },
+ "minor arcane elixir": {
+  "id": 247754,
+  "fr": "Élixir des arcanes mineur"
+ },
+ "minor healing potion": {
+  "id": 118,
+  "fr": "Potion de soins mineure"
+ },
+ "mithril bar": {
+  "id": 3860,
+  "fr": "Barre de mithril"
+ },
+ "mithril casing": {
+  "id": 10561,
+  "fr": "Caisse en mithril"
+ },
+ "mithril coif": {
+  "id": 7931,
+  "fr": "Camail en mithril"
+ },
+ "mithril head trout": {
+  "id": 8364,
+  "fr": "Truite tête-mithril"
+ },
+ "mithril spurs": {
+  "id": 7969,
+  "fr": "Eperons en mithril"
+ },
+ "mithril tube": {
+  "id": 10559,
+  "fr": "Tube en mithril"
+ },
+ "mote of magic": {
+  "id": 247786,
+  "fr": "Granule de magie"
+ },
+ "nature protection potion": {
+  "id": 6052,
+  "fr": "Potion de protection contre la Nature"
+ },
+ "nightscape headband": {
+  "id": 8176,
+  "fr": "Bandeau de la nuit"
+ },
+ "nightscape pants": {
+  "id": 8193,
+  "fr": "Pantalon de la nuit"
+ },
+ "patterned bronze bracers": {
+  "id": 2868,
+  "fr": "Brassards guillochés en bronze"
+ },
+ "peacebloom": {
+  "id": 2447,
+  "fr": "Pacifique"
+ },
+ "purple lotus": {
+  "id": 8831,
+  "fr": "Lotus pourpre"
+ },
+ "raptor egg": {
+  "id": 3685,
+  "fr": "Oeuf de raptor"
+ },
+ "raw brilliant smallfish": {
+  "id": 6291,
+  "fr": "Goujon brillant cru"
+ },
+ "raw bristle whisker catfish": {
+  "id": 6308,
+  "fr": "Poisson-chat moustachu cru"
+ },
+ "raw longjaw mud snapper": {
+  "id": 6289,
+  "fr": "Lutjan à longue mâchoire cru"
+ },
+ "raw mithril head trout": {
+  "id": 8365,
+  "fr": "Truite tête-mithril crue"
+ },
+ "raw spotted yellowtail": {
+  "id": 4603,
+  "fr": "Jaune-queue tacheté cru"
+ },
+ "recipe: brilliant smallfish": {
+  "id": 6325,
+  "fr": "Recette : Goujon brillant"
+ },
+ "recipe: bristle whisker catfish": {
+  "id": 6330,
+  "fr": "Recette : Poisson-chat moustachu"
+ },
+ "recipe: curiously tasty omelet": {
+  "id": 3682,
+  "fr": "Recette : Omelette au goût étrange"
+ },
+ "recipe: longjaw mud snapper": {
+  "id": 6328,
+  "fr": "Recette : Lutjan à longue mâchoire"
+ },
+ "recipe: mithril head trout": {
+  "id": 17062,
+  "fr": "Recette : Truite tête-mithril"
+ },
+ "red dye": {
+  "id": 2604,
+  "fr": "Teinture rouge"
+ },
+ "rough blasting powder": {
+  "id": 4357,
+  "fr": "Poudre d'explosion basique"
+ },
+ "rough bronze boots": {
+  "id": 6350,
+  "fr": "Bottes grossières en bronze"
+ },
+ "rough bronze leggings": {
+  "id": 2865,
+  "fr": "Jambières grossières en bronze"
+ },
+ "rough copper bomb": {
+  "id": 4360,
+  "fr": "Bombe grossière en cuivre"
+ },
+ "rough grinding stone": {
+  "id": 3470,
+  "fr": "Silex à aiguiser brut"
+ },
+ "rough sharpening stone": {
+  "id": 2862,
+  "fr": "Pierre à aiguiser brute"
+ },
+ "rough stone": {
+  "id": 2835,
+  "fr": "Pierre brute"
+ },
+ "rugged leather": {
+  "id": 8170,
+  "fr": "Cuir robuste"
+ },
+ "rune thread": {
+  "id": 14341,
+  "fr": "Fil runique"
+ },
+ "runecloth": {
+  "id": 14047,
+  "fr": "Etoffe runique"
+ },
+ "runecloth bandage": {
+  "id": 14529,
+  "fr": "Bandage en étoffe runique"
+ },
+ "runecloth belt": {
+  "id": 13856,
+  "fr": "Ceinture en étoffe runique"
+ },
+ "runecloth gloves": {
+  "id": 13863,
+  "fr": "Gants en étoffe runique"
+ },
+ "runecloth headband": {
+  "id": 13866,
+  "fr": "Bandeau en étoffe runique"
+ },
+ "runecloth shoulders": {
+  "id": 13867,
+  "fr": "Epaulières en étoffe runique"
+ },
+ "runed copper belt": {
+  "id": 2857,
+  "fr": "Ceinture runique en cuivre"
+ },
+ "runed copper rod": {
+  "id": 6218,
+  "fr": "Bâtonnet runique en cuivre"
+ },
+ "runed golden rod": {
+  "id": 11130,
+  "fr": "Bâtonnet runique en or"
+ },
+ "runed silver rod": {
+  "id": 6339,
+  "fr": "Bâtonnet runique en argent"
+ },
+ "runed truesilver rod": {
+  "id": 11145,
+  "fr": "Bâtonnet runique en vrai-argent"
+ },
+ "runic leather headband": {
+  "id": 15094,
+  "fr": "Bandeau runique en cuir"
+ },
+ "salt": {
+  "id": 4289,
+  "fr": "Sel"
+ },
+ "shadowgem": {
+  "id": 1210,
+  "fr": "Oeil ténébreux"
+ },
+ "silk bandage": {
+  "id": 6450,
+  "fr": "Bandage en soie"
+ },
+ "silk cloth": {
+  "id": 4306,
+  "fr": "Etoffe de soie"
+ },
+ "silken thread": {
+  "id": 4291,
+  "fr": "Bobine de soie"
+ },
+ "silver bar": {
+  "id": 2842,
+  "fr": "Barre d'argent"
+ },
+ "silver contact": {
+  "id": 4404,
+  "fr": "Contact en argent"
+ },
+ "silver rod": {
+  "id": 6338,
+  "fr": "Bâtonnet en argent"
+ },
+ "silverleaf": {
+  "id": 765,
+  "fr": "Feuillargent"
+ },
+ "small silk pack": {
+  "id": 4245,
+  "fr": "Petit sac en soie"
+ },
+ "smelt bronze": {
+  "sp": 2659,
+  "fr": "Fonte du bronze"
+ },
+ "smelt copper": {
+  "sp": 2657,
+  "fr": "Fonte du cuivre"
+ },
+ "smelt gold": {
+  "sp": 3308,
+  "fr": "Fonte de l'or"
+ },
+ "smelt iron": {
+  "sp": 3307,
+  "fr": "Fonte du fer"
+ },
+ "smelt silver": {
+  "sp": 2658,
+  "fr": "Fonte de l'argent"
+ },
+ "smelt tin": {
+  "sp": 3304,
+  "fr": "Fonte de l'étain"
+ },
+ "solid blasting powder": {
+  "id": 10505,
+  "fr": "Poudre noire solide"
+ },
+ "solid grinding stone": {
+  "id": 7966,
+  "fr": "Silex à aiguiser solide"
+ },
+ "solid stone": {
+  "id": 7912,
+  "fr": "Pierre solide"
+ },
+ "soul dust": {
+  "id": 11083,
+  "fr": "Poussière d'âme"
+ },
+ "spotted yellowtail": {
+  "id": 6887,
+  "fr": "Jaune-queue tacheté"
+ },
+ "steel bar": {
+  "id": 3859,
+  "fr": "Barre d'acier"
+ },
+ "steel plate helm": {
+  "id": 7922,
+  "fr": "Heaume en plaques d'acier"
+ },
+ "stonescale oil": {
+  "id": 13423,
+  "fr": "Huile de pierre-écaille"
+ },
+ "strange dust": {
+  "id": 10940,
+  "fr": "Poussière étrange"
+ },
+ "stranglekelp": {
+  "id": 3820,
+  "fr": "Etouffante"
+ },
+ "strong flux": {
+  "id": 3466,
+  "fr": "Catalyseur puissant"
+ },
+ "sungrass": {
+  "id": 8838,
+  "fr": "Soleillette"
+ },
+ "thick leather": {
+  "id": 4304,
+  "fr": "Cuir épais"
+ },
+ "thorium bar": {
+  "id": 12359,
+  "fr": "Barre de thorium"
+ },
+ "thorium belt": {
+  "id": 12406,
+  "fr": "Ceinture en thorium"
+ },
+ "thorium boots": {
+  "id": 12409,
+  "fr": "Bottes en thorium"
+ },
+ "thorium bracers": {
+  "id": 12408,
+  "fr": "Brassards en thorium"
+ },
+ "thorium leggings": {
+  "id": 12414,
+  "fr": "Jambières en thorium"
+ },
+ "thorium tube": {
+  "id": 16000,
+  "fr": "Tube en thorium"
+ },
+ "thorium widget": {
+  "id": 15994,
+  "fr": "Rouage en thorium"
+ },
+ "truesilver rod": {
+  "id": 11144,
+  "fr": "Bâtonnet en vrai-argent"
+ },
+ "unstable trigger": {
+  "id": 10560,
+  "fr": "Déclencheur instable"
+ },
+ "vision dust": {
+  "id": 11137,
+  "fr": "Poussière de vision"
+ },
+ "weak flux": {
+  "id": 2880,
+  "fr": "Catalyseur léger"
+ },
+ "whirring bronze gizmo": {
+  "id": 4375,
+  "fr": "Bidule bourdonnant en bronze"
+ },
+ "wicked leather gauntlets": {
+  "id": 15083,
+  "fr": "Gantelets corrompus en cuir"
+ },
+ "wild leather leggings": {
+  "id": 8212,
+  "fr": "Jambières en cuir sauvage"
+ },
+ "wildvine": {
+  "id": 8153,
+  "fr": "Sauvageonne"
+ },
+ "wool bandage": {
+  "id": 3530,
+  "fr": "Bandage en laine"
+ },
+ "wool cloth": {
+  "id": 2592,
+  "fr": "Etoffe de laine"
+ },
+ "woolen cape": {
+  "id": 2584,
+  "fr": "Cape en laine"
+ },
+ "zesty clam meat": {
+  "id": 7974,
+  "fr": "Chair de palourde piquante"
+ }
+}

@@ -1,0 +1,1 @@
+wowsims/forever master 2026-12-09 (9d41fb0) + PR #1462 (druide Restauration) + PR #1323 (chaman Restauration), compile localement

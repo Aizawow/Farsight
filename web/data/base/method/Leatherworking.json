@@ -1,0 +1,353 @@
+{
+ "metier": "Leatherworking",
+ "url": "https://www.method.gg/wow-forever/leatherworking-in-wow-forever-leveling-guide-and-trainers",
+ "date": "2026-11-19",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 30,
+   "recette": "Light Armor Kit",
+   "nb": 30,
+   "note": "Automatically Learnt, Leatherworking Skill Level 1",
+   "texte": "1-30 | Light Armor Kit | 30 | 30 / 45 / 60",
+   "paliers": "30 / 45 / 60"
+  },
+  {
+   "de": 30,
+   "a": 55,
+   "recette": "Cured Light Hide",
+   "nb": "Until 55",
+   "note": "Any Journeyman Leatherworker Trainer and above, skill 30",
+   "texte": "30-55 | Cured Light Hide | Until 55 | 30 / 50 / 60 / 70",
+   "paliers": "30 / 50 / 60 / 70"
+  },
+  {
+   "de": 55,
+   "a": 75,
+   "recette": "Embossed Leather Gloves",
+   "nb": "Until 75",
+   "note": "Any Journeyman Leatherworker Trainer and above, skill 40",
+   "texte": "55-75 | Embossed Leather Gloves | Until 75 | 40 / 70 / 85 / 100",
+   "paliers": "40 / 70 / 85 / 100"
+  },
+  {
+   "de": 75,
+   "a": 90,
+   "recette": "Cured Medium Hide",
+   "nb": 15,
+   "note": "Any Expert Leatherworker Trainer and above, skill 75",
+   "texte": "75-90 | Cured Medium Hide | 15 | 75 / 90 / 97 / 105",
+   "paliers": "75 / 90 / 97 / 105"
+  },
+  {
+   "de": 90,
+   "a": 105,
+   "recette": "Light Leather Pants",
+   "nb": "Until 105",
+   "note": "Any Expert Leatherworker Trainer and above, skill 70",
+   "texte": "90-105 | Light Leather Pants | Until 105 | 70 / 100 / 115 / 130",
+   "paliers": "70 / 100 / 115 / 130"
+  },
+  {
+   "de": 105,
+   "a": 125,
+   "recette": "Hillman's Shoulders",
+   "nb": 20,
+   "note": "Any Expert Leatherworker Trainer and above, skill 105",
+   "texte": "105-125 | Hillman's Shoulders | 20 | 105 / 130 / 142 / 155",
+   "paliers": "105 / 130 / 142 / 155"
+  },
+  {
+   "de": 125,
+   "a": 130,
+   "recette": "Heavy Leather",
+   "nb": "Until 130",
+   "note": "Any Expert Leatherworker Trainer and above, skill 125",
+   "texte": "125-130 | Heavy Leather | Until 130 | 125 / 125 / 130 / 135",
+   "paliers": "125 / 125 / 130 / 135"
+  },
+  {
+   "de": 130,
+   "a": 140,
+   "recette": "Cured Heavy Hide",
+   "nb": "Until 140",
+   "note": "Any Expert Leatherworker Trainer and above, skill 125",
+   "texte": "130-140 | Cured Heavy Hide | Until 140 | 125 / 135 / 140 / 145",
+   "paliers": "125 / 135 / 140 / 145"
+  },
+  {
+   "de": 140,
+   "a": 150,
+   "recette": "Hillman's Leather Gloves",
+   "nb": "Until 150",
+   "note": "Any Expert Leatherworker Trainer and above, skill 120",
+   "texte": "140-150 | Hillman's Leather Gloves | Until 150 | 120 / 145 / 157 / 170",
+   "paliers": "120 / 145 / 157 / 170"
+  },
+  {
+   "de": 150,
+   "a": 155,
+   "recette": "Hillman's Leather Gloves",
+   "nb": "Until 155",
+   "note": "Any Expert Leatherworker Trainer and above, skill 120",
+   "texte": "150 - 155 | Hillman's Leather Gloves | Until 155 | 120 / 145 / 157 / 170",
+   "paliers": "120 / 145 / 157 / 170"
+  },
+  {
+   "de": 155,
+   "a": 165,
+   "recette": "Barbaric Shoulders",
+   "nb": 10,
+   "note": "Any Artisan Leatherworker Trainer and above, skill 150",
+   "texte": "155 - 165 | Barbaric Shoulders | 10 | 150 / 170 / 180 / 190",
+   "paliers": "150 / 170 / 180 / 190"
+  },
+  {
+   "de": 165,
+   "a": 195,
+   "recette": "Guardian Gloves",
+   "nb": "Until 195",
+   "note": "Any Artisan Leatherworker Trainer and above, skill 165",
+   "texte": "165 - 195 | Guardian Gloves | Until 195 | 165 / 185 / 195 / 205",
+   "paliers": "165 / 185 / 195 / 205"
+  },
+  {
+   "de": 195,
+   "a": 210,
+   "recette": "Nightscape Headband",
+   "nb": "Until 210",
+   "note": "Any Artisan Leatherworker Trainer and above, skill 180",
+   "texte": "195 - 210 | Nightscape Headband | Until 210 | 180 / 200 / 210 / 220",
+   "paliers": "180 / 200 / 210 / 220"
+  },
+  {
+   "de": 210,
+   "a": 225,
+   "recette": "Nightscape Pants",
+   "nb": 15,
+   "note": "Any Master Leatherworking Trainer, skill 205. Horde: Hahrana Ironhide in Feralas. Alliance: Drakk Stonehand in The Hinterlands.",
+   "texte": "210 - 225 | Nightscape Pants | 15 | 205 / 225 / 235 / 245",
+   "paliers": "205 / 225 / 235 / 245"
+  },
+  {
+   "de": 225,
+   "a": 245,
+   "recette": "Wild Leather Leggings",
+   "nb": 20,
+   "note": "Pattern: Wild Leather Leggings = quest reward (skill 215). Requires completing Wild Leather Armor, Wild Leather Vest, Wild Leather Shoulders and Wild Leather Helmet before unlocking the Wild Leather Leggings quest (Feralas, NPC different par faction).",
+   "texte": "225-245 | Wild Leather Leggings | 20 | 225 / 245 / 255 / 265",
+   "paliers": "225 / 245 / 255 / 265"
+  },
+  {
+   "de": 225,
+   "a": 235,
+   "recette": "Nightscape Pants",
+   "nb": null,
+   "note": "Alternative sans quetes (chemin Wild Leather) : Nightscape Pants 225-235 puis Wicked Leather Gauntlets 235-265 ; plus de Rugged Leather, non compte dans la liste de materiaux. Aucune quantite donnee.",
+   "texte": "If you don't want to complete the quests you can alternatively craft Nightscape Pants from 225-235 then Wicked Leather Gauntlets from 235-265, but this will require a lot more Rugged Leather and hasn't been added up in the Shopping List.",
+   "alternative": true
+  },
+  {
+   "de": 235,
+   "a": 265,
+   "recette": "Wicked Leather Gauntlets",
+   "nb": null,
+   "note": "Suite de l'alternative sans quetes (remplace Wild Leather Leggings 225-245 + Wicked Leather Gauntlets 245-265). Aucune quantite donnee.",
+   "texte": "If you don't want to complete the quests you can alternatively craft Nightscape Pants from 225-235 then Wicked Leather Gauntlets from 235-265, but this will require a lot more Rugged Leather and hasn't been added up in the Shopping List.",
+   "alternative": true
+  },
+  {
+   "de": 245,
+   "a": 265,
+   "recette": "Wicked Leather Gauntlets",
+   "nb": "Until 265",
+   "note": "Pattern vendor (skill 235): Horde Werg Thickblade, Tirisfal Glades /way #1420 83.2 69.6 ; Alliance Leonard Porter, Western Plaguelands /way #1422 43.0 84.2",
+   "texte": "245-265 | Wicked Leather Gauntlets | Until 265 | 235 / 255 / 265 / 275",
+   "paliers": "235 / 255 / 265 / 275"
+  },
+  {
+   "de": 265,
+   "a": 285,
+   "recette": "Runic Leather Headband",
+   "nb": 20,
+   "note": "Pattern vendor (skill 265): Jase Farlane, Eastern Plaguelands /way #1423 70.8 48.2",
+   "texte": "265-285 | Runic Leather Headband | 20 | 265 / 285 / 295 / 305",
+   "paliers": "265 / 285 / 295 / 305"
+  },
+  {
+   "de": 285,
+   "a": 300,
+   "recette": "Heavy Scorpid Helm",
+   "nb": "Until 300",
+   "note": "Pattern vendor (skill 270): Zannok Hidepiercer (Silithus selon le tableau Recipes Used ; colonne Zone du tableau vendeurs ecrit 'Zannok Hidepiercer') /way #1451 82.0 17.4",
+   "texte": "285-300 | Heavy Scorpid Helm | Until 300 | 270 / 290 / 300 / 310",
+   "paliers": "270 / 290 / 300 / 310"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Light Leather",
+   "nb": 93,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Light Hide",
+   "nb": 28,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Salt",
+   "nb": 27,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Coarse Thread",
+   "nb": 42,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Medium Hide",
+   "nb": 15,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Light Leather",
+   "nb": 150,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Cured Light Hide",
+   "nb": 30,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Medium Leather",
+   "nb": 245,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Cured Medium Hide",
+   "nb": 20,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Heavy Hide",
+   "nb": 20,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Fine Thread",
+   "nb": 35,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Salt",
+   "nb": 75,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Medium Leather",
+   "nb": 70,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Heavy Leather",
+   "nb": 200,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Cured Heavy Hide",
+   "nb": 40,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Thick Leather",
+   "nb": 285,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Fine Thread",
+   "nb": 80,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Silken Thread",
+   "nb": 90,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Thick Leather",
+   "nb": 320,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Wildvine",
+   "nb": 40,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Cured Thick Hide",
+   "nb": 40,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Rugged Leather",
+   "nb": 560,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Black Dye",
+   "nb": 20,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Rune Thread",
+   "nb": 55,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Runecloth",
+   "nb": 200,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Cured Rugged Hide",
+   "nb": 15,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Heavy Scorpid Scale",
+   "nb": 180,
+   "palier": "225-300"
+  }
+ ],
+ "formateurs": [
+  "Rangs: Apprentice 1-75 (skill 0, Required Level 5) | Journeyman 75-150 (skill 50, niveau 10) | Expert 150-225 (skill 125, niveau 20) | Artisan 225-300 (skill 200, niveau 35)",
+  "At this point you will need to visit a Expert Leatherworking trainer to go past Leatherworking 75, we recommend using the Capital City trainers for both Horde and Alliance players, Karolek in Orgrimmar and Simon Tanner in Stormwind City.",
+  "All of the items listed in the table below can be learnt from an Expert Leatherworking trainer. Expert Leatherworking trainers can be found in Orgrimmar and Stormwind City.",
+  "To learn past 150 Leatherworking skill you will need to visit an Artisan Leatherworking trainer. Horde players will need to speak with Una in Thunder Bluff and Alliance players will need to speak with Telonis in Darnassus.",
+  "To craft the Nightscape Pants you will need to learn the recipe from a Master Leatherworker. For Horde players you will need to visit Hahrana Ironhide in Feralas. Alliance players will need to visit Drakk Stonehand in The Hinterlands.",
+  "Once you reach Leatherworking Skill 200 you should also learn Artisan Leatherworking from the Master Leatherworking trainers mentioned. It is best if you do this at the same time as learning the Nightscape Pants recipe.",
+  "Alliance | Adele Fielder | Elwynn Forest | /way #1429 46.40 62.10 | Apprentice",
+  "Alliance | Randal Worth | Stormwind City | /way #1453 72.20 62.80 | Apprentice",
+  "Alliance | Gretta Finespindle | Ironforge | /way #1455 39.00 37.70 | Apprentice",
+  "Alliance | Darianna | Darnassus | /way #1457 64.50 21.00 | Apprentice",
+  "Alliance | Nadyia Maneweaver | Teldrassil | /way #1438 41.80 49.40 | Apprentice",
+  "Alliance | Indari Sunseam | Zephras Isle | /way #2521 44.68 44.47 | Apprentice",
+  "Alliance | Simon Tanner | Stormwind City | /way #1453 67.30 49.70 | Journeyman",
+  "Alliance | Faldron | Darnassus | /way #1457 64.90 21.60 | Journeyman",
+  "Alliance | Telonis | Darmassus | /way #1457 64.40 21.50 | Expert",
+  "Alliance | Drakk Stonehand | The Hinterlands | /way #1425 13.40 43.30 | Artisan",
+  "Horde | Kamari | Orgrimmar | /way #1454 63.20 44.60 | Apprentice",
+  "Horde | Shelene Rhobart | Tirisfal Glades | /way #1420 65.40 60.10 | Apprentice",
+  "Horde | Dan Golthas | Undercity | /way #1458 70.80 58.60 | Apprentice",
+  "Horde | Chaw Stronghide | Mulgore | /way #1412 45.00 61.50 | Apprentice",
+  "Horde | Mak | Thunderbluff | /way #1456 42.20 43.10 | Apprentice",
+  "Horde | Indari Sunseam | Zephras Isle | /way #2521 44.68 44.47 | Apprentice",
+  "Horde | Karolek | Orgrimmar | /way #1454 62.80 44.60 | Journeyman",
+  "Horde | Tarn | Thunderbluff | /way #1456 42.60 42.90 | Journeyman",
+  "Horde | Una | Thunderbluff | /way #1456 41.70 42.70 | Expert",
+  "Horde | Hahrana Ironhide | Feralas | /way #1444 74.40 43.00 | Artisan"
+ ],
+ "remarques": "URL reelle sans '1-300' dans le slug (titre 'Leveling Guide & Trainers'). Date = 'Written by Tayder - 19th November 2026'. Guide en tableaux ; 'texte' = la ligne du tableau, 'note' = ou apprendre la recette (tableau Recipes Used / vendeurs). Beaucoup de quantites 'Until N' (pas de nombre). L'intro dit 'to get to Leatherworking skill 225' mais les tableaux vont jusqu'a 300. Incoherence de rangs : le texte dit Expert apres 75 et Artisan apres 150 (Karolek/Simon Tanner, Una/Telonis), alors que le tableau des rangs met Journeyman 75-150 / Expert 150-225 et que la liste des formateurs donne Karolek/Simon Tanner = Journeyman, Una/Telonis = Expert, Hahrana/Drakk = Artisan ; le texte appelle ces derniers 'Master'. Hillman's Leather Gloves apparait deux fois (140-150 et 150-155). Le tableau Recipes Used donne Light Leather Pants a 70 et Cured Medium Hide a 75. 225-300 : recettes par quetes ou vendeurs ; chemin alternatif sans quetes (Nightscape Pants 225-235 puis Wicked Leather Gauntlets 235-265) ajoute en 2 etapes 'alternative' avec nb null car la page ne donne pas de quantites et dit que ce n'est pas compte dans la liste. Tableau vendeurs : la colonne Zone de Heavy Scorpid Helm ecrit 'Zannok Hidepiercer' au lieu d'une zone (Recipes Used dit Silithus). Coquille 'Darmassus' pour Telonis (copiee telle quelle). Materiaux par palier (champ 'palier')."
+}

@@ -1,0 +1,114 @@
+siml 1
+spec protection_paladin
+talents "-05302102313501531-50233000201"
+
+settings:
+  race human
+  profession1 engineering
+  profession2 enchanting
+  reaction_time 150ms 350ms
+  in_front_of_target
+  distance_from_target 5
+  healing_model(hps=985,
+      cadence_seconds=0.3,
+      cadence_variation=0.64,
+      absorb_frac=0.015,
+      burst_window=6,
+      inspiration_uptime=0.25)
+  tanks player1
+
+gear:
+  head       stalwart_helm + lesser_arcane_amalgamation_1503
+  neck       orb_of_the_darkmoon + necklace_spell_power
+  shoulder   soulforge_spaulders_ilvl65 + chromatic_mantle_of_the_dawn
+  back       arcanoweave_cloak + cloak_agility
+  chest      soulforge_chestguards + chest_major_stamina
+  wrist      soulforge_wristguards + bracer_superior_deflection
+  hands      soulforge_handguards + gloves_superior_agility
+  waist      soulforge_waistguard
+  legs       soulforge_legguards + lesser_arcane_amalgamation_1503
+  feet       furbolg_berserkers_boots + boots_greater_stamina
+  finger1    ring_of_awareness
+  finger2    rune_band_of_wizardry
+  trinket1   the_lion_horn_of_stormwind
+  trinket2   adaptive_combat_assistant
+  main_hand  sageblade + weapon_agility
+  off_hand   the_immovable_object + shield_lesser_block
+  ranged     libram_of_fervor
+
+consumables:
+  flask flask_of_supreme_power
+  food baked_salmon
+  conjured demonic_rune
+  explosive ez_thro_dynamite_ii
+  mh_imbue brilliant_wizard_oil
+  extra goblin_sapper_charge, juju_might
+  elixir elixir_of_holy_power,
+      greater_arcane_elixir,
+      elixir_of_greater_fortitude,
+      greater_mageblood_elixir,
+      elixir_of_greater_defense,
+      elixir_of_ferocity,
+      elixir_of_the_mongoose
+  defensive_pot greater_stoneshield_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+  greater_blessing_of_wisdom 1
+  thorns
+
+party_buffs: mana_spring_totem
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude, shadow_protection
+  grace_of_air_totem 1
+  windfury_totem
+  battle_shout 1
+  leader_of_the_pack
+
+debuffs:
+  judgement_of_the_crusader, judgement_of_light, judgement_of_wisdom, curse_of_elements
+  curse_of_recklessness, faerie_fire, expose_armor, sunder_armor, gift_of_arthas, demoralizing_shout
+  insect_swarm
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=6260,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+
+sim: iterations 3000
+
+prepull:
+  -20s cast righteous_fury
+  -18.5s cast retribution_aura
+  -1.5s cast seal_of_the_crusader
+
+priority:
+  autocast_other_cooldowns
+  cast judgement
+  cast swift_judgement
+      if spell(judgement).time_to_ready <= spell(judgement).full_cooldown - input_delay
+  cast seal_of_fury
+      if aura(seal_of_fury_20423_tag0).remaining_time < auto_time_to_next(main_hand_auto)
+      and aura(seal_of_fury_20423_tag0).is_inactive
+  # cast seal_of_righteousness
+      if aura(seal_of_righteousness_20293).remaining_time < auto_time_to_next(main_hand_auto)
+      and aura(seal_of_righteousness_20293).is_inactive
+  cast consecration
+  cast holy_shock_25903
+      if not talent_is_known(consecrated_ground)
+      or target.aura(consecration).is_active
+  cast holy_shield
+  cast holy_strike
+  cast exorcism

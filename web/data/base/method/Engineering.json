@@ -1,0 +1,343 @@
+{
+ "metier": "Engineering",
+ "url": "https://www.method.gg/wow-forever/engineering-in-wow-forever-leveling-guide-and-trainers",
+ "date": "2026-11-30",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 30,
+   "recette": "Rough Blasting Powder",
+   "nb": 60,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "1-30 | 60x | Rough Blasting Powder | 60 x Rough Stone",
+   "reactifs": "60 x Rough Stone"
+  },
+  {
+   "de": 30,
+   "a": 50,
+   "recette": "Handful Of Copper Bolts",
+   "nb": 30,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "30-50 | 30x | Handful Of Copper Bolts | 30 x Copper Bar",
+   "reactifs": "30 x Copper Bar"
+  },
+  {
+   "de": 50,
+   "a": 69,
+   "recette": "Rough Copper Bomb",
+   "nb": "~22",
+   "texte": "50-69 | ~22x | Rough Copper Bomb | ~22 x Copper Bar, ~22 x Handful Of Copper Bolts, ~44 x Rough Blasting Powder, ~22 x Linen Cloth",
+   "reactifs": "~22 x Copper Bar, ~22 x Handful Of Copper Bolts, ~44 x Rough Blasting Powder, ~22 x Linen Cloth"
+  },
+  {
+   "de": 69,
+   "a": 70,
+   "recette": "Arclight Spanner",
+   "nb": 1,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "69-70 | 1x | Arclight Spanner | 6 x Copper Bar",
+   "reactifs": "6 x Copper Bar"
+  },
+  {
+   "de": 70,
+   "a": 75,
+   "recette": "Rough Copper Bomb",
+   "nb": "~8",
+   "texte": "70-75 | ~8x | Rough Copper Bomb | ~8x Copper Bar, ~8x Handful Of Copper Bolts, ~16 x Rough Blasting Powder, ~8 x Linen Cloth",
+   "reactifs": "~8x Copper Bar, ~8x Handful Of Copper Bolts, ~16 x Rough Blasting Powder, ~8 x Linen Cloth"
+  },
+  {
+   "de": 75,
+   "a": 90,
+   "recette": "Coarse Blasting Powder",
+   "nb": 51,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "75-90 | 51x | Coarse Blasting Powder | 60 x Coarse Stone",
+   "reactifs": "60 x Coarse Stone"
+  },
+  {
+   "de": 90,
+   "a": 100,
+   "recette": "Coarse Dynamite",
+   "nb": "~17",
+   "texte": "90-100 | ~17x | Coarse Dynamite | ~51 x Coarse Blasting Powder, ~17 x Linen Cloth",
+   "reactifs": "~51 x Coarse Blasting Powder, ~17 x Linen Cloth"
+  },
+  {
+   "de": 100,
+   "a": 105,
+   "recette": "Silver Contact",
+   "nb": 5,
+   "texte": "100-105 | 5x | Silver Contact | 5 x Silver Bar",
+   "reactifs": "5 x Silver Bar"
+  },
+  {
+   "de": 105,
+   "a": 125,
+   "recette": "Bronze Tube",
+   "nb": "~25",
+   "texte": "105-125 | ~25x | Bronze Tube | ~50 x Bronze Bar, ~25 x Weak Flux",
+   "reactifs": "~50 x Bronze Bar, ~25 x Weak Flux"
+  },
+  {
+   "de": 125,
+   "a": 140,
+   "recette": "Heavy Blasting Powder",
+   "nb": 30,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "125-140 | 30x | Heavy Blasting Powder | 30 x Heavy Stone",
+   "reactifs": "30 x Heavy Stone"
+  },
+  {
+   "de": 140,
+   "a": 150,
+   "recette": "Whirring Bronze Gizmo",
+   "nb": 15,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "140-150 | 15x | Whirring Bronze Gizmo | 30 x Bronze Bar, 15 x Wool Cloth",
+   "reactifs": "30 x Bronze Bar, 15 x Wool Cloth"
+  },
+  {
+   "de": 150,
+   "a": 160,
+   "recette": "Bronze Framework",
+   "nb": 15,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "150-160 | 15x | Bronze Framework | 30 x Bronze Bar, 15 x Medium Leather, 15 x Wool Cloth",
+   "reactifs": "30 x Bronze Bar, 15 x Medium Leather, 15 x Wool Cloth"
+  },
+  {
+   "de": 160,
+   "a": 175,
+   "recette": "Explosive Sheep",
+   "nb": 15,
+   "texte": "160-175 | 15x | Explosive Sheep | 30 x Heavy Blasting Powder, 15 x Whirring Bronze Gizmo, 15 x Bronze Framework, 30 x Wool Cloth",
+   "reactifs": "30 x Heavy Blasting Powder, 15 x Whirring Bronze Gizmo, 15 x Bronze Framework, 30 x Wool Cloth"
+  },
+  {
+   "de": 175,
+   "a": 176,
+   "recette": "Gyromatic Micro-Adjustor",
+   "nb": "~1",
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "175-176 | ~1x | Gyromatic Micro-Adjustor | ~4 x Steel Bar",
+   "reactifs": "~4 x Steel Bar"
+  },
+  {
+   "de": 176,
+   "a": 195,
+   "recette": "Solid Blasting Powder",
+   "nb": 60,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "176-195 | 60x | Solid Blasting Powder | 120 x Solid Stone",
+   "reactifs": "120 x Solid Stone"
+  },
+  {
+   "de": 195,
+   "a": 200,
+   "recette": "Mithril Tube",
+   "nb": "~6",
+   "texte": "195-200 | ~6x | Mithril Tube | ~18 x Mithril Bar",
+   "reactifs": "~18 x Mithril Bar"
+  },
+  {
+   "de": 200,
+   "a": 215,
+   "recette": "Unstable Trigger",
+   "nb": 19,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "200-215 | 19x | Unstable Trigger | 19 x Mithril Bar, 19 x Mageweave Cloth, 19 x Solid Blasting Powder",
+   "reactifs": "19 x Mithril Bar, 19 x Mageweave Cloth, 19 x Solid Blasting Powder"
+  },
+  {
+   "de": 215,
+   "a": 238,
+   "recette": "Mithril Casing",
+   "nb": 38,
+   "note": "En italique sur la page : a garder pour des crafts suivants",
+   "texte": "215-238 | 38x | Mithril Casing | 114 x Mithril Bar",
+   "reactifs": "114 x Mithril Bar"
+  },
+  {
+   "de": 238,
+   "a": 250,
+   "recette": "Hi-Explosive Bomb",
+   "nb": "~19",
+   "texte": "238-250 | ~19x | Hi-Explosive Bomb | ~38 x Mithril Casing, ~19 x Unstable Trigger, ~38 x Solid Blasting Powder",
+   "reactifs": "~38 x Mithril Casing, ~19 x Unstable Trigger, ~38 x Solid Blasting Powder"
+  },
+  {
+   "de": 250,
+   "a": 260,
+   "recette": "Dense Blasting Powder",
+   "nb": "~31",
+   "texte": "250-260 | ~31x | Dense Blasting Powder | ~62 x Dense Stone",
+   "reactifs": "~62 x Dense Stone"
+  },
+  {
+   "de": 260,
+   "a": 288,
+   "recette": "Thorium Widget",
+   "nb": "~31",
+   "texte": "260-288 | ~31x | Thorium Widget | ~93 x Thorium Bar, ~31 x Runecloth",
+   "reactifs": "~93 x Thorium Bar, ~31 x Runecloth"
+  },
+  {
+   "de": 288,
+   "a": 300,
+   "recette": "Thorium Tube",
+   "nb": "~14",
+   "texte": "288-300 | ~14x | Thorium Tube | ~84 x Thorium Bar",
+   "reactifs": "~84 x Thorium Bar"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Rough Stone",
+   "nb": 60,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Copper Bar",
+   "nb": "~58",
+   "palier": "1-75"
+  },
+  {
+   "objet": "Linen Cloth",
+   "nb": "~30",
+   "palier": "1-75"
+  },
+  {
+   "objet": "Coarse Stone",
+   "nb": 60,
+   "palier": "75-125"
+  },
+  {
+   "objet": "Linen Cloth",
+   "nb": "~17",
+   "palier": "75-125"
+  },
+  {
+   "objet": "Silver Bar",
+   "nb": 5,
+   "palier": "75-125"
+  },
+  {
+   "objet": "Bronze Bar",
+   "nb": "~50",
+   "palier": "75-125"
+  },
+  {
+   "objet": "Weak Flux",
+   "nb": "~25",
+   "palier": "75-125"
+  },
+  {
+   "objet": "Heavy Stone",
+   "nb": 30,
+   "palier": "125-200"
+  },
+  {
+   "objet": "Bronze Bar",
+   "nb": 60,
+   "palier": "125-200"
+  },
+  {
+   "objet": "Wool Cloth",
+   "nb": 60,
+   "palier": "125-200"
+  },
+  {
+   "objet": "Medium Leather",
+   "nb": 15,
+   "palier": "125-200"
+  },
+  {
+   "objet": "Steel Bar",
+   "nb": "~4",
+   "palier": "125-200"
+  },
+  {
+   "objet": "Solid Stone",
+   "nb": 120,
+   "palier": "125-200"
+  },
+  {
+   "objet": "Mithril Bar",
+   "nb": "~18",
+   "palier": "125-200"
+  },
+  {
+   "objet": "Mithril Bar",
+   "nb": 133,
+   "palier": "200-300"
+  },
+  {
+   "objet": "Mageweave Cloth",
+   "nb": 19,
+   "palier": "200-300"
+  },
+  {
+   "objet": "Dense Stone",
+   "nb": "~62",
+   "palier": "200-300"
+  },
+  {
+   "objet": "Thorium Bar",
+   "nb": "~177",
+   "palier": "200-300"
+  },
+  {
+   "objet": "Runecloth",
+   "nb": "~31",
+   "palier": "200-300"
+  }
+ ],
+ "formateurs": [
+  "Rangs: Apprentice 1–75 (skill 0, niveau 1) | Journeyman 75–150 (skill 50, niveau 10) | Expert 150–225 (skill 125, niveau 20) | Artisan 225–300 (skill 200, niveau 35)",
+  "Begin by learning Apprentice Engineering, with no requirements. You have many options for Apprentice Trainers, primarily in/around starting areas.",
+  "Train Journeyman Engineering to increase your skill cap to 150. This only requires a Character Level of 10. Journeyman Trainers can be found in multiple zones around Azeroth.",
+  "Train Expert Engineering to allow you to level up to 225. Requires Level 20. Expert Trainers can be found in a few zones.",
+  "Train Artisan Engineering to increase your skill cap to 300. Requires Level 35. Artisan Trainers can only be found in Tanaris & Hyjal.",
+  "At 200 Engineering + level 30, you can choose between Gnomish and Goblin Engineering.",
+  "Horde: Oglethorpe Obnoticus is the only trainer that teaches Gnomish Engineering.",
+  "Alliance | Apprentice | Sprite Jumpsprocket | Stormwind | /way #1453 61.88 30.56",
+  "Alliance | Apprentice | Bronk Guzzlegear | Dun Morogh | /way #1426 50.17 50.38",
+  "Alliance | Apprentice | Jenna Lemkenilli | Darkshore | /way #1439 38.30 41.12",
+  "Alliance | Apprentice | Strange Hermit | Zephras Isle | /way #2521 54.01 39.00",
+  "Alliance | Apprentice | Deek Fizzlebizz | Loch Modan | /way #1432 45.91 13.44",
+  "Alliance | Apprentice | Jemma Quikswitch | Ironforge | /way #1455 67.66 44.21",
+  "Alliance | Apprentice | Tinkerwiz | The Barrens | /way #1413 62.67 36.31",
+  "Alliance | Apprentice | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Alliance | Journeyman | Lilliam Sparkspindle | Stormwind | /way #1453 62.09 30.31",
+  "Alliance | Journeyman | Trixie Quikswitch | Ironforge | /way #1455 67.48 42.91",
+  "Alliance | Journeyman | Finbus Geargrind | Duskwood | /way #1431 77.38 48.82",
+  "Alliance | Journeyman | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Alliance | Expert | Springspindle Fizzlgear | Ironforge | /way #1455 68.65 43.44",
+  "Alliance | Expert | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Alliance | Gnomish | Tinkmaster Overspark | Ironforge | /way #1455 70.63 50.34",
+  "Alliance | Gnomish | Oglethorpe Obnoticus | Stranglethorn Vale | /way #1434 28.20 76.22",
+  "Alliance | Goblin | Nixx Sprocketspring | Tanaris | /way #1446 52.32 27.21",
+  "Alliance | Goblin | Melbin Powderfuse | Riverglades | /way #2548 77.60 50.80",
+  "Alliance | Artisan | Buzzek Bracketswing | Tanaris | /way #1446 52.34 27.72",
+  "Alliance | Artisan | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Horde | Apprentice | Mukdrak | Durotar | /way #1411 52.18 40.8",
+  "Horde | Apprentice | Graham Van Talen | Undercity | /way #1458 75.34 73.13",
+  "Horde | Apprentice | Twizwick Sprocketgrind | Mulgore | /way #1412 58.65 39.38",
+  "Horde | Apprentice | Strange Hermit | Zephras Isle | /way #2521 54.01 39.00",
+  "Horde | Apprentice | Tinkerwiz | The Barrens | /way #1413 62.67 36.31",
+  "Horde | Apprentice | Thund | Orgrimmar | /way #1454 75.96 24.15",
+  "Horde | Apprentice | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Horde | Journeyman | Nogg | Orgrimmar | /way #1454 75.99 25.41",
+  "Horde | Journeyman | Franklin Lloyd | Undercity | /way #1458 76.12 74.03",
+  "Horde | Journeyman | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Horde | Expert | Roxxik | Orgrimmar | /way #1454 76.17 25.17",
+  "Horde | Expert | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03",
+  "Horde | Gnomish | Oglethorpe Obnoticus | Stranglethorn Vale | /way #1434 28.20 76.22",
+  "Horde | Goblin | Nixx Sprocketspring | Tanaris | /way #1446 52.32 27.21",
+  "Horde | Goblin | Melbin Powderfuse | Riverglades | /way #2548 77.60 50.80",
+  "Horde | Artisan | Buzzek Bracketswing | Tanaris | /way #1446 52.34 27.72",
+  "Horde | Artisan | Kaylaena Springwhisper | Mount Hyjal | /way #2482 60.21 62.03"
+ ],
+ "remarques": "URL reelle sans '1-300' dans le slug (titre de page '1-300 Leveling Guide & Trainers'). Date = 'Written by Celz - 30th November 2026'. Tableaux (Skill | Quantity | Craft | Reagents) ; 'texte' = la ligne du tableau, 'reactifs' = colonne Reagents. Quantites approximatives ecrites '~' (ex. '~22x') : gardees en texte ('~22'), sans nombre exact ; idem dans la liste de materiaux. Paliers non standard : 1-75, 75-125, 125-200, 200-300 (choisis 'based on recipe requirements and efficiency'). Une seule recette par tranche, pas d'alternative. Rough Copper Bomb apparait deux fois (50-69 et 70-75, avec Arclight Spanner 69-70 entre). Certaines etapes craftent plus que necessaire pour reutiliser les composants (recettes en italique, signalees dans 'note') ; si on les achete a l'HV, s'arreter au palier de skill (ex. 30 pour Rough Blasting Powder). La liste de materiaux ne compte que les reactifs de base. Choix Gnomish/Goblin a 200 + niveau 30. Kaylaena Springwhisper (Mount Hyjal) listee pour les deux factions a tous les rangs ; Tinkerwiz (The Barrens) aussi listee cote Alliance."
+}

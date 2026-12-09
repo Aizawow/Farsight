@@ -1,0 +1,208 @@
+{
+ "metier": "Cooking",
+ "url": "https://www.method.gg/wow-forever/wow-forever-cooking-profession-leveling-guide-items-and-trainers",
+ "date": "2026-11-16",
+ "auteur": "Celz",
+ "date_texte": "Written by Celz - 16th November 2026",
+ "rangs": [
+  "Cooking Rank | Skill Range | Skill Needed | Character level",
+  "Apprentice | 1–75 | 0 | 1",
+  "Journeyman | 75–150 | 50 | 1",
+  "Expert | 150–225 | 125 | 1",
+  "Artisan | 225–300 | 200 | 35"
+ ],
+ "etapes": [
+  {
+   "de": 1,
+   "a": 50,
+   "recette": "Brilliant Smallfish",
+   "nb": 52,
+   "note": "Quantity: ~52x; Reagents: ~52 x Raw Brilliant Smallfish (quantity approximate on the page)",
+   "texte": "1-50 | ~52x | Brilliant Smallfish | ~52 x Raw Brilliant Smallfish",
+   "section": "Leveling Cooking: 1-50"
+  },
+  {
+   "de": 50,
+   "a": 100,
+   "recette": "Longjaw Mud Snapper",
+   "nb": 55,
+   "note": "Quantity: ~55x; Reagents: ~55 x Raw Longjaw Mud Snapper (quantity approximate on the page). Before: \"Train Journeyman Cooking! Requires level 10.\"",
+   "texte": "50-100 | ~55x | Longjaw Mud Snapper | ~55 x Raw Longjaw Mud Snapper",
+   "section": "Leveling Cooking: 50-150"
+  },
+  {
+   "de": 100,
+   "a": 150,
+   "recette": "Bristle Whisker Catfish",
+   "nb": 55,
+   "note": "Quantity: ~55x; Reagents: ~55 x Raw Bristle Whisker Catfish (quantity approximate on the page)",
+   "texte": "100-150 | ~55x | Bristle Whisker Catfish | ~55 x Raw Bristle Whisker Catfish",
+   "section": "Leveling Cooking: 50-150"
+  },
+  {
+   "de": 150,
+   "a": 175,
+   "recette": "Curiously Tasty Omelet",
+   "nb": 27,
+   "note": "Quantity: ~27x; Reagents: ~27 x Raptor Egg ~27 x Hot Spices (quantity approximate on the page). Before: \"Purchase Expert Cookbook in Ashenvale (Alliance) or Durotar (Horde) to train Expert Cooking! Requires level 20.\"",
+   "texte": "150-175 | ~27x | Curiously Tasty Omelet | ~27 x Raptor Egg ~27 x Hot Spices",
+   "section": "Leveling Cooking: 150-225"
+  },
+  {
+   "de": 175,
+   "a": 225,
+   "recette": "Mithril Head Trout",
+   "nb": 55,
+   "note": "Quantity: ~55x; Reagents: ~55 x Raw Mithril Head Trout (quantity approximate on the page)",
+   "texte": "175-225 | ~55x | Mithril Head Trout | ~55 x Raw Mithril Head Trout",
+   "section": "Leveling Cooking: 150-225"
+  },
+  {
+   "de": 225,
+   "a": 300,
+   "recette": "Spotted Yellowtail",
+   "nb": 130,
+   "note": "Quantity: ~130x; Reagents: ~130 x Raw Spotted Yellowtail (quantity approximate on the page). Before: \"Complete Clamlette Surprise in Gadgetzan to train Artisan Cooking! Bring 12 x Giant Egg , 10 x Zesty Clam Meat , 20 x Alterac Swiss . Requires level 35.\" \"While in Gadgetzan, purchase Recipe: Spotted Yellowtail from Gikkix .\"",
+   "texte": "225-300 | ~130x | Spotted Yellowtail | ~130 x Raw Spotted Yellowtail",
+   "section": "Leveling Cooking: 225-300"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Raw Brilliant Smallfish",
+   "nb": 52,
+   "tranche": "1-50",
+   "texte": "~52 x Raw Brilliant Smallfish",
+   "approx": true
+  },
+  {
+   "objet": "Recipe: Brilliant Smallfish",
+   "nb": 1,
+   "tranche": "1-50",
+   "texte": "1 x Recipe: Brilliant Smallfish"
+  },
+  {
+   "objet": "Raw Longjaw Mud Snapper",
+   "nb": 55,
+   "tranche": "50-150",
+   "texte": "~55 x Raw Longjaw Mud Snapper",
+   "approx": true
+  },
+  {
+   "objet": "Raw Bristle Whisker Catfish",
+   "nb": 55,
+   "tranche": "50-150",
+   "texte": "~55 x Raw Bristle Whisker Catfish",
+   "approx": true
+  },
+  {
+   "objet": "Recipe: Longjaw Mud Snapper",
+   "nb": 1,
+   "tranche": "50-150",
+   "texte": "1 x Recipe: Longjaw Mud Snapper"
+  },
+  {
+   "objet": "Recipe: Bristle Whisker Catfish",
+   "nb": 1,
+   "tranche": "50-150",
+   "texte": "1 x Recipe: Bristle Whisker Catfish"
+  },
+  {
+   "objet": "Raptor Egg",
+   "nb": 27,
+   "tranche": "150-225",
+   "texte": "~27 x Raptor Egg",
+   "approx": true
+  },
+  {
+   "objet": "Hot Spices",
+   "nb": 27,
+   "tranche": "150-225",
+   "texte": "~27 x Hot Spices",
+   "approx": true
+  },
+  {
+   "objet": "Recipe: Curiously Tasty Omelet",
+   "nb": 1,
+   "tranche": "150-225",
+   "texte": "1 x Recipe: Curiously Tasty Omelet"
+  },
+  {
+   "objet": "Raw Mithril Head Trout",
+   "nb": 55,
+   "tranche": "150-225",
+   "texte": "~55 x Raw Mithril Head Trout",
+   "approx": true
+  },
+  {
+   "objet": "Recipe: Mithril Head Trout",
+   "nb": 1,
+   "tranche": "150-225",
+   "texte": "1 x Recipe: Mithril Head Trout"
+  },
+  {
+   "objet": "Giant Egg",
+   "nb": 12,
+   "tranche": "225-300",
+   "texte": "12 x Giant Egg"
+  },
+  {
+   "objet": "Zesty Clam Meat",
+   "nb": 10,
+   "tranche": "225-300",
+   "texte": "10 x Zesty Clam Meat"
+  },
+  {
+   "objet": "Alterac Swiss",
+   "nb": 20,
+   "tranche": "225-300",
+   "texte": "20 x Alterac Swiss"
+  },
+  {
+   "objet": "Raw Spotted Yellowtail",
+   "nb": 130,
+   "tranche": "225-300",
+   "texte": "~130 x Raw Spotted Yellowtail",
+   "approx": true
+  },
+  {
+   "objet": "Recipe: Spotted Yellowtail (purchase after quest!)",
+   "nb": 1,
+   "tranche": "225-300",
+   "texte": "1 x Recipe: Spotted Yellowtail (purchase after quest!)"
+  },
+  {
+   "objet": "Recipe: Poached Sunscale Salmon (purchase after quest!)",
+   "nb": 1,
+   "tranche": "225-300",
+   "texte": "1 x Recipe: Poached Sunscale Salmon (purchase after quest!)"
+  }
+ ],
+ "formateurs": [
+  "Alliance Apprentice/Journeyman: Tomas | Elwynn Forest | /way #1429 44.37 65.99",
+  "Alliance Apprentice/Journeyman: Zarrin | Teldrassil | /way #1438 57.12 61.3",
+  "Alliance Apprentice/Journeyman: Gremlock Pilsnor | Dun Morogh | /way #1426 47.67 52.31",
+  "Alliance Apprentice/Journeyman: Cook Ghilm | Dun Morogh | /way #1426 68.38 54.49",
+  "Alliance Apprentice/Journeyman: Zerril Softbreeze | Zephras Isle | /way #2521 43.8 43.8",
+  "Alliance Apprentice/Journeyman: Nyalah Brightfire | Zephras Isle | /way #2521 60.6 72.6",
+  "Alliance Apprentice/Journeyman: Stephen Ryback | Stormwind | /way #1453 78.17 53.1",
+  "Alliance Apprentice/Journeyman: Daryl Riknussun | Ironforge | /way #1455 60.08 36.43",
+  "Alliance Apprentice/Journeyman: Alegorn | Darnassus | /way #1457 49.03 21.24",
+  "Alliance Apprentice/Journeyman: Crystal Boughman | Redridge Mountains | /way #1433 17.69 43.47",
+  "Alliance Expert (vendor of Expert Cookbook, not a trainer): Shandira | Ashenvale | /way #1440 49.48 67.09",
+  "Alliance Artisan (questgiver of Clamlette Surprise): Dirge Quikcleave | Tanaris | /way #1446 52.63 28.11",
+  "Horde Apprentice/Journeyman: Cook Torka | Durotar | /way #1411 51.11 42.45",
+  "Horde Apprentice/Journeyman: Pyall Silentstride | Mulgore | /way #1412 44.92 61.67",
+  "Horde Apprentice/Journeyman: William Pickman | Tirisfal Glades | /way #1420 61.8 51.6",
+  "Horde Apprentice/Journeyman: Zerril Softbreeze | Zephras Isle | /way #2521 43.8 43.8",
+  "Horde Apprentice/Journeyman: Nyalah Brightfire | Zephras Isle | /way #2521 60.6 72.6",
+  "Horde Apprentice/Journeyman: Zamja | Orgrimmar | /way #1454 57.4 53.96",
+  "Horde Apprentice/Journeyman: Eunice Burch | Undercity | /way #1458 62.14 44.91",
+  "Horde Apprentice/Journeyman: Aska Mistrunner | Thunder Bluff | /way #1456 50.72 53.11",
+  "Horde Apprentice/Journeyman: Duhng | The Barrens | /way #1413 55.29 31.78",
+  "Horde Apprentice/Journeyman: Mudduk | Stranglethorn Vale | /way #1434 31.34 27.97",
+  "Horde Expert (vendor of Expert Cookbook, not a trainer): Wulan | Desolace | /way #1443 26.17 69.65",
+  "Horde Artisan (questgiver of Clamlette Surprise): Dirge Quikcleave | Tanaris | /way #1446 52.63 28.11"
+ ],
+ "remarques": "URL does not follow the <profession>-in-wow-forever-1-300 pattern (found via the method.gg professions page). Steps continuous 1-300, all quantities approximate ('~52x' etc.). Recipes for the fish crafts are bought from Cooking or Fishing Supplies vendors (listed in the shopping list). Contradictions on the page: the rank table says Journeyman and Expert need character level 1, but the step text says 'Requires level 10' (Journeyman) and 'Requires level 20' (Expert). The 150-225 text says to buy the Expert Cookbook in 'Ashenvale (Alliance) or Durotar (Horde)' but the Horde Expert vendor table lists Wulan in Desolace (/way #1443 26.17 69.65). The 225-300 shopping list includes '1 x Recipe: Poached Sunscale Salmon (purchase after quest!)' but no step uses it. The Clamlette Surprise items (12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss) are quest items, not crafts. Item tip: Cookie's Stirring Rod (drops from Cookie, The Deadmines) increases Cooking speed by 25%."
+}

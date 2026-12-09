@@ -1,0 +1,23 @@
+FARSIGHT : le compagnon « second écran » de WoW Forever
+======================================================
+
+INSTALLER
+1. Décompresse le dossier où tu veux, dans un endroit où tu peux écrire (par exemple Documents ou un disque de
+   jeux), pas dans Program Files : Farsight doit pouvoir s'y mettre à jour.
+2. Double-clic sur Farsight.exe.
+3. Au premier lancement, Farsight te demande où est installé World of Warcraft (souvent
+   C:\Program Files (x86)\World of Warcraft). Il y installe l'addon Farsight. Active-le dans la liste des addons
+   du jeu.
+4. En jeu, fais /reload une fois : tes personnages apparaissent en haut de Farsight.
+
+MISES À JOUR
+Quand une nouvelle version sort, « Une mise à jour est disponible » s'affiche en haut de Farsight. Un clic
+télécharge seulement ce qui a changé, puis Farsight redémarre tout seul. L'addon est mis à jour en même temps.
+
+TES DONNÉES
+Tes réglages, tes builds enregistrés et le journal de Farsight sont dans %APPDATA%\Farsight, pas dans le dossier du
+logiciel : une mise à jour ou une réinstallation ne les efface pas. Rien n'est envoyé sur Internet. Farsight
+télécharge seulement ses mises à jour (GitHub) et les modèles 3D de la visionneuse Wowhead.
+
+EN CAS DE SOUCI
+Le détail des erreurs est dans %APPDATA%\Farsight\farsight.log.

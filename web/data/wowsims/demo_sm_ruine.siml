@@ -1,0 +1,161 @@
+siml 1
+spec warlock
+talents "2550002013520105--0550205003"
+
+settings:
+  name "Player"
+  race orc
+  profession1 engineering
+  profession2 tailoring
+  distance_from_target 20
+  summon succubus
+  armor demon_armor
+  soul_shards 32
+
+gear:
+  head       spellweavers_turban + arcanum_of_focus
+  neck       nacreous_shell_necklace + necklace_spell_power
+  shoulder   burial_shawl
+  back       arcanoweave_cloak + cloak_subtlety
+  chest      robe_of_the_void + mystic_rugged_armor_kit
+  wrist      sublime_wristguards + bracer_greater_spellpower
+  hands      gloves_of_spell_mastery + mystic_rugged_armor_kit
+  waist      belt_of_the_archmage
+  legs       leggings_of_torment + arcanum_of_focus
+  feet       omnicast_boots + mystic_rugged_armor_kit
+  finger1    channelers_ring
+  finger2    rune_band_of_wizardry
+  trinket1   weakness_analyzer
+  trinket2   eye_of_the_beast
+  main_hand  sageblade + weapon_revelation
+  off_hand   therazanes_touch
+  ranged     skuls_ghastly_touch
+
+consumables:
+  flask flask_of_supreme_power
+  food baked_salmon
+  conjured demonic_rune
+  mh_imbue wizard_oil
+  potions minor_healing_potion,
+      lesser_healing_potion,
+      healing_potion,
+      full_moonshine,
+      greater_healing_potion,
+      minor_mana_potion,
+      minor_rejuvenation_potion,
+      mug_of_shimmer_stout,
+      minor_magic_resistance_potion,
+      lesser_mana_potion,
+      mana_potion,
+      superior_healing_potion,
+      shadow_protection_potion,
+      fire_protection_potion,
+      frost_protection_potion,
+      holy_protection_potion,
+      nature_protection_potion,
+      greater_mana_potion,
+      magic_resistance_potion,
+      wildvine_potion,
+      superior_mana_potion,
+      major_mana_potion,
+      major_healing_potion,
+      greater_frost_protection_potion,
+      greater_fire_protection_potion,
+      greater_nature_protection_potion,
+      greater_shadow_protection_potion,
+      greater_holy_protection_potion,
+      greater_arcane_protection_potion,
+      lily_root,
+      major_healing_draught,
+      superior_healing_draught,
+      major_mana_draught,
+      superior_mana_draught,
+      major_rejuvenation_potion,
+      combat_healing_potion,
+      combat_mana_potion,
+      minor_spellblasting_potion,
+      lesser_spellblasting_potion,
+      spellblasting_potion,
+      greater_spellblasting_potion,
+      superior_spellblasting_potion,
+      major_spellblasting_potion,
+      caustic_smog_potion,
+      dragonfire_potion,
+      potion_of_elemental_purging,
+      windstone,
+      perishable_minor_healing_potion,
+      perishable_lesser_healing_potion,
+      perishable_healing_potion,
+      tessas_tonic,
+      restored_healing_potion,
+      restored_mana_potion
+  conjured_items crystal_basilisk_spine,
+      healthstone,
+      greater_healthstone,
+      lesser_healthstone,
+      minor_healthstone,
+      major_healthstone,
+      whipper_root_tuber,
+      night_dragons_breath,
+      demonic_rune,
+      tea_with_sugar,
+      razorlash_root
+  extra gordok_green_grog, scroll_of_agility_iv
+  elixir greater_mageblood_elixir,
+      elixir_of_greater_fortitude,
+      greater_arcane_elixir,
+      elixir_of_the_owl,
+      elixir_of_shadow_power,
+      elixir_of_fire_power
+  mh_weapon_imbue major_spellstone
+  resource_pot major_mana_potion
+  offensive_pot major_spellblasting_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_wisdom 1
+
+party_buffs:
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude
+  grace_of_air_totem 1
+  windfury_totem, leader_of_the_pack, moonkin_aura
+
+debuffs:
+  judgement_of_wisdom, faerie_fire, expose_armor, sunder_armor, gift_of_arthas, curse_of_weakness
+
+apl:
+  var ${Doom tick} = 60s
+  var ${Agony time} =
+      not dot(bane_of_doom).is_active
+      and not dot(bane_of_agony).is_active
+      and (remaining_time < $doom_tick or not spell(bane_of_doom).is_ready)
+      and spell(bane_of_agony).expected_dpet > $dpet_non_dot
+  var ${DPET Non DoT} =
+      max(spell(shadow_bolt_rank9).expected_dpet, spell(searing_pain).expected_dpet, spell(death_coil).expected_dpet)
+
+prepull:
+  -1.5s cast item.headmasters_charge
+
+priority:
+  autocast_other_cooldowns
+  cast_warlock_assigned_curse if not warlock_assigned_curse_is_active
+  # group "Cooldowns"
+      if target.aura(bane_of_doom).is_active(include_reaction_time=true) and target.aura(bane_of_doom).remaining_time <= 2s
+      or target.aura(bane_of_doom).is_inactive(include_reaction_time=true) and not spell(bane_of_doom).is_ready and remaining_time > spell(bane_of_doom).time_to_ready + target.aura(bane_of_doom).duration
+      or remaining_time <= $doom_tick
+  cast bane_of_doom if remaining_time >= $doom_tick
+  cast shadow_bolt_rank9 if aura(shadow_trance).is_active
+  cast amplify_curse if $agony_time and not aura(amplify_curse).is_active
+  strict_multidot(bane_of_agony, max_dots=10, max_overlap=spell(bane_of_agony).cast_time)
+      if $agony_time
+  strict_multidot(corruption, max_dots=10, max_overlap=spell(corruption).cast_time)
+      if spell(corruption).expected_dpet > $dpet_non_dot
+  strict_multidot(siphon_life, max_dots=10, max_overlap=spell(siphon_life).cast_time)
+      if spell(siphon_life).expected_dpet > $dpet_non_dot
+  strict_multidot(immolate, max_dots=10, max_overlap=spell(immolate).cast_time)
+      if spell(immolate).expected_dpet > $dpet_non_dot
+  cast life_tap if current_mana_percent < 30% and remaining_time > 60s
+  cast shadow_bolt_rank9
+  cast life_tap

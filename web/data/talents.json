@@ -1,0 +1,28 @@
+{
+  "_source": "Arbre Givre du mage : calculateur de talents Wowhead Forever (relevé le 23/10/2026 ; Wowhead précise que ses données viennent de la BlizzCon et seront rafraîchies). Ordre bâti sur cet arbre, chaque palier vérifié (5/10/15/20 points dans Frost).",
+  "spec": "Frost (questing)",
+  "note": "With the Talented legacy perk, points come earlier (level 9 to 5): same order, just sooner. Respec at your class trainer.",
+  "order": [
+    { "lvl": 10, "t": "Improved Frostbolt", "r": 1, "why": "Frostbolt cast time -0.1 s" },
+    { "lvl": 11, "t": "Improved Frostbolt", "r": 2 },
+    { "lvl": 12, "t": "Improved Frostbolt", "r": 3 },
+    { "lvl": 13, "t": "Improved Frostbolt", "r": 4 },
+    { "lvl": 14, "t": "Improved Frostbolt", "r": 5, "why": "Frostbolt at 2.5 s" },
+    { "lvl": 15, "t": "Frostbite", "r": 1, "why": "chance to freeze the target in place" },
+    { "lvl": 16, "t": "Frostbite", "r": 2 },
+    { "lvl": 17, "t": "Ice Shards", "r": 1, "why": "more Frost crit damage" },
+    { "lvl": 18, "t": "Ice Shards", "r": 2 },
+    { "lvl": 19, "t": "Ice Shards", "r": 3 },
+    { "lvl": 20, "t": "Ice Lance", "r": 1, "why": "instant, big damage on frozen targets (needs 10 points)" },
+    { "lvl": 21, "t": "Frost Channeling", "r": 1, "why": "cheaper Frost spells: less drinking" },
+    { "lvl": 22, "t": "Frost Channeling", "r": 2 },
+    { "lvl": 23, "t": "Frost Channeling", "r": 3 },
+    { "lvl": 24, "t": "Ice Shards", "r": 4, "why": "15th point: opens Shatter" },
+    { "lvl": 25, "t": "Shatter", "r": 1, "why": "more crit on frozen targets" },
+    { "lvl": 26, "t": "Shatter", "r": 2 },
+    { "lvl": 27, "t": "Shatter", "r": 3 },
+    { "lvl": 28, "t": "Ice Shards", "r": 5 },
+    { "lvl": 29, "t": "Frostbite", "r": 3, "why": "20th point: opens Fingers of Frost" },
+    { "lvl": 30, "t": "Fingers of Frost", "r": 1, "why": "procs that make Ice Lance hit as if frozen" }
+  ]
+}

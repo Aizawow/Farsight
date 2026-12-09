@@ -1,0 +1,141 @@
+{
+ "metier": "Skinning",
+ "url": "https://www.method.gg/wow-forever/skinning-in-wow-forever-leveling-guide-skinning-items-enchants-trainers",
+ "date": "2026-11-14",
+ "auteur": "Tayder",
+ "date_texte": "Written by Tayder - 14th November 2026",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 75,
+   "recette": "Rockhide Boars / Forest Bears / Prowlers (to 50), then Eastvale Logging Camp (to 75), Elwynn Forest",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "/way #1429 46.20 62.20 Helene Peltskinner",
+   "texte": "Alliance players should start just south of Goldshire focusing on Rockhide Boars, Forest Bears and Prowlers until you hit level 50 in Skinning. Once you hit Level 50 in Skinning head back to Goldshire and learn Journeyman Skinning from Helene Peltskinner. After you have learnt Journeyman Skinning from Helene Peltskinner, head east towards the Eastvale Logging Camp and continue leveling skinning to level 75."
+  },
+  {
+   "de": 1,
+   "a": 75,
+   "recette": "Scorpids / Raptors / Thunderlizards, Durotar",
+   "nb": null,
+   "faction": "Horde",
+   "note": "/way #1454 63.20 45.60 Thuwd",
+   "texte": "Horde players should start in Durotar, starting in the South and working your way towards the North East of Durotar as you increase your Skinning skill. When you reach Skinning Level 50 you can learn Journeyman Skinning from Thuwd in Orgrimmar. The main mobs you will be skinning are Scorpids, Raptors and Thunderlizards."
+  },
+  {
+   "de": 75,
+   "a": 125,
+   "recette": "Thistle Bears / Forestrider Fledglings / Moonstalkers, then (from 100) Monstalker Sire / Foreststrider / Grizzled Thistle Bear / Monstalker Matriarchs / Giant Foreststrider, Darkshore",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "/way #1440 50.00 67.20 Jayla",
+   "texte": "we recommend Darkshore due to the density of mobs. When you first enter Darkshore you should focus on skinning Thistle Bears, Forestrider Fledglings and Moonstalkers. [...] Once you hit Skinning Level 100 you should focus on the higher level mobs like Monstalker Sire, Foreststrider, Grizzled Thistle Bear, Monstalker Matriarchs and Giant Foreststrider. After you hit Skinning Level 125 you can learn Expert Skinning from Jayla in Ashernvale."
+  },
+  {
+   "de": 75,
+   "a": 125,
+   "recette": "Plainstriders / Raptors / Giraffes / Prowlers / Hyenas, The Barrens",
+   "nb": null,
+   "faction": "Horde",
+   "note": "/way #1413 45.00 59.00 Dranh",
+   "texte": "For Horde players you should go to The Barrens to continue leveling Skinning. [...] Once you have hit Skinning Level 125 you can learn Expert Skinning from Dranh at Camp Taurajo in The Barrens. The main mobs you will be Skinning are Plainstriders, Raptors, Giraffes, Prowlers and Hyenas."
+  },
+  {
+   "de": 125,
+   "a": 175,
+   "recette": "Wolves / Worgens, Duskwood",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "",
+   "texte": "For Alliance players we recommend Skinning in Duskwood until you reach Skinning level 175 [...] In Duskwood you will mainly be skinning Wolves and Worgens found across the zone."
+  },
+  {
+   "de": 175,
+   "a": 225,
+   "recette": "Panthers / Tigers / Gorillas / River Crocodiles / Raptors, Stranglethorn Vale",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "Artisan at 200 from any Skinning trainer in the major cities.",
+   "texte": "then move to Stranglethorn Vale until you reach Skinning level 225. [...] Once you hit Skinning Skill 175 you should move to Stranglethorn Vale and focus on skinning Panthers, Tigers, Gorillas, River Crocodiles and Raptors."
+  },
+  {
+   "de": 125,
+   "a": 175,
+   "recette": "Plainstriders / Raptors / Giraffes / Prowlers / Hyenas, The Barrens (further South)",
+   "nb": null,
+   "faction": "Horde",
+   "note": "",
+   "texte": "Horde players can continue Skinning in The Barrens, heading further South as your skinning level increases. In The Barrens you will still be skinning Plainstriders, Raptors, Giraffes, Prowlers and Hyenas. Once you hit Skinning level 175 points will become more infrequent"
+  },
+  {
+   "de": 175,
+   "a": null,
+   "recette": "Thousand Needles",
+   "nb": null,
+   "faction": "Horde",
+   "note": "End not given in the text (section heading is 125-225); no mobs named.",
+   "texte": "so we recommend moving to Thousand Needles from 175 onwards."
+  },
+  {
+   "de": 225,
+   "a": null,
+   "recette": "Tallstriders / Lions / Coyotes / Crabs / Buzzards / Vipers / Crocs, Riverglades (character level 30-40)",
+   "nb": null,
+   "faction": "Both",
+   "note": "End skill not given; condition is character level 30-40.",
+   "texte": "If you are still between Level 30-40 we recommend using a new zone added in WoW Forever, the Riverglades. This zone has a large amount of skinable mobs in a handful of different areas including Tallstriders, Lions, Coyotes, Crabs, Buzzards, Vipers and Crocs."
+  },
+  {
+   "de": 250,
+   "a": null,
+   "recette": "Wolves, The Hinterlands (character level above 40)",
+   "nb": null,
+   "faction": "Both",
+   "note": "End skill not given.",
+   "texte": "Once you are above level 40 and at 250 Skinning level or higher we recommend moving over to The Hinterlands. In this zone you will primarily be skinning wolves spread across the zone heading further East into the zone as your skinning level increases."
+  },
+  {
+   "de": 275,
+   "a": 300,
+   "recette": "West of Un'goro Crater",
+   "nb": null,
+   "faction": "Both",
+   "note": "",
+   "texte": "For Skinning Levels 275-300 we recommend using Un'goro Crater sticking to the West of the zone until you reach skinning level 300."
+  }
+ ],
+ "materiaux": [],
+ "formateurs": [
+  "Columns: NPC Name | Zone | Coordinates | Maximum Rank",
+  "Alliance: Terunne Bearshaper | Teldrassil | /way #1438 59.40 38.60 | Apprentice",
+  "Alliance: Riley Peltskinner | Elwynn Forest | /way #1429 46.20 62.20 | Apprentice",
+  "Alliance: Brighid Stormflayer | Dun Morogh | /way #1426 29.20 67.60 | Apprentice",
+  "Alliance: Mendalass Tattermend | Zephras Isle | /way #2521 43.25 43.37 | Apprentice",
+  "Alliance: Eladriel | Darnassus | /way #1457 64.20 22.10 | All Ranks",
+  "Alliance: Maris Granger | Stormwind City | /way #1453 72.20 62.50 | All Ranks",
+  "Alliance: Balthus Stoneflayer | Ironforge | /way #1455 39.70 32.30 | All Ranks",
+  "Alliance: Jayla | Ashernvale | /way #1440 49.90 67.20 | All Ranks",
+  "Horde: Nawka Wildsong | Mulgore | /way #1412 44.60 76.80 | Apprentice",
+  "Horde: Kagil | Durotar | /way #1411 40.80 67.80 | Apprentice",
+  "Horde: Margaret Weaver | Tirisfal Glades | /way #1420 32.60 65.60 | Apprentice",
+  "Horde: Mendalass Tattermend | Zephras Isle | /way #2521 43.25 43.37 | Apprentice",
+  "Horde: Thuwd | Orgrimmar | /way #1454 63.20 45.40 | All Ranks",
+  "Horde: Mooranta | Thunderbluff | /way #1456 44.60 42.90 | All Ranks",
+  "Horde: Killian Hagey | Undercity | /way #1458 70.20 59.10 | All Ranks",
+  "Horde: Kulleg Stonehorn | Feralas | /way #1444 74.50 43.00 | All Ranks",
+  "Alliance Journeyman: /way #1429 46.20 62.20 Helene Peltskinner (Goldshire)",
+  "Horde Journeyman: /way #1454 63.20 45.60 Thuwd (Orgrimmar)",
+  "Alliance Expert: /way #1440 50.00 67.20 Jayla (Ashernvale)",
+  "Horde Expert: /way #1413 45.00 59.00 Dranh (Camp Taurajo, The Barrens)",
+  "Artisan (200): any Skinning trainer in the major cities like Stormwind, Ironforge and Darnassus (Alliance text)",
+  "Skinning can also be learned from Pelt Collecting For Beginners, reward of an early quest in the starting areas."
+ ],
+ "objets": [
+  "Keen Skinning Knife (+3 Skinning), Horde, quest Unwelcome Guests",
+  "Cartilage Shapers (+4 Skinning), Lyn The Ignored, City of Dalaran (Leather gloves)",
+  "Enchant Gloves - Skinning (+5 Skinning)",
+  "Enchant Gloves - Advanced Skinning (+10 Skinning)"
+ ],
+ "remarques": "Gathering guide by zones and mobs, no quantities. The page intro says 'how to level your Skinning from 1-225 (soon to be 300)' but a 225-300 section exists. Several end skills are not written: Horde Thousand Needles ('from 175 onwards', section 125-225), Riverglades (from 225, condition character level 30-40), The Hinterlands (from 250 and character level above 40); left null. The 225-300 text says 'all three of these zones' (Riverglades, Hinterlands, Un'goro). Names copied as written including typos: 'Ashernvale' (Ashenvale), 'Monstalker' (Moonstalker), 'Thunderbluff'. The trainer table gives Helene Peltskinner's coordinates for Riley Peltskinner (same /way #1429 46.20 62.20). Thuwd is /way #1454 63.20 45.40 in the table and 63.20 45.60 in the text. Max reachable with items + enchant: 317."
+}

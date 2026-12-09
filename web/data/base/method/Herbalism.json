@@ -1,0 +1,125 @@
+{
+ "metier": "Herbalism",
+ "url": "https://www.method.gg/wow-forever/herbalism-in-wow-forever-leveling-guide-herbalism-items-enchants-trainers",
+ "date": "2026-11-05",
+ "auteur": "Roguery",
+ "date_texte": "Written by Roguery - 5th November 2026",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 75,
+   "recette": "Peacebloom / Silverleaf / Earthroot (from 15), Teldarssil",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "Route: Dolanaar to Darnassus then south, loop back to Dolanaar. If busy, bigger laps north towards the oracle glade.",
+   "texte": "For Alliance leveling Herbalism in WoW Forever from 1 - 75 we recommend farming in Teldarssil. [...] You will find Peacebloom , Silverleaf and Earthroot along this route, but will be unable to pick the Earthroot until 15."
+  },
+  {
+   "de": 1,
+   "a": 75,
+   "recette": "Peacebloom / Silverleaf / Earthroot (from 15), Mulgore",
+   "nb": null,
+   "faction": "Horde",
+   "note": "Route starts a little north of Bloodhoof Village, lap around Thunderbluff, back to Bloodhoof. If busy, go south of Bloodhoof then east towards the Barrens entrance and north.",
+   "texte": "For Horde leveling Herbalism in WoW Forever from 1 - 75 we recommend farming in Mulgore. [...] You will find Peacebloom , Silverleaf and Earthroot along this route, but will be unable to pick the Earthroot until 15."
+  },
+  {
+   "de": 75,
+   "a": 115,
+   "recette": "Mageroyal / Briarthorn / Stranglekelp, Loch Modan",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "Route does not pass a town, detour to drop off herbs.",
+   "texte": "From 75 - 115 you will mostly be picking Mageroyal , Briarthorn and Stranglekelp . You will also need to train Journeyman Herbalism. For Alliance we found Loch Modan to be the most dense. You will be unable to collect Stranglekelp until you reach level 85."
+  },
+  {
+   "de": 75,
+   "a": 115,
+   "recette": "Mageroyal / Briarthorn / Stranglekelp, The Barrens",
+   "nb": null,
+   "faction": "Horde",
+   "note": "North of the Barrens if low level, south if higher level. Quite a few hostile enemies.",
+   "texte": "From 75 - 115 you will mostly be picking Mageroyal , Briarthorn and Stranglekelp . You will also need to train Journeyman Herbalism. For Horde we found the Barrens to be the best for getting your Herbalism from 75 - 115."
+  },
+  {
+   "de": 115,
+   "a": 170,
+   "recette": "Bruiseweed / Wild Steelbloom / Stranglekelp / Kingsblood (from 125) / Liferoot (from 150), Wetlands",
+   "nb": null,
+   "faction": "Alliance",
+   "note": "Large loop starting at Menethil Harbor (mailbox).",
+   "texte": "From 115 to 170 you will be able to pick Bruiseweed , Wild Steelbloom , Stranglekelp , Kingsblood and Liferoot . [...] you will not be able to pick Kingsblood until 125 or Liferoot until 150. Make sure at 150 you visit the trainer to learn Expert Herbalism. As an Alliance our preferred zone is wetlands"
+  },
+  {
+   "de": 115,
+   "a": 170,
+   "recette": "Bruiseweed / Wild Steelbloom / Stranglekelp / Kingsblood (from 125) / Liferoot (from 150), Hillsbrad Foothills",
+   "nb": null,
+   "faction": "Horde",
+   "note": "Route passes Tarren Mill (mailbox).",
+   "texte": "From 115 to 170 you will be able to pick Bruiseweed , Wild Steelbloom , Stranglekelp , Kingsblood and Liferoot . [...] you will not be able to pick Kingsblood until 125 or Liferoot until 150. Make sure at 150 you visit the trainer to learn Expert Herbalism. As Horde we would recommend Hillsbrad Foothills"
+  },
+  {
+   "de": 170,
+   "a": 205,
+   "recette": "Kingsblood / Liferoot / Fadeleaf / Goldthorn / Khadgar's Whisker (from 185), Stranglethron Vale",
+   "nb": null,
+   "faction": "Both",
+   "note": "Loop passes Grom'Gol and the Alliance camp in the north (mail).",
+   "texte": "At level 170 to 205, we recommend both Horde and Alliance to farm in Stranglethron Vale. In this area you will be able to find Kingsblood , Liferoot , Fadeleaf , Goldthorn and once you reach 185 Khadgar's Whisker ."
+  },
+  {
+   "de": 205,
+   "a": 230,
+   "recette": "Purple Lotus / Firebloom, Tanaris",
+   "nb": null,
+   "faction": "Both",
+   "note": "Page: 'At this point you can learn Artisan Herbalism as long as you are level 25 or higher. We were unable to reliably test anything on the Beta due to high level enemies, so everything beyond this point is based on speculation.'",
+   "texte": "At 205 for both Horde and Alliance, we recommend farming in Tanaris [...] In this Zone you will find Purple Lotus and Firebloom ."
+  },
+  {
+   "de": 230,
+   "a": 270,
+   "recette": "Sungrass / Purple Lotus / Ghost Mushroom / Golden Sansam, The Hinterlands",
+   "nb": null,
+   "faction": "Both",
+   "note": "Preferred route (two routes for the same range: this one and Feralas).",
+   "texte": "From 230 to 270 we recommend farming in the Hinterlands as this has the most Sungrass . If the zone is particularly busy, Feralas works as a pretty good alternative."
+  },
+  {
+   "de": 230,
+   "a": 270,
+   "recette": "Sungrass / Purple Lotus / Ghost Mushroom / Golden Sansam, Feralas",
+   "nb": null,
+   "faction": "Both",
+   "note": "Alternative route (same range as The Hinterlands).",
+   "texte": "If the zone is particularly busy, Feralas works as a pretty good alternative. Sungrass , Purple Lotus , Ghost Mushroom and Golden Sansam can be collected in both zones although we found Sungrass to be much easier to collect in the Hinterlands."
+  },
+  {
+   "de": 270,
+   "a": 300,
+   "recette": "Sungrass / Gromsblood / Golden Sansam / Dreamfoil / Mountain Silversage / Plaguebloom, Felwood",
+   "nb": null,
+   "faction": "Both",
+   "note": "If already max level, other zones may be better including Mount Hyjal (not tested in beta).",
+   "texte": "From 270 to 300 we would recommend farming in Felwood as this is the lowest level zone where max level herbs can spawn. [...] Along this route you will find Sungrass , Gromsblood , Golden Sansam , Dreamfoil , Mountain Silversage and Plaguebloom ."
+  }
+ ],
+ "materiaux": [],
+ "formateurs": [
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Nancy Songflower | Northshire | /way #1429 52.42 43.83",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Emrys Flintbeard | Coldridge Valley | /way #1426 28.84 66.63",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Eleyna Duskbreeze | Shadowglen | /way #1438 59.84 41.63",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Zor'la | Valley of Trials | /way #1411 42.84 67.63",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Garan Sunstrider | Red Cloud Mesa | /way #1412 44.24 77.83",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Florence Nightshade | Death Knell | /way #1420 32.43 65.24",
+  "Apprentice, starting zones (also give a quest rewarding Wild Harvest): Halassa Fernbreeze | Shen'dar Village | /way #2521 43.04 43.63",
+  "Beyond Apprentice, main city trainers: Alliance /way #1453 54.43 84.04 Tannysa (Stormwind); Horde /way #1454 55.6 39.6 Jandi (Orgrimmar). 'You will need the specific character and herbalism level to learn the next rank of Herbalism.'"
+ ],
+ "objets": [
+  "Herbalist's Gloves (+5, level 22, Leatherworking, BoE)",
+  "Formula: Enchant Gloves - Herbalism (+2) / Formula: Enchant Gloves - Advanced Herbalism (+5)",
+  "Goldthorn Tea (+15 Herbalism for 15 mins, Cooking 215, recipe from Razorfen Downs)"
+ ],
+ "remarques": "Gathering guide; routes are map images on the page (only zone names in text). Faction split for 1-170, shared zones from 170. No rank table and no skill/level numbers for ranks except: 'train Journeyman' in 75-115 (no skill number), 'Make sure at 150 you visit the trainer to learn Expert Herbalism', and Artisan 'as long as you are level 25 or higher' at 205. Names copied as written including typos: 'Teldarssil' (Teldrassil), 'Stranglethron Vale' (Stranglethorn Vale), 'Thunderbluff', 'level 85' for Stranglekelp (means skill 85). Everything from 205 is 'based on speculation' per the page (not tested in beta). 230-270 has two zones (Hinterlands preferred, Feralas alternative) as two steps. Page has two empty H2 headings (layout). No shopping list."
+}

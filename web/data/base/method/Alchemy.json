@@ -1,0 +1,306 @@
+{
+ "metier": "Alchemy",
+ "url": "https://www.method.gg/wow-forever/alchemy-in-wow-forever-leveling-guide-and-trainers",
+ "date": "2026-11-15",
+ "auteur": "Tayder",
+ "date_texte": "Written by Tayder - 15th November 2026",
+ "rangs": [
+  "Alchemy Skill | Skill Range | Skill Required | Required Level",
+  "Apprentice | 1-75 | 0 | 5",
+  "Journeyman | 75-150 | 50 | 10",
+  "Expert | 150-225 | 125 | 20",
+  "Artisan | 225-300 | 200 | 35"
+ ],
+ "etapes": [
+  {
+   "de": 1,
+   "a": 10,
+   "recette": "Minor Arcane Elixir",
+   "nb": 9,
+   "note": "Quantity: 9; Rank-Up Tiers: 10 / 12 / 15",
+   "texte": "1-10 | Minor Arcane Elixir | 9 | 10 / 12 / 15",
+   "section": "Alchemy Leveling 1-75"
+  },
+  {
+   "de": 10,
+   "a": 55,
+   "recette": "Elixir Of Minor Defense",
+   "nb": 45,
+   "note": "Quantity: 45; Rank-Up Tiers: 55 / 75 / 95",
+   "texte": "10-55 | Elixir Of Minor Defense | 45 | 55 / 75 / 95",
+   "section": "Alchemy Leveling 1-75"
+  },
+  {
+   "de": 55,
+   "a": 75,
+   "recette": "Elixir Of Minor Fortitude",
+   "nb": 20,
+   "note": "Quantity: 20; Rank-Up Tiers: 50 / 80 / 100 / 120",
+   "texte": "55-75 | Elixir Of Minor Fortitude | 20 | 50 / 80 / 100 / 120",
+   "section": "Alchemy Leveling 1-75"
+  },
+  {
+   "de": 75,
+   "a": 90,
+   "recette": "Elixir Of Minor Fortitude",
+   "nb": null,
+   "note": "Quantity: Until 90; Rank-Up Tiers: 50 / 80 / 100 / 120 (no number given, nb left null)",
+   "texte": "75-90 | Elixir Of Minor Fortitude | Until 90 | 50 / 80 / 100 / 120",
+   "section": "Alchemy Leveling 75 - 150"
+  },
+  {
+   "de": 90,
+   "a": 120,
+   "recette": "Elixir Of Wisdom",
+   "nb": 30,
+   "note": "Quantity: 30; Rank-Up Tiers: 90 / 120 / 140 / 160",
+   "texte": "90-120 | Elixir Of Wisdom | 30 | 90 / 120 / 140 / 160",
+   "section": "Alchemy Leveling 75 - 150"
+  },
+  {
+   "de": 120,
+   "a": 135,
+   "recette": "Lesser Mana Potion",
+   "nb": 15,
+   "note": "Quantity: 15; Rank-Up Tiers: 120 / 145 / 165 / 185",
+   "texte": "120-135 | Lesser Mana Potion | 15 | 120 / 145 / 165 / 185",
+   "section": "Alchemy Leveling 75 - 150"
+  },
+  {
+   "de": 135,
+   "a": 150,
+   "recette": "Fire Oil",
+   "nb": 15,
+   "note": "Quantity: 15; Rank-Up Tiers: 130 / 150 / 160 / 170. Page note after the table: \"Fire Oil: Keep the Fire Oil you made for the next section.\"",
+   "texte": "135-150 | Fire Oil | 15 | 130 / 150 / 160 / 170",
+   "section": "Alchemy Leveling 75 - 150"
+  },
+  {
+   "de": 150,
+   "a": 165,
+   "recette": "Elixir Of Fire Power",
+   "nb": 15,
+   "note": "Quantity: 15; Rank-Up Tiers: 140 / 165 / 185 / 205",
+   "texte": "150-165 | Elixir Of Fire Power | 15 | 140 / 165 / 185 / 205",
+   "section": "Alchemy Leveling 150 - 225"
+  },
+  {
+   "de": 165,
+   "a": 195,
+   "recette": "Mana Potion",
+   "nb": null,
+   "note": "Quantity: Until 195; Rank-Up Tiers: 160 / 180 / 200 / 220 (no number given, nb left null)",
+   "texte": "165-195 | Mana Potion | Until 195 | 160 / 180 / 200 / 220",
+   "section": "Alchemy Leveling 150 - 225"
+  },
+  {
+   "de": 195,
+   "a": 225,
+   "recette": "Nature Protection Potion",
+   "nb": null,
+   "note": "Quantity: Until 225; Rank-Up Tiers: 190 / 210 / 230 / 250 (no number given, nb left null). Page note: \"For 195-225: You will need to purchase the Recipe: Nature Protection Potion from Glyx Brewright in Booty Bay.\" /way #1434 28.11 78.11 Glyx Brewright",
+   "texte": "195-225 | Nature Protection Potion | Until 225 | 190 / 210 / 230 / 250",
+   "section": "Alchemy Leveling 150 - 225"
+  },
+  {
+   "de": 225,
+   "a": 230,
+   "recette": "Nature Protection Potion",
+   "nb": null,
+   "note": "Quantity: Until 230; Rank-Up Tiers: 190 / 210 / 230 / 250 (no number given, nb left null)",
+   "texte": "225-230 | Nature Protection Potion | Until 230 | 190 / 210 / 230 / 250",
+   "section": "Alchemy Leveling 225-300"
+  },
+  {
+   "de": 230,
+   "a": 265,
+   "recette": "Dreamless Sleep Potion",
+   "nb": null,
+   "note": "Quantity: Until 265; Rank-Up Tiers: 230 / 245 / 265 / 285 (no number given, nb left null)",
+   "texte": "230-265 | Dreamless Sleep Potion | Until 265 | 230 / 245 / 265 / 285",
+   "section": "Alchemy Leveling 225-300"
+  },
+  {
+   "de": 265,
+   "a": 300,
+   "recette": "Elixir Of Greater Defense",
+   "nb": null,
+   "note": "Quantity: Until 300; Rank-Up Tiers: 265 / 280 / 300 / 320 (no number given, nb left null)",
+   "texte": "265-300 | Elixir Of Greater Defense | Until 300 | 265 / 280 / 300 / 320",
+   "section": "Alchemy Leveling 225-300"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Peacebloom",
+   "nb": 74,
+   "tranche": "1-75",
+   "texte": "Peacebloom x 74"
+  },
+  {
+   "objet": "Silverleaf",
+   "nb": 45,
+   "tranche": "1-75",
+   "texte": "Silverleaf x 45"
+  },
+  {
+   "objet": "Earthroot",
+   "nb": 40,
+   "tranche": "1-75",
+   "texte": "Earthroot x 40"
+  },
+  {
+   "objet": "Empty Vial",
+   "nb": 74,
+   "tranche": "1-75",
+   "texte": "Empty Vial x 74"
+  },
+  {
+   "objet": "Earthroot",
+   "nb": 30,
+   "tranche": "75-150",
+   "texte": "Earthroot x 30"
+  },
+  {
+   "objet": "Peacebloom",
+   "nb": 15,
+   "tranche": "75-150",
+   "texte": "Peacebloom x 15"
+  },
+  {
+   "objet": "Mageroyal",
+   "nb": 45,
+   "tranche": "75-150",
+   "texte": "Mageroyal x 45"
+  },
+  {
+   "objet": "Briarthorn",
+   "nb": 60,
+   "tranche": "75-150",
+   "texte": "Briarthorn x 60"
+  },
+  {
+   "objet": "Stranglekelp",
+   "nb": 15,
+   "tranche": "75-150",
+   "texte": "Stranglekelp x 15"
+  },
+  {
+   "objet": "Firefin Snapper",
+   "nb": 30,
+   "tranche": "75-150",
+   "texte": "Firefin Snapper x 30"
+  },
+  {
+   "objet": "Empty Vial",
+   "nb": 75,
+   "tranche": "75-150",
+   "texte": "Empty Vial x 75"
+  },
+  {
+   "objet": "Kingsblood",
+   "nb": 51,
+   "tranche": "150-225",
+   "texte": "Kingsblood x 51"
+  },
+  {
+   "objet": "Stranglekelp",
+   "nb": 69,
+   "tranche": "150-225",
+   "texte": "Stranglekelp x 69"
+  },
+  {
+   "objet": "Liferoot",
+   "nb": 33,
+   "tranche": "150-225",
+   "texte": "Liferoot x 33"
+  },
+  {
+   "objet": "Leaded Vial",
+   "nb": 84,
+   "tranche": "150-225",
+   "texte": "Leaded Vial x 84"
+  },
+  {
+   "objet": "Liferoot",
+   "nb": 8,
+   "tranche": "225-300",
+   "texte": "Liferoot x 8"
+  },
+  {
+   "objet": "Stranglekelp",
+   "nb": 8,
+   "tranche": "225-300",
+   "texte": "Stranglekelp x 8"
+  },
+  {
+   "objet": "Leaded Vial",
+   "nb": 8,
+   "tranche": "225-300",
+   "texte": "Leaded Vial x 8"
+  },
+  {
+   "objet": "Purple Lotus",
+   "nb": 120,
+   "tranche": "225-300",
+   "texte": "Purple Lotus x 120"
+  },
+  {
+   "objet": "Crystal Vial",
+   "nb": 163,
+   "tranche": "225-300",
+   "texte": "Crystal Vial x 163"
+  },
+  {
+   "objet": "Sungrass",
+   "nb": 43,
+   "tranche": "225-300",
+   "texte": "Sungrass x 43"
+  },
+  {
+   "objet": "Stonescale Oil",
+   "nb": 86,
+   "tranche": "225-300",
+   "texte": "Stonescale Oil x 86"
+  }
+ ],
+ "recettes_utilisees": [
+  "Minor Arcane Elixir | Automatically unlocked by learning Alchemy | Alchemy Skill Level 1",
+  "Elixir of Minor Defense | Automatically unlocked by learning Alchemy | Alchemy Skill Level 1",
+  "Elixir of Minor Fortitude | Any Journeyman Alchemy Trainer or above | Alchemy Skill Level 50",
+  "Elixir of Minor Fortitude | Any Journeyman Alchemy Trainer or above | Alchemy Skill Level 50",
+  "Elixir of Wisdom | Any Expert Alchemy Trainer of above | Alchemy Skill Level 90",
+  "Lesser Mana Potion | Any Expert Alchemy Trainer or above | Alchemy Skill Level 120",
+  "Fire Oil | Any Expert Alchemy Trainer or above | Alchemy Skill Level 130",
+  "Elixir of Fire Power | Any Artisan Alchemy Trainer or above | Alchemy Skill Level 140",
+  "Mana Potion | Any Artisan Alchemy Trainer or above | Alchemy Skill Level 160",
+  "Nature Protection Potion | Glyx Brewight (Vendor) in Booty Bay | Alchemy Skill Level 190",
+  "Recipe: Nature Protection Potion | Glyx Brewight (Vendor) in Booty Bay | Alchemy Skill Level 190",
+  "Dreamless Sleep Potion | Any Master Alchemy Trainer | Alchemy Skill Level 230",
+  "Elixir Of Greater Defense | Vendor (Kor’geld for Horde and Soolie Berryfizz for Alliance) | Alchemy Skill Level 265"
+ ],
+ "formateurs": [
+  "Columns: Trainer Name | Zone | Coordinates | Maximum Rank",
+  "Alliance: Cyndra Kindwhisper | Teldrassil | /way #1438 57.63 60.69 | Apprentice",
+  "Alliance: Milla Fairancora | Darnassus | /way #1457 55.25 22.53 | Apprentice",
+  "Alliance: Tel’Athir | Stormwind | /way #1453 55.59 85.48 | Apprentice",
+  "Alliance: Alchemist Mallory | Elwynn Forest | /way #1429 39.82 48.39 | Apprentice",
+  "Alliance: Vosur Brakthel | Ironforge | /way #1455 66.37 55.19 | Apprentice",
+  "Alliance: Nyassa Swiftdraught | Zephras Isle | /way #2521 43.72 43.46 | Apprentice",
+  "Alliance: Lilyssia Nightbreeze | Stormwind City | /way #1453 55.70 86.10 | Journeyman",
+  "Alliance: Sylvanna Forestmoon | Darnassus | /way #1457 56.10 24.10 | Journeyman",
+  "Alliance: Ainetil | Darnassus | /way #1457 54.90 24.00 | Expert",
+  "Alliance: Kylanna Windwhisper | Feralas | /way #1444 32.60 43.80 | Artisan",
+  "Horde: Whuut | Orgrimmar | /way #1454 55.90 33.10 | Apprentice",
+  "Horde: Miao’zan | Durotar | /way #1411 55.40 74.00 | Apprentice",
+  "Horde: Carolai Anise | Tirisdal Glades | /way #1420 59.50 52.20 | Apprentice",
+  "Horde: Doctor Martin Felben | Undercity | /way #1458 46.40 74.10 | Apprentice",
+  "Horde: Kray | Thunderbluff | /way #1456 46.80 34.40 | Apprentice",
+  "Horde: Nyassa Swiftdraught | Zephras Isle | /way #2521 43.72 43.46 | Apprentice",
+  "Horde: Yelmak | Orgrimmar | /way #1454 56.70 33.20 | Journeyman",
+  "Horde: Doctor Marsh | Undercity | /way #1458 51.30 74.20 | Journeyman",
+  "Horde: Doctor Herbert Halsey | Undercity | /way #1458 47.80 73.20 | Expert",
+  "Horde: Rogvar | Swamp of Sorrows | /way #1435 48.50 55.80 | Artisan"
+ ],
+ "remarques": "Steps are continuous 1-300, no gap or overlap. Quantity is written 'Until 90', 'Until 195', 'Until 225', 'Until 230', 'Until 265', 'Until 300' for 6 steps, so nb is null there. Step 75-90 Elixir Of Minor Fortitude continues the 55-75 step. The intro text says the section covers 'to get to Alchemy skill 225' but the tables go to 300. Shopping list items (Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp, Firefin Snapper, Kingsblood, Liferoot, Purple Lotus, Sungrass, Stonescale Oil...) are not broken down per recipe on the page; reagents per craft are not given. Rank table says Journeyman needs character level 10, Expert 20, Artisan 35 (Apprentice level 5). Recipes table: Elixir Of Greater Defense comes from a vendor (Kor'geld for Horde, Soolie Berryfizz for Alliance); Dreamless Sleep Potion from 'Any Master Alchemy Trainer'; the vendor name is spelled 'Glyx Brewright' in the text and 'Glyx Brewight' in the recipes table. Recipes table says Elixir of Wisdom from 'Any Expert Alchemy Trainer of above' (sic). Trainer zones written as on page ('Thunderbluff', 'Tirisdal Glades' sic for Tirisfal Glades)."
+}

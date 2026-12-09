@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture du jeu</title>
+<link rel="stylesheet" href="style.css?v=20261204g">
+<style>
+  .cal { padding: 14px; max-width: 640px; }
+  #codeInfo { margin-top: 8px; line-height: 1.6; }
+  #codeInfo code { color: var(--vert); }
+</style>
+<script src="langue.js?v=20261204a"></script>
+</head>
+<body>
+<header class="barre">
+  <div class="marque"><span class="f">Forever</span><span class="r">Route</span> <small>lecture du jeu</small></div>
+  <div class="espace"></div>
+  <span class="langue" id="langue"><button data-l="en">EN</button><button data-l="fr">FR</button></span>
+  <a class="petit lien" href="/">Retour à la page</a>
+</header>
+<div class="cal">
+  <div class="carteau" style="border-color:var(--or)">
+    <h3>Code de l'addon Farsight</h3>
+    <p class="petit" data-en="The Farsight addon shows a small black and white code under the minimap, like a QR code,
+      with your level, map, position, professions and quest progress. Farsight finds it by itself, even if you move it.
+      Nothing to set up: just keep any window from covering it. &lt;b&gt;/fs code&lt;/b&gt; hides or shows it.">L'addon Farsight
+      affiche sous la mini-carte un petit code noir et blanc, comme un QR code : niveau, carte, position, métiers et
+      progression des quêtes. Farsight le trouve tout seul, même si tu le déplaces. Rien à régler : il faut seulement
+      qu'aucune fenêtre ne passe par-dessus. <b>/fs code</b> le cache ou le remontre.</p>
+    <div id="codeInfo" class="petit">...</div>
+  </div>
+</div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+// métiers lus dans le code (ils passent un par un, toutes les 1,5 s)
+const NOMS_METIERS = { 171: ["alchimie", "Alchemy"], 164: ["forge", "Blacksmithing"], 185: ["cuisine", "Cooking"],
+  333: ["enchantement", "Enchanting"], 202: ["ingénierie", "Engineering"], 129: ["secourisme", "First Aid"],
+  356: ["pêche", "Fishing"], 182: ["herboristerie", "Herbalism"], 165: ["travail du cuir", "Leatherworking"],
+  186: ["minage", "Mining"], 393: ["dépeçage", "Skinning"], 197: ["couture", "Tailoring"] };
+function metiersLus(l, lg) {
+  const m = Object.entries(l.metiers || {}).map(([id, r]) => `${NOMS_METIERS[id]?.[lg === "fr" ? 0 : 1] || id} ${r}`);
+  return m.length ? ", " + m.join(", ") : "";
+}
+async function etatCode() {
+  const e = await fetch("/api/state").then((r) => r.json()).catch(() => null);
+  const l = e?.live || {};
+  const age = l.t ? Date.now() / 1000 - l.t : null;
+  let h;
+  if (!e) {
+    h = L(`<span style="color:var(--orange)">Compagnon injoignable</span> : relance-le.`,
+      `<span style="color:var(--orange)">Companion unreachable</span>, restart it.`);
+  } else if (l.source === "code" && age != null && age < 5) {
+    const pos = l.x != null ? `, position ${l.x.toFixed(1)}, ${l.y.toFixed(1)}` : L(", pas de position (donjon)", ", no position (dungeon)");
+    h = L(`<span style="color:var(--vert)">Lu en direct</span> : niveau ${l.lvl}, carte ${l.map}${pos}`
+      + `, ${l.journal} quêtes dans le journal${metiersLus(l, "fr")}.`,
+      `<span style="color:var(--vert)">Read live</span>, level ${l.lvl}, map ${l.map}${pos}`
+      + `, ${l.journal} quests in the log${metiersLus(l, "en")}.`)
+      + `<br>${L("Code brut :", "Raw code")} <code>${(l.brut?.code || "").replace(/</g, "&lt;")}</code>`;
+  } else if (age != null && age < 5) {
+    h = L(`<span style="color:var(--orange)">Carré pas trouvé.</span> Vérifie qu'il est visible sous la mini-carte
+      (rien par-dessus, pas caché avec /fs code) ; le compagnon le cherche toutes les 5 secondes.`,
+      `<span style="color:var(--orange)">Square not found.</span> Check that it's visible under the minimap
+      (nothing on top, not hidden with /fs code). The companion looks for it every 5 seconds.`);
+  } else {
+    h = L(`<span style="color:var(--orange)">Jeu non lu</span> : la fenêtre de World of Warcraft doit être ouverte et
+      pas réduite.`, `<span style="color:var(--orange)">Game not read</span>. The World of Warcraft window must be open and
+      not minimized.`);
+  }
+  $("codeInfo").innerHTML = h;
+}
+etatCode();
+setInterval(etatCode, 2000);
+</script>
+</body>
+</html>

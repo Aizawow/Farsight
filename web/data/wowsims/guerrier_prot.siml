@@ -1,0 +1,208 @@
+siml 1
+spec protection_warrior
+talents "05-05050005-150531120300001351"
+
+settings:
+  race orc
+  profession1 engineering
+  profession2 blacksmithing
+  reaction_time 150ms 350ms
+  in_front_of_target
+  healing_model(hps=985,
+      cadence_seconds=0.3,
+      cadence_variation=0.64,
+      absorb_frac=0.015,
+      burst_window=6,
+      inspiration_uptime=0.25)
+  default_stance defensive
+  stance_snapshot, use_battle_shout
+  queue_delay 250
+  tanks player1
+
+gear:
+  head       lionheart_helm + lesser_arcane_amalgamation_1503
+  neck       horn_of_veho + necklace_agility
+  shoulder   pauldrons_of_heroism
+  back       stalwart_cloak + cloak_agility
+  chest      breastplate_of_heroism_ilvl60 + chest_major_stamina
+  wrist      wristguards_of_heroism + bracer_superior_stamina
+  hands      handguards_of_heroism + gloves_greater_strength
+  waist      valiants_waistguard
+  legs       handcrafted_mastersmith_leggings + lesser_arcane_amalgamation_1503
+  feet       furbolg_berserkers_boots + boots_greater_stamina
+  finger1    cutthroats_signet
+  finger2    don_julios_band
+  trinket1   adaptive_combat_assistant
+  trinket2   royal_seal_of_eldrethalas
+  main_hand  ironfoe + weapon_crusader
+  off_hand   the_immovable_object + shield_excellent_stamina
+  ranged     satyrs_bow
+
+consumables:
+  food smoked_desert_dumplings
+  conjured major_healthstone
+  explosive saf_t_clever_dynamite
+  mh_imbue heavy_weightstone
+  extra goblin_sapper_charge,
+      rumsey_rum,
+      juju_power,
+      juju_might,
+      bogling_root,
+      r_o_i_d_s,
+      dragonbreath_chili
+  elixir elixir_of_the_mongoose,
+      gift_of_arthas,
+      elixir_of_greater_fortitude,
+      elixir_of_greater_defense
+  offensive_pot major_frenzy_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+
+party_buffs:
+
+raid_buffs:
+  mark_of_the_wild, power_word_fortitude, shadow_protection
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem, leader_of_the_pack
+
+debuffs:
+  curse_of_recklessness, faerie_fire, expose_armor, insect_swarm, curse_of_weakness, vindication
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+
+sim: iterations 3000
+
+apl:
+  var ${Delay Check} = and(spell(shield_slam).time_to_ready >= 1.5s)
+  var ${Shield Equipped} = auto_swing_time(off_hand) == 0s
+  var ${Defensive Cooldown Active} =
+      aura(last_stand).is_active
+      or aura(shield_wall).is_active
+      or none
+
+prepull:
+  -6 cast bloodrage
+  -5 cast battle_shout
+  -4 cast battle_stance
+  -1.5 cast retaliation
+  -1 cast defensive_stance
+  -1.5s cast other.offensive_potion
+
+priority:
+  # group "Execute Swap ON/OFF"
+  # group "Recklessness ON/OFF"
+  group "Engineering"
+  group "CD: Offensive Trinkets"
+  cast last_stand if not $defensive_cooldown_active and current_health_percent <= 40%
+  # schedule "0s, 0s" cast last_stand
+  group "CD: Shield Wall Dual Wield"
+  cast shield_wall if current_health_percent <= 35% and not $defensive_cooldown_active
+  # schedule "0s, 0s" cast shield_wall
+  cast stoneform if not $defensive_cooldown_active and current_health_percent <= 50%
+  cast shatter_curse if not $defensive_cooldown_active and current_health_percent <= 50%
+  cast item.major_healthstone if current_health_percent <= 30%
+  cast other.defensive_potion if current_health_percent <= 35%
+  cast other.offensive_potion
+  cast reckless_swings
+  cast other.resource_potion
+  cast death_wish
+  group "CD: Racials"
+  cast shield_block
+      if current_rage >= 40
+      or aura(`{"spellId":11601}`).is_inactive(include_reaction_time=true) and spell(revenge).time_to_ready <= 1.5s
+  cast sweeping_strikes if and(number_targets > 1)
+  cast thunder_clap if and(number_targets > 2)
+  group "Execute"
+  cast revenge
+  cast shield_slam
+  cast bloodthirst
+  cast mortal_strike
+  cast thunder_clap if and(number_targets > 1)
+  cast thunder_clap
+      if target.aura(thunderfury_27648_tag0).is_inactive
+      and target.aura(thunder_clap).remaining_time <= 6s
+  cast sunder_armor
+      if not (target.aura(sunder_armor).num_stacks >= 5 or target.aura(expose_armor).is_active or target.aura(`{"spellId":11198}`).is_active)
+  cast demoralizing_shout if and(target.aura(demoralizing_shout).should_refresh(max_overlap=6s))
+  cast battle_shout
+      if not aura(battle_shout_11551_external).is_known
+      and not aura(battle_shout_external).is_known
+      and aura(battle_shout).remaining_time <= 10s
+  cast rend
+      if target.aura(rend).is_inactive(include_reaction_time=true)
+      and (and(not $shield_equipped) or $shield_equipped and $delay_check)
+  cast sunder_armor
+      if not (not (target.aura(sunder_armor).num_stacks(include_reaction_time=true) < 5 or $delay_check and target.aura(sunder_armor).remaining_time <= 10s) or target.aura(expose_armor).is_active or target.aura(`{"spellId":11198}`).is_active)
+  cast heroic_strike if number_targets == 1 and current_rage >= 20
+  cast cleave if number_targets > 1 and current_rage >= 40
+  cast bloodrage if current_rage < 90
+  cast recklessness if false
+  cast retaliation if false
+  cast sunder_armor if not $shield_equipped or $delay_check
+  # autocast_other_cooldowns
+
+group "Execute Swap ON/OFF":
+  none
+
+group "Recklessness ON/OFF":
+  none
+
+group "Engineering":
+  cast item.goblin_sapper_charge
+  cast item.ez_thro_dark_bomb
+  cast item.explosive_runeshard
+  cast item.dark_iron_bomb
+  cast item.ez_thro_thorium_grenade
+  cast item.crystal_charge
+  cast item.m73_frag_grenade
+  cast item.thorium_grenade
+  cast item.holy_hand_grenade_of_alterac
+  cast item.saf_t_clever_dynamite
+  cast item.ez_thro_dynamite_ii
+
+group "CD: Offensive Trinkets":
+  cast item.badge_of_the_swarmguard
+  cast item.kiss_of_the_spider
+  cast item.slayers_crest
+  cast item.defenders_grip_stabilizer
+  cast item.adaptive_combat_assistant
+  cast item.blackhands_breadth
+  cast item.gnomish_battle_chicken
+      if multiple_cd_usages(target_spell_id=item.gnomish_battle_chicken, offset=0ms, align_cd_end=true)
+
+group "CD: Racials":
+  cast blood_fury
+  cast berserking
+  cast eureka
+  cast elunes_light
+
+group "Execute":
+  cast berserker_stance if action_group_used("Execute Swap ON/OFF") and is_execute_phase(e20)
+  cast recklessness if action_group_used("Recklessness ON/OFF") and is_execute_phase(e20)
+  cast execute if is_execute_phase(e20)
+
+group "CD: Shield Wall Dual Wield":
+  strict_sequence(item_swap(swap1), cast shield_wall)
+      if not $shield_equipped
+      and not $defensive_cooldown_active
+      and current_health_percent <= 35%
+      and spell(shield_wall).is_ready
+  item_swap(main)
+      if aura(shield_wall).is_inactive(include_reaction_time=true)
+      and not spell(shield_wall).is_ready

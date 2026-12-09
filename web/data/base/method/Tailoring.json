@@ -1,0 +1,296 @@
+{
+ "metier": "Tailoring",
+ "url": "https://www.method.gg/wow-forever/tailoring-in-wow-forever-1-300-leveling-guide-and-trainers",
+ "date": "2026-11-16",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 45,
+   "recette": "Bolt Of Linen Cloth",
+   "nb": 60,
+   "note": "Bolts: the bolts you craft will be needed in the later leveling sections so hold on to them",
+   "texte": "1–45 | Bolt Of Linen Cloth | 60 | 25 / 37 / 50",
+   "paliers": "25 / 37 / 50"
+  },
+  {
+   "de": 45,
+   "a": 55,
+   "recette": "Heavy Linen Gloves",
+   "nb": 10,
+   "texte": "45–55 | Heavy Linen Gloves | 10 | 25 / 50 / 67 / 85",
+   "paliers": "25 / 50 / 67 / 85"
+  },
+  {
+   "de": 55,
+   "a": 75,
+   "recette": "Bolt Of Woolen Cloth",
+   "nb": "Until 75",
+   "texte": "55–75 | Bolt Of Woolen Cloth | Until 75 | 55 / 70 / 77 / 85",
+   "paliers": "55 / 70 / 77 / 85"
+  },
+  {
+   "de": 75,
+   "a": 80,
+   "recette": "Bolt Of Woolen Cloth",
+   "nb": "Until 80",
+   "texte": "75–80 | Bolt Of Woolen Cloth | Until 80 | 55 70 77 85",
+   "paliers": "55 70 77 85"
+  },
+  {
+   "de": 80,
+   "a": 85,
+   "recette": "Woolen Cape",
+   "nb": 6,
+   "texte": "80–85 | Woolen Cape | 6 | 55 80 97 115",
+   "paliers": "55 80 97 115"
+  },
+  {
+   "de": 85,
+   "a": 95,
+   "recette": "Gray Woolen Shirt",
+   "nb": 12,
+   "texte": "85–95 | Gray Woolen Shirt | 12 | 80 90 100 110",
+   "paliers": "80 90 100 110"
+  },
+  {
+   "de": 95,
+   "a": 100,
+   "recette": "Double-Stitched Woolen Shoulders",
+   "nb": 5,
+   "texte": "95–100 | Double-Stitched Woolen Shoulders | 5 | 85 110 127 145",
+   "paliers": "85 110 127 145"
+  },
+  {
+   "de": 100,
+   "a": 120,
+   "recette": "Bolt Of Silk Cloth",
+   "nb": 40,
+   "texte": "100–120 | Bolt Of Silk Cloth | 40 | 100 110 115 120",
+   "paliers": "100 110 115 120"
+  },
+  {
+   "de": 120,
+   "a": 135,
+   "recette": "Azure Silk Hood",
+   "nb": 17,
+   "texte": "120–135 | Azure Silk Hood | 17 | 120 130 135 140",
+   "paliers": "120 130 135 140"
+  },
+  {
+   "de": 135,
+   "a": 140,
+   "recette": "Small Silk Pack",
+   "nb": 5,
+   "texte": "135–140 | Small Silk Pack | 5 | 135 145 150 155",
+   "paliers": "135 145 150 155"
+  },
+  {
+   "de": 140,
+   "a": 150,
+   "recette": "Bolt Of Mageweave",
+   "nb": "Until 150",
+   "texte": "140–150 | Bolt Of Mageweave | Until 150 | 140 145 147 150",
+   "paliers": "140 145 147 150"
+  },
+  {
+   "de": 150,
+   "a": 170,
+   "recette": "Crimson Silk Vest",
+   "nb": 20,
+   "texte": "150–170 | Crimson Silk Vest | 20 | 150 170 180 190",
+   "paliers": "150 170 180 190"
+  },
+  {
+   "de": 170,
+   "a": 190,
+   "recette": "Crimson Silk Pantaloons",
+   "nb": 25,
+   "texte": "170–190 | Crimson Silk Pantaloons | 25 | 160 180 190 200",
+   "paliers": "160 180 190 200"
+  },
+  {
+   "de": 190,
+   "a": 215,
+   "recette": "Black Mageweave Gloves",
+   "nb": 38,
+   "texte": "190–215 | Black Mageweave Gloves | 38 | 180 195 210 225",
+   "paliers": "180 195 210 225"
+  },
+  {
+   "de": 215,
+   "a": 225,
+   "recette": "Mageweave Bag",
+   "nb": 18,
+   "texte": "215–225 | Mageweave Bag | 18 | 190 205 220 235",
+   "paliers": "190 205 220 235"
+  },
+  {
+   "de": 225,
+   "a": 240,
+   "recette": "Runecloth Belt",
+   "nb": 25,
+   "note": "225-300 untested on the beta (speculation)",
+   "texte": "225–240 | Runecloth Belt | 25 | 225 240 255",
+   "paliers": "225 240 255"
+  },
+  {
+   "de": 240,
+   "a": 250,
+   "recette": "Runecloth Gloves",
+   "nb": 12,
+   "note": "225-300 untested on the beta (speculation)",
+   "texte": "240–250 | Runecloth Gloves | 12 | 230 245 260 275",
+   "paliers": "230 245 260 275"
+  },
+  {
+   "de": 250,
+   "a": 280,
+   "recette": "Runecloth Headband",
+   "nb": 40,
+   "note": "225-300 untested on the beta (speculation)",
+   "texte": "250–280 | Runecloth Headband | 40 | 250 265 280 295",
+   "paliers": "250 265 280 295"
+  },
+  {
+   "de": 280,
+   "a": 300,
+   "recette": "Runecloth Shoulders",
+   "nb": 50,
+   "note": "225-300 untested on the beta (speculation)",
+   "texte": "280–300 | Runecloth Shoulders | 50 | 260 275 290 305",
+   "paliers": "260 275 290 305"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Linen Cloth",
+   "nb": 120,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Wool Cloth",
+   "nb": 60,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Coarse Thread",
+   "nb": 10,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Wool Cloth",
+   "nb": 75,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Silk Cloth",
+   "nb": 160,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Bolt Of Silk Cloth",
+   "nb": 9,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Mageweave Cloth",
+   "nb": 100,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Fine Thread",
+   "nb": 60,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Gray Dye",
+   "nb": 12,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Blue Dye",
+   "nb": 34,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Heavy Leather",
+   "nb": 10,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Bolt Of Silk Cloth",
+   "nb": 180,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Bolt Of Mageweave",
+   "nb": 128,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Fine Thread",
+   "nb": 40,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Silken Thread",
+   "nb": 86,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Heavy Silken Thread",
+   "nb": 76,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Red Dye",
+   "nb": 90,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Bolt Of Runecloth",
+   "nb": 633,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Ironweb Spider Silk",
+   "nb": 180,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Rugged Leather",
+   "nb": 248,
+   "palier": "225-300"
+  },
+  {
+   "objet": "Rune Thread",
+   "nb": 127,
+   "palier": "225-300"
+  }
+ ],
+ "formateurs": [
+  "Rangs: Apprentice 1–75 (skill 0, niveau 0) | Journeyman 75–150 (skill 50, niveau 10) | Expert 150–225 (skill 125, niveau 20) | Artisan 225–300 (skill 200, niveau 35)",
+  "Alliance | Lawrence Schneider | Stormwind | 43.61 73.83 | Journeyman",
+  "Alliance | Uthrar Threx | Ironforge | 43.84 27.96 | Journeyman",
+  "Alliance | Trianna | Darnassus | 63.55 21.23 | Journeyman",
+  "Alliance | Eldrin | Elwynn Forest | 79.26 69.05 | Journeyman",
+  "Alliance | Grondal Moonbreeze | Darkshore | 38.23 40.54 | Journeyman",
+  "Alliance | Sellandus | Stormwind | 42.01 76.21 | Expert",
+  "Alliance | Georgio Bolero | Stormwind | 43.21 73.64 | Expert",
+  "Alliance | Jormund Stonebrow | Ironforge | 43.61 28.23 | Expert",
+  "Alliance | Me'lynn | Darnassus | 62.64 22.63 | Expert",
+  "Alliance | Timothy Worthington | Theramore | 66.23 51.64 | Artisan",
+  "Horde | Snang | Orgrimmar, The Drag | 62.91 49.43 | Journeyman",
+  "Horde | Victor Ward | Undercity, Magic Quarter | 70.42 29.73 | Journeyman",
+  "Horde | Vhan | Thunder Bluff, Central Bluff | 44.14 45.11 | Journeyman",
+  "Horde | Kil'hala | The Barrens, Crossroads | 52.24 31.71 | Journeyman",
+  "Horde | Bowen Brisboise | Tirisfal Glades, Cold Hearth Manor | 52.61 55.53 | Journeyman",
+  "Horde | Magar | Orgrimmar, The Drag | 63.42 50.04 | Expert",
+  "Horde | Tepa | Thunder Bluff, Central Bluff | 44.24 45.07 | Expert",
+  "Horde | Mahani | The Barrens, Camp Taurajo | 44.85 59.41 | Expert",
+  "Horde | Josef Gregorian | Undercity, Magic Quarter | 70.61 30.63 | Expert",
+  "Horde | Rhiannon Davis | Undercity, Magic Quarter | 70.66 29.64 | Expert",
+  "Horde | Daryl Stack | Hillsbrad Foothills, Tarren Mill | 63.63 20.84 | Artisan training"
+ ],
+ "remarques": "Guide sous forme de tableaux (Skill Level | Crafted Item | Quantity | Rank-up Tiers) ; 'texte' = la ligne du tableau. Date = 'Written by Roguery - 16th November 2026' (pas de date de mise a jour affichee). Etapes 225-300 et liste 225-300 marquees par la page comme non testees sur la beta (speculation, 'will be updated'). Quantites 'Until 75', 'Until 80', 'Until 150' laissees telles quelles (pas de nombre). Les Rank-up Tiers ont parfois 3 valeurs (Bolt Of Linen Cloth 25 / 37 / 50, Runecloth Belt 225 240 255) au lieu de 4. Les bolts craftes servent plus tard (garder). La liste de materiaux est donnee par palier (champ 'palier'), avec bolts OU tissu brut au choix ; fils et teintures s'achetent chez les vendeurs de tailoring. La page dit que des alternatives (recettes plus dures a obtenir) seront ajoutees plus tard. Aucune etape en double sur une meme tranche. Formateur Horde Artisan : Daryl Stack, Tarren Mill."
+}

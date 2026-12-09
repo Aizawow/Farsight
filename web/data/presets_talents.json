@@ -1,0 +1,52 @@
+{
+  "_source": "Presets de Farsight, bâtis sur les arbres de talents du client Forever (base\\construire_talents.py, arbre du mage 1112 ; Legacy 1187-1189). Chaque ligne : [nœud, rang visé, raison, raison en anglais]. Les paliers (5 points dépensés dans la colonne par rangée) et les prérequis sont respectés dans l'ordre.",
+  "MAGE": {
+    "n": "Givre, montée en niveau",
+    "n_en": "Frost, leveling",
+    "note": "Le gel, puis Ice Lance et Shatter : chaque cible gelée prend de gros critiques. Wand Specialization en fin d'arbre (tu peux l'avancer si tu tapes souvent à la baguette).",
+    "note_en": "Freeze, then Ice Lance and Shatter, so every frozen target takes big crits. Wand Specialization comes last (move it earlier if you use your wand a lot).",
+    "ordre": [
+      [105779, 1, "Frostbolt plus rapide à lancer", "faster Frostbolt cast"], [105779, 2, ""], [105779, 3, ""], [105779, 4, ""], [105779, 5, "Frostbolt à 2,5 s", "Frostbolt at 2.5 s"],
+      [105774, 1, "chance de geler la cible sur place", "chance to freeze the target in place"], [105774, 2, ""],
+      [105777, 1, "critiques de Givre plus forts", "stronger Frost crits"], [105777, 2, ""], [105777, 3, "10 points : ouvre Ice Lance", "10 points, unlocks Ice Lance"],
+      [105767, 1, "Ice Lance : instantané, énorme sur une cible gelée", "Ice Lance, instant and huge on a frozen target"],
+      [105772, 1, "sorts de Givre moins chers : moins de pauses pour boire", "cheaper Frost spells, fewer drinking breaks"], [105772, 2, ""], [105772, 3, ""],
+      [105777, 4, "15 points : ouvre Shatter", "15 points, unlocks Shatter"],
+      [105768, 1, "plus de critiques sur les cibles gelées", "more crits on frozen targets"], [105768, 2, ""], [105768, 3, ""],
+      [105777, 5, ""],
+      [105774, 3, "20 points : ouvre Fingers of Frost et Cold Snap", "20 points, unlocks Fingers of Frost and Cold Snap"],
+      [105764, 1, "Fingers of Frost : Ice Lance frappe comme sur une cible gelée", "Fingers of Frost, Ice Lance hits as if the target were frozen"], [105764, 2, ""],
+      [105766, 1, "Cold Snap : remet à zéro Frost Nova et Ice Block ; ouvre Ice Barrier plus tard", "Cold Snap, resets Frost Nova and Ice Block, and leads to Ice Barrier later"],
+      [105770, 1, "portée des sorts de Givre plus longue", "longer Frost spell range"], [105770, 2, "25 points", "25 points"],
+      [105765, 1, "Cone of Cold plus fort", "stronger Cone of Cold"], [105765, 2, ""], [105765, 3, ""],
+      [105776, 1, "ralentissements plus longs", "longer slows"], [105776, 2, "30 points : ouvre Ice Barrier", "30 points, unlocks Ice Barrier"],
+      [105762, 1, "Ice Barrier : bouclier qui absorbe les dégâts", "Ice Barrier, a shield that absorbs damage"],
+      [105778, 1, "toucher : moins de sorts ratés", "hit, fewer missed spells"], [105778, 2, ""], [105778, 3, ""],
+      [105763, 1, "Winter's Chill : la cible prend plus de critiques de Givre", "Winter's Chill, the target takes more Frost crits"], [105763, 2, ""], [105763, 3, ""], [105763, 4, ""], [105763, 5, ""],
+      [105776, 3, ""],
+      [105771, 1, "Blizzard ralentit : pour les gros groupes de monstres", "Blizzard slows, for big groups of monsters"], [105771, 2, ""], [105771, 3, ""],
+      [105775, 1, "Frost Nova recharge plus vite", "faster Frost Nova cooldown"], [105775, 2, ""],
+      [105769, 1, "Ice Block : immunité de secours", "Ice Block, emergency immunity"],
+      [105780, 1, "armure des armures de givre et résistance", "more armor and resistance from Frost Armor"], [105780, 2, ""],
+      [105815, 1, "dégâts de la baguette", "wand damage"], [105815, 2, ""],
+      [105802, 1, "un dernier point en Arcanes", "one last point in Arcane"]
+    ]
+  },
+  "LEGACY": {
+    "n": "Legacy : montée en niveau",
+    "n_en": "Legacy, leveling",
+    "note": "Un seul total de 16 points pour les trois arbres. Dans chaque arbre, la 2e rangée s'ouvre à 5 points dépensés dans cet arbre, la 3e à 10 ; une flèche demande le talent d'avant au maximum.",
+    "note_en": "A single pool of 16 points for all three trees. In each tree, row 2 opens at 5 points spent in that tree and row 3 at 10. An arrow needs the talent before it maxed.",
+    "ordre": [
+      [110296, 1, "Thrill of Adventure : de la vie et du mana à chaque monstre tué (hors donjons) : moins de pauses pour boire", "Thrill of Adventure, health and mana on every kill (outside dungeons), fewer drinking breaks"],
+      [110296, 2, ""], [110296, 3, ""], [110296, 4, ""], [110296, 5, ""],
+      [110301, 1, "Well Rested : le repos se remplit 20 % plus vite, plafond +20 %", "Well Rested, rested XP fills 20% faster with a 20% higher cap"],
+      [110301, 2, ""], [110301, 3, ""], [110301, 4, ""], [110301, 5, "5 points : ouvre Talented", "5 points, unlocks Talented"],
+      [110298, 1, "Talented : points de talent dès le niveau 5 au lieu de 10 (tes prochains personnages)", "Talented, talent points from level 5 instead of 10 (for your next characters)"],
+      [110304, 1, "Field Guide : feux de camp plus souvent (et mène à Frequent Flier)", "Field Guide, campfires more often (and leads to Frequent Flier)"],
+      [110304, 2, ""], [110304, 3, ""],
+      [110300, 1, "Frequent Flier : vols à moitié prix et 20 % plus rapides", "Frequent Flier, half-price flights that are 20% faster"],
+      [110290, 1, "Working Overtime : plus de chances de monter tes métiers (couture, enchantement)", "Working Overtime, better chances to raise your professions (Tailoring, Enchanting)"]
+    ]
+  }
+}

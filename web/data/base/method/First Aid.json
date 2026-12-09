@@ -1,0 +1,231 @@
+{
+ "metier": "First Aid",
+ "url": "https://www.method.gg/wow-forever/first-aid-in-wow-forever-1-300-leveling-guide-and-trainers",
+ "date": "2026-11-15",
+ "auteur": "Celz",
+ "date_texte": "Written by Celz - 15th November 2026",
+ "rangs": [
+  "First Aid Rank | Skill Range | Skill Needed | Character level",
+  "Apprentice | 1–75 | 0 | 1",
+  "Journeyman | 75–150 | 50 | 1",
+  "Expert | 150–225 | 125 | 1",
+  "Artisan | 225–300 | 225 | 35"
+ ],
+ "etapes": [
+  {
+   "de": 1,
+   "a": 45,
+   "recette": "Linen Bandage",
+   "nb": 49,
+   "note": "Quantity: ~49x; Reagents: ~44 x Linen Cloth (quantity approximate on the page)",
+   "texte": "1-45 | ~49x | Linen Bandage | ~44 x Linen Cloth",
+   "section": "Leveling First Aid: 1-75"
+  },
+  {
+   "de": 45,
+   "a": 75,
+   "recette": "Minor Healing Potion",
+   "nb": 38,
+   "note": "Quantity: ~38x; Reagents: ~38 x Empty Vial ~38 x Mild Spices ~38 x Peacebloom (quantity approximate on the page)",
+   "texte": "45-75 | ~38x | Minor Healing Potion | ~38 x Empty Vial ~38 x Mild Spices ~38 x Peacebloom",
+   "section": "Leveling First Aid: 1-75"
+  },
+  {
+   "de": 75,
+   "a": 80,
+   "recette": "Heavy Linen Bandage",
+   "nb": 13,
+   "note": "Quantity: ~13x; Reagents: ~26 x Linen Cloth (quantity approximate on the page). Before: \"Train Journeyman First Aid!\"",
+   "texte": "75-80 | ~13x | Heavy Linen Bandage | ~26 x Linen Cloth",
+   "section": "Leveling First Aid: 75-150"
+  },
+  {
+   "de": 80,
+   "a": 115,
+   "recette": "Wool Bandage",
+   "nb": 55,
+   "note": "Quantity: ~55x; Reagents: ~55 x Wool Cloth (quantity approximate on the page)",
+   "texte": "80-115 | ~55x | Wool Bandage | ~55 x Wool Cloth",
+   "section": "Leveling First Aid: 75-150"
+  },
+  {
+   "de": 115,
+   "a": 150,
+   "recette": "Heavy Wool Bandage",
+   "nb": 55,
+   "note": "Quantity: ~55x; Reagents: ~110 x Wool Cloth (quantity approximate on the page)",
+   "texte": "115-150 | ~55x | Heavy Wool Bandage | ~110 x Wool Cloth",
+   "section": "Leveling First Aid: 75-150"
+  },
+  {
+   "de": 150,
+   "a": 180,
+   "recette": "Silk Bandage",
+   "nb": 43,
+   "note": "Quantity: ~43x; Reagents: ~43 x Silk Cloth (quantity approximate on the page). Before: \"Learn Silk Bandage from a trainer, then purchase Expert First Aid - Under Wraps in Arathi Highlands (Alliance) or Dustwallow Marsh (Horde) to train Expert First Aid!\" Also buy Manual: Heavy Silk Bandage and Manual: Mageweave Bandage there.",
+   "texte": "150-180 | ~43x | Silk Bandage | ~43 x Silk Cloth",
+   "section": "Leveling First Aid: 150-225"
+  },
+  {
+   "de": 180,
+   "a": 210,
+   "recette": "Heavy Silk Bandage",
+   "nb": 43,
+   "note": "Quantity: ~43x; Reagents: ~86 x Silk Cloth (quantity approximate on the page)",
+   "texte": "180-210 | ~43x | Heavy Silk Bandage | ~86 x Silk Cloth",
+   "section": "Leveling First Aid: 150-225"
+  },
+  {
+   "de": 210,
+   "a": 225,
+   "recette": "Mageweave Bandage",
+   "nb": 20,
+   "note": "Quantity: ~20x; Reagents: ~20 x Mageweave Cloth (quantity approximate on the page)",
+   "texte": "210-225 | ~20x | Mageweave Bandage | ~20 x Mageweave Cloth",
+   "section": "Leveling First Aid: 150-225"
+  },
+  {
+   "de": 225,
+   "a": 240,
+   "recette": "Mageweave Bandage",
+   "nb": 28,
+   "note": "Quantity: ~28x; Reagents: ~28 x Mageweave Cloth (quantity approximate on the page). Before: \"Complete Triage in Dustwallow Marsh (Alliance) or Arathi Highlands (Horde) to train Artisan First Aid!\" \"Come Prepared: Bring enough materials to get from 220 to 260, as the quest-givers teach Heavy Mageweave Bandage and Runecloth Bandage .\"",
+   "texte": "225-240 | ~28x | Mageweave Bandage | ~28 x Mageweave Cloth",
+   "section": "Leveling First Aid: 225-300"
+  },
+  {
+   "de": 240,
+   "a": 260,
+   "recette": "Heavy Mageweave Bandage",
+   "nb": 25,
+   "note": "Quantity: ~25x; Reagents: ~50 x Mageweave Cloth (quantity approximate on the page)",
+   "texte": "240-260 | ~25x | Heavy Mageweave Bandage | ~50 x Mageweave Cloth",
+   "section": "Leveling First Aid: 225-300"
+  },
+  {
+   "de": 260,
+   "a": 300,
+   "recette": "Runecloth Bandage",
+   "nb": 70,
+   "note": "Quantity: ~70x; Reagents: ~60 x Runecloth (quantity approximate on the page)",
+   "texte": "260-300 | ~70x | Runecloth Bandage | ~60 x Runecloth",
+   "section": "Leveling First Aid: 225-300"
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Linen Cloth",
+   "nb": 44,
+   "tranche": "1-75",
+   "texte": "~44 x Linen Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Empty Vial",
+   "nb": 38,
+   "tranche": "1-75",
+   "texte": "~38 x Empty Vial",
+   "approx": true
+  },
+  {
+   "objet": "Mild Spices",
+   "nb": 38,
+   "tranche": "1-75",
+   "texte": "~38 x Mild Spices",
+   "approx": true
+  },
+  {
+   "objet": "Peacebloom",
+   "nb": 38,
+   "tranche": "1-75",
+   "texte": "~38 x Peacebloom",
+   "approx": true
+  },
+  {
+   "objet": "Linen Cloth",
+   "nb": 26,
+   "tranche": "75-150",
+   "texte": "~26 x Linen Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Wool Cloth",
+   "nb": 165,
+   "tranche": "75-150",
+   "texte": "~165 x Wool Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Silk Cloth",
+   "nb": 129,
+   "tranche": "150-225",
+   "texte": "~129 x Silk Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Mageweave Cloth",
+   "nb": 20,
+   "tranche": "150-225",
+   "texte": "~20 x Mageweave Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Mageweave Cloth",
+   "nb": 78,
+   "tranche": "225-300",
+   "texte": "~78 x Mageweave Cloth",
+   "approx": true
+  },
+  {
+   "objet": "Runecloth",
+   "nb": 60,
+   "tranche": "225-300",
+   "texte": "~60 x Runecloth",
+   "approx": true
+  }
+ ],
+ "formateurs": [
+  "Alliance Apprentice/Journeyman: Michelle Belle | Elwynn Forest | /way #1429 43.39 65.55",
+  "Alliance Apprentice/Journeyman: Thamner Pol | Dun Morogh | /way #1426 47.18 52.61",
+  "Alliance Apprentice/Journeyman: Byancie | Teldrassil | /way #1438 55.29 56.82",
+  "Alliance Apprentice/Journeyman: Naleeia Tattermend | Zephras Isle | /way #2521 43 46.2",
+  "Alliance Apprentice/Journeyman: Melasa Fairmend | Zephras Isle | /way #2521 63 72.5",
+  "Alliance Apprentice/Journeyman: Shaina Fuller | Stormwind | /way #1453 53 44.68",
+  "Alliance Apprentice/Journeyman: Nissa Firestone | Ironforge | /way #1455 55.09 58.26",
+  "Alliance Apprentice/Journeyman: Dannelor | Darnassus | /way #1457 51.71 12.22",
+  "Alliance Apprentice/Journeyman: Fremal Doohickey | Wetlands | /way #1437 10.83 61.4",
+  "Alliance Apprentice/Journeyman: Angelique Butler | Dalaran | /way #1416 17.2 61.0",
+  "Alliance Expert (vendor of Expert First Aid - Under Wraps, also sells Manual: Heavy Silk Bandage and Manual: Mageweave Bandage): Deneb Walker | Arathi Highlands | /way #1417 26.97 58.83",
+  "Alliance Artisan (trainer + questgiver of Triage): Doctor Gustaf VanHowzen | Dustwallow Marsh | /way #1445 67.76 48.97",
+  "Horde Apprentice/Journeyman: Rawrk | Durotar | /way #1411 54.17 41.93",
+  "Horde Apprentice/Journeyman: Nurse Neela | Tirisfal Glades | /way #1420 61.82 52.83",
+  "Horde Apprentice/Journeyman: Vira Younghoof | Mulgore | /way #1412 46.08 63.96",
+  "Horde Apprentice/Journeyman: Naleeia Tattermend | Zephras Isle | /way #2521 43 46.2",
+  "Horde Apprentice/Journeyman: Melasa Fairmend | Zephras Isle | /way #2521 63 72.5",
+  "Horde Apprentice/Journeyman: Arnok | Orgrimmar | /way #1454 34.18 84.58",
+  "Horde Apprentice/Journeyman: Mary Edras | Undercity | /way #1458 73.16 55.15",
+  "Horde Apprentice/Journeyman: Pand Stonebinder | Thunder Bluff | /way #1456 29.69 21.18",
+  "Horde Expert (vendor of Expert First Aid - Under Wraps, also sells Manual: Heavy Silk Bandage and Manual: Mageweave Bandage): Balai Lok'Wein | Dustwallow Marsh | /way #1445 36.4 30.4",
+  "Horde Artisan (trainer + questgiver of Triage): Doctor Gregory Victor | Arathi Highlands | /way #1417 73.4 36.8"
+ ],
+ "nouvelles_recettes": [
+  "Minor Healing Potion | 1 | Trainer",
+  "First Aid Kit | 20 | Quest - Camping 101: First Aid Trainer",
+  "Lesser Healing Potion | 55 | Trainer",
+  "Simple Poultice | 90 | Trainer",
+  "Healing Potion | 110 | Trainer",
+  "Woolen Tourniquet | 120 | Trainer",
+  "Blueprint: Toxin Study | 140 | Drop - Commander Springvale",
+  "Manual: Clever Poultice | 140 | Drop - Defias Enchanter",
+  "Manual: Greater Healing Potion | 155 | Drop - Syndicate Mercenary",
+  "Manual: Leather Tourniquet | 200 | Drop - Shadowforge Tunneler",
+  "Manual: Superior Poultice | 210 | Drop - Syndicate Sentry",
+  "Manual: Superior Healing Potion | 215 | Drop - Gordunni Shaman",
+  "Manual: Potent Anti-Venom | 215 | Drop - Lost One Muckdweller",
+  "Manual: Surgical Tourniquet | 265 | Drop - Scarlet Trainee",
+  "Manual: Major Healing Potion | 275 | Quest - A Rest Without Pain Vendor - Pexmit",
+  "Manual: Powerful Poultice | 280 | Quest - Transmuted Tincture",
+  "Blueprint: Plague Doctor's Laboratory | 300 | Drop - Doctor Theolen Krastinov"
+ ],
+ "remarques": "Steps continuous 1-300, all quantities approximate. In WoW Forever First Aid also makes Healing Potions (45-75 uses Minor Healing Potion: ~38 Empty Vial, ~38 Mild Spices, ~38 Peacebloom). Oddities copied as written: 1-45 Linen Bandage says '~49x' crafts but '~44 x Linen Cloth'; 260-300 Runecloth Bandage '~70x' crafts but '~60 x Runecloth'. Shopping list 225-300 says '~78 x Mageweave Cloth' (28+50 = 78, consistent). Rank table: Artisan needs skill 225 and level 35; the text says bring materials 'from 220 to 260'. Expert is a book (vendor), Artisan comes from the quest Triage. For Horde: Expert book from Balai Lok'Wein in Dustwallow Marsh, Triage from Doctor Gregory Victor in Arathi Highlands."
+}

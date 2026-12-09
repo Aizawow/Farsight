@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farsight</title>
+<link rel="stylesheet" href="style.css?v=20261219x">
+<link rel="icon" href="farsight.svg">
+</head>
+<body class="charge">
+<!-- écran de chargement : tant que les données ne sont pas toutes là, rien n'est cliquable (app.js, charger) -->
+<div class="chargement" id="chargement">
+  <img class="ch-logo" src="farsight.svg" alt="">
+  <div class="ch-nom">Farsight</div>
+  <div class="ch-barre"><div class="ch-plein" id="chPlein"></div></div>
+  <div class="ch-etape" id="chEtape">&nbsp;</div>
+</div>
+<header class="barre">
+  <div class="statut" id="statut">...</div>
+  <div class="info" id="pos">-</div>
+  <div class="info petit" id="niv"></div>
+  <div class="espace"></div>
+  <label class="petit">Personnage <select id="perso"></select></label>
+  <label class="petit">Zone <select id="zone"></select></label>
+  <button id="suivre" class="bascule" title="La carte suit la zone où tu es">Suivre ma position</button>
+  <span class="langue" id="langue"><button data-l="en">EN</button><button data-l="fr">FR</button></span>
+  <a class="petit lien" href="calibrage.html" target="_blank">Lecture du jeu</a>
+  <button id="majBtn" class="maj-dispo" hidden>Une mise à jour est disponible</button>
+  <span class="petit version-app" id="versionApp"></span>
+</header>
+<!-- premier lancement de la version client : le dossier de WoW Forever -->
+<div class="fen-dossier" id="dossierFen" hidden><div class="fd-boite">
+  <div class="fd-tete"><h3 data-en="Welcome to Farsight">Bienvenue dans Farsight</h3><span class="langue"><button data-l="en">EN</button><button data-l="fr">FR</button></span></div>
+  <p data-en="Just one question: &lt;b&gt;where is World of Warcraft installed?&lt;/b&gt; Pick the &lt;i&gt;World of Warcraft&lt;/i&gt; folder (for example &lt;i&gt;C:\Program Files (x86)\World of Warcraft&lt;/i&gt;). Farsight installs its addon there and reads your characters from it.">Une seule question : <b>où est installé World of Warcraft ?</b> Choisis le dossier <i>World of Warcraft</i> (par exemple <i>C:\Program Files (x86)\World of Warcraft</i>). Farsight y installe son addon et y lit tes personnages.</p>
+  <div class="fd-ligne"><input id="dossierVal" type="text" spellcheck="false" placeholder="World of Warcraft"><button id="dossierParcourir" data-en="Browse…">Parcourir…</button></div>
+  <div class="fd-info">
+    <b data-en="The Farsight addon">L'addon Farsight</b>
+    <p data-en="It shows a small black and white code under the minimap, like a QR code. Farsight reads it to follow your level, position, quests and professions live. Nothing leaves your computer.">Il affiche sous la mini-carte un petit code noir et blanc, comme un QR code. Farsight le lit pour suivre en direct ton niveau, ta position, tes quêtes et tes métiers. Rien ne quitte ton ordinateur.</p>
+    <p data-en="You can move it anywhere, as long as nothing covers it: type &lt;i&gt;/fs&lt;/i&gt; in game to open the addon options, then click &lt;i&gt;Move elements&lt;/i&gt;.">Tu peux le déplacer où tu veux, tant que rien ne passe par-dessus : tape <i>/fs</i> en jeu pour ouvrir les options de l'addon, puis clique sur <i>Déplacer les éléments</i>.</p>
+    <b data-en="Then">Ensuite</b>
+    <p data-en="Enable Farsight in the game's addon list, log in, then type &lt;i&gt;/reload&lt;/i&gt; once. Your character shows up at the top of Farsight.">Active Farsight dans la liste des addons du jeu, connecte-toi, puis fais <i>/reload</i> une fois. Ton personnage apparaît en haut de Farsight.</p>
+  </div>
+  <div class="fd-msg" id="dossierMsg"></div>
+  <div class="fd-pied"><button id="dossierOk" data-en="Confirm">Valider</button></div>
+</div></div>
+
+<main>
+  <section class="carte-bloc" id="carteBloc">
+    <div class="carte-titre">
+      <nav class="vues" id="vues"><button data-v="carte">Carte</button><button data-v="talents">Talents</button><button data-v="legacy">Legacy</button><button data-v="donjons">Donjons</button><button data-v="simc">Simulation Craft</button></nav>
+      <span id="titreCarte"><span id="carteNom">-</span> <span class="petit" id="carteInfo"></span> <span class="etages" id="etages" hidden></span></span>
+      <span class="legende petit" id="legende">
+        <span><i class="pt joueur"></i><b class="nom-perso" id="legendeToi">toi</b></span>
+        <span><img class="leg" src="icones/quete_grise.png">sans expérience</span>
+        <span><img class="leg" src="icones/quete_verte.png">facile</span>
+        <span><img class="leg" src="icones/quete_jaune.png">ton niveau</span>
+        <span><img class="leg" src="icones/quete_orange.png">un peu plus</span>
+        <span><img class="leg" src="icones/quete_rouge.png">beaucoup plus</span>
+        <span><img class="leg" src="icones/quete_encours.png">dans ton journal</span>
+        <span><img class="leg" src="icones/fait.png">déjà fait</span>
+        <span id="legendeLivres" hidden><img class="leg" src="icones/livre.png">livre</span>
+        <span id="legendePatrons" hidden><img class="leg" src="icones/composants.png">patrons à acheter</span>
+        <span><img class="leg" src="icones/donjon.png">entrée de donjon</span>
+        <span><img class="leg" src="icones/boss.png">boss</span>
+        <span><img class="leg" src="icones/obj_tuer.png">à tuer</span>
+        <span><img class="leg" src="icones/obj_butin.png">à ramasser</span>
+
+      </span>
+    </div>
+    <div class="carte" id="carte">
+      <div class="zoomctl"><label class="dj-taille" title="Taille des icônes sur la carte du donjon"><span>Icônes</span> <input type="range" id="djTaille" min="0.6" max="2.5" step="0.1" value="1"> <span class="petit" id="djTailleVal">100 %</span></label><button id="zoomPlus" title="Zoom avant (molette vers l'avant)">+</button><button id="zoomMoins" title="Zoom arrière (molette vers l'arrière)">−</button><button id="zoomTout" title="Vue d'ensemble">⟲</button><label class="zoom-saisie" title="Zoom : tape un pourcentage puis Entrée"><input id="zoomVal" type="text" inputmode="numeric" value="100" spellcheck="false"><span class="petit">%</span></label><button id="cibleBtn" class="cible-btn" title="Recentrer sur ton personnage. Clique une 2e fois pour que la carte le suive, une 3e fois pour arrêter."><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      <button id="rendreBtn" class="rendre-btn" title="Quêtes à rendre : où les rendre et le chemin le plus rapide depuis ta position"><img src="icones/quete_rendre.png" alt=""><span>0</span></button>
+      <div class="rendre-panneau" id="rendrePanneau" hidden></div>
+      <svg id="carteSvg"viewBox="0 0 1022 668" preserveAspectRatio="none">
+        <g id="monde"></g>
+        <image id="carteImg" x="0" y="0" width="1022" height="668" preserveAspectRatio="none"/>
+        <g id="couche"></g>
+      </svg>
+    </div>
+    <div class="vue-talents" id="vueTalents" hidden></div>
+    <div class="vue-simc" id="vueSimc" hidden></div>
+    <div class="dj-liste" id="djListe" hidden></div>
+    <div class="dj-panneau" id="djPanneau" hidden></div>
+    <div class="bulle" id="bulle" hidden></div>
+    <div class="fiche-q" id="ficheQ" hidden></div>
+  </section>
+
+  <aside class="cote">
+    <nav class="onglets" id="onglets">
+      <button data-o="carte">Carte</button>
+      <button data-o="quetes">Quêtes</button>
+      <button data-o="metiers">Métiers</button>
+    </nav>
+    <div class="onglet" data-o="metiers" hidden>
+      <div class="carteau" data-pli="metiers">
+        <div class="ligne-titre"><h3 class="pli">Métiers</h3> <select id="metierChoisi"></select> <span class="petit" id="metierRang"></span></div>
+        <div class="vuesmet" id="metVues"><button data-v="recettes">Recettes</button><button data-v="plan">Plan de montée</button><button data-v="sacs">Sacs et banque</button></div>
+        <label class="case" data-vues="recettes"><input type="checkbox" id="metVoirConnues"> Montrer aussi les recettes déjà connues</label>
+        <label class="case" data-vues="recettes"><input type="checkbox" id="metCarte" checked> Montrer sur la carte où apprendre les recettes qui te manquent</label>
+        <label class="case" data-vues="sacs" hidden><input type="checkbox" id="metFormateur" checked> Utiliser aussi les recettes du formateur pas encore apprises</label>
+        <div class="petit" id="metierNote"></div>
+      </div>
+      <div class="carteau grandit"><div class="liste" id="metierListe"></div></div>
+    </div>
+    <div class="onglet" data-o="carte" hidden>
+    <div class="carteau" data-pli="carte">
+      <h3 class="pli">Sur la carte</h3>
+      <div class="groupe" data-pli="carte-affichage">
+        <div class="sous-titre pli">Affichage de la carte</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirNomsZones" checked> Noms des zones</label>
+          <label class="case taille">Taille des marqueurs <input type="range" id="taille" min="0.5" max="2.5" step="0.1" value="1"> <span class="petit" id="tailleVal">100 %</span></label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-rares">
+        <div class="sous-titre pli">Rares</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirRares" checked> Rares (là où ils apparaissent)</label>
+          <label class="case"><input type="checkbox" id="voirTrajetsRares" checked> Trajet des rares qui patrouillent</label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-quetes">
+        <div class="sous-titre pli">Quêtes à prendre</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirQuetes" checked> Quêtes à prendre</label>
+          <label class="case"><input type="checkbox" id="voirGrises" checked> Quêtes grises (sans expérience)</label>
+          <label class="case"><input type="checkbox" id="voirBloquees" checked> Pas encore prenables (niveau trop bas, ou une autre quête à finir avant)</label>
+          <label class="case"><input type="checkbox" id="voirClasses"> Quêtes des autres classes</label>
+          <label class="case"><input type="checkbox" id="voirFaction"> Quêtes de l'autre faction</label>
+          <label class="case"><input type="checkbox" id="voirEvenements"> Quêtes d'événements (fêtes, Foire de Sombrelune)</label>
+          <label class="case"><input type="checkbox" id="voirPvp"> Quêtes JcJ (champs de bataille)</label>
+          <label class="case"><input type="checkbox" id="voirRepetables"> Quêtes répétables (remises de signets, de matériaux…)</label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-metiers" data-pli-defaut="plie">
+        <div class="sous-titre pli">Quêtes de métier</div>
+        <div class="corps">
+          <div class="metiers" id="metiers"></div>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-faites">
+        <div class="sous-titre pli">Quêtes déjà faites</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirFaites" checked> Montrer les quêtes déjà faites (marqueur vert avec une coche)</label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-encours">
+        <div class="sous-titre pli">Quêtes en cours</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirRendus" checked> Où les rendre (point d'interrogation)</label>
+          <label class="case"><input type="checkbox" id="voirZonesObj" checked> Zones de leurs objectifs (celles cochées dans « Quêtes en cours »)</label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-donjons">
+        <div class="sous-titre pli">Donjons et raids</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirEntrees" checked> Entrées des donjons et des raids</label>
+          <label class="case"><input type="checkbox" id="voirObjectifs" checked> Quêtes de donjon à faire (leur nombre sur l'entrée, et leurs objectifs qui sont dehors)</label>
+        </div>
+      </div>
+      <div class="groupe" data-pli="carte-autres">
+        <div class="sous-titre pli">Livres et patrons</div>
+        <div class="corps">
+          <label class="case"><input type="checkbox" id="voirLivres"> Livres de la bibliothèque <span class="petit" id="nbLivres"></span></label>
+          <div class="petit legende-livres"><span style="color:#f2a93b">■</span> ramassé, dans ton sac · <span style="color:#3fbf5f">■</span> rendu</div>
+          <label class="case"><input type="checkbox" id="voirPatrons" checked> Patrons de métier à acheter (métiers cochés, pas encore appris)</label>
+        </div>
+      </div>
+    </div>
+    <div class="carteau" data-pli="services">
+      <h3 class="pli">Services</h3>
+      <div class="metiers" id="services"></div>
+    </div>
+    </div>
+    <div class="onglet" data-o="quetes">
+    <div class="carteau" data-pli="encours">
+      <h3 class="pli">Journal de quêtes <span class="petit" id="nbEnCours"></span></h3>
+      <div class="liste journal" id="enCours"></div>
+    </div>
+    <div class="carteau grandit" data-pli="zone">
+      <h3 class="pli"><span id="titreListe">Quêtes de cette zone</span> <span class="petit" id="nbQuetes"></span></h3>
+      <div class="liste" id="liste"></div>
+    </div>
+    </div>
+    <div class="petit pied" id="pied"></div>
+  </aside>
+</main>
+
+<script src="langue.js?v=20261219x"></script>
+<script src="app.js?v=20261219x"></script>
+<script src="monde.js?v=20261219i"></script>
+<script src="rendre.js?v=20261215a"></script>
+<script src="modules.js?v=20261219t"></script>
+<script src="rares.js?v=20261219y"></script>
+<script src="simc_moteur.js?v=20261211a"></script>
+<script src="simc.js?v=20261219w"></script>
+<script src="simc_ws.js?v=20261219x"></script>
+<script src="atelier.js?v=20261219n"></script>
+<script src="donjons.js?v=20261218g"></script>
+<script src="champs.js?v=20261219a"></script>
+<script src="journal.js?v=20261219v"></script>
+<script src="talents.js?v=20261219u"></script>
+<script src="maj.js?v=20261219p"></script>
+<!-- infobulles de Wowhead : les stats d'un objet au survol de son lien wowhead.com/forever/item=... -->
+<script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+</body>
+</html>

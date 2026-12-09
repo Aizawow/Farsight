@@ -1,0 +1,1161 @@
+:root {
+  --fond: #111114; --panneau: #1b1b21; --bord: #2c2c36; --texte: #e8e4da; --gris: #8f8b84;
+  --or: #f2c45a; --bleu: #7fd5ff;
+  /* couleurs de difficulté du journal de quêtes du jeu */
+  --q-gris: #9d9d9d; --q-vert: #40c040; --q-jaune: #ffff00; --q-orange: #ff8040; --q-rouge: #ff1a1a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--fond); color: var(--texte); font: 15px/1.4 "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; }
+.petit { font-size: 12.5px; color: var(--gris); }
+h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--or); }
+button, select { background: var(--panneau); color: var(--texte); border: 1px solid var(--bord); border-radius: 6px;
+  padding: 3px 9px; font: inherit; cursor: pointer; }
+button:hover { border-color: var(--or); }
+.lien { color: var(--bleu); }
+
+/* ---- barre du haut */
+.barre { display: flex; align-items: center; gap: 14px; padding: 7px 14px; background: #0b0b0e; border-bottom: 1px solid var(--bord); flex: none; }
+.marque { font-weight: 700; font-size: 17px; }
+.f { color: var(--bleu); } .r { color: var(--or); } .marque small { color: var(--gris); font-weight: 400; }
+.statut { padding: 2px 10px; border-radius: 99px; font-size: 12.5px; background: #333; }
+.statut.ok { background: #1f4d2a; color: #b9f5c1; } .statut.perdu { background: #5a2a22; color: #ffd0c6; }
+.statut.attente { background: #4a3d1a; color: #ffe6a6; }
+.info { font-variant-numeric: tabular-nums; }
+.espace { flex: 1; }
+.bascule.actif { background: #2d3b18; border-color: #6c8f2c; color: #d8f5a2; }
+
+/* ---- carte à gauche, colonne à droite, sans défilement de la page */
+main { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 12px; }
+.carte-bloc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.carte-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.carte-titre #carteNom { font-weight: 600; color: var(--or); }
+.carte { position: relative; flex: 1; min-height: 0; container-type: size; }
+#carteSvg { position: absolute; inset: 0; margin: auto; width: min(100cqw, 100cqh * 1022 / 668);
+  height: min(100cqh, 100cqw * 668 / 1022); border: 1px solid var(--bord); border-radius: 8px; background: #000; }
+.legende { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.legende span { display: inline-flex; align-items: center; gap: 4px; }
+/* légende de la carte : chaque élément dans sa bulle (les pastilles de Simulation Craft) */
+.legende > span { padding: 2px 9px 2px 4px; border-radius: 999px; white-space: nowrap; color: #C9BFA8; background: rgba(12,13,15,.82);
+  box-shadow: inset 0 0 0 1px rgba(168,132,74,.45); }
+.legende > span[hidden] { display: none; }
+.pt { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.pt.joueur { background: var(--bleu); border: 2px solid #fff; }
+.ex { font-weight: 900; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.ex.gris, .gris { color: var(--q-gris); } .ex.vert, .vert { color: var(--q-vert); } .ex.jaune, .jaune { color: var(--q-jaune); }
+.ex.orange, .orange { color: var(--q-orange); } .ex.rouge, .rouge { color: var(--q-rouge); }
+
+/* marqueurs (SVG) */
+.donneur { cursor: pointer; }
+.donneur text { font: 900 22px "Segoe UI", sans-serif; text-anchor: middle; dominant-baseline: central;
+  stroke: #000; stroke-width: 4px; paint-order: stroke; }
+.donneur.gris text { fill: var(--q-gris); } .donneur.vert text { fill: var(--q-vert); } .donneur.jaune text { fill: var(--q-jaune); }
+.donneur.orange text { fill: var(--q-orange); } .donneur.rouge text { fill: var(--q-rouge); }
+.donneur.bloque text { opacity: .5; }
+.donneur.journal text { fill: #7fd5ff; }
+.donneur.fait text { fill: #4fc3c3; font-size: 18px; }
+.ex.journal, .journal { color: #7fd5ff; } .ex.fait, .fait { color: #4fc3c3; }
+.livre.fait { opacity: .55; } .livre.fait circle { stroke: #4fc3c3; }
+.deux { display: grid; grid-template-columns: 1fr; }
+.choix { display: flex; gap: 12px; flex-wrap: wrap; }
+.tag.fait { background: #1d3d3d; color: #9fe6e6; } .tag.journal { background: #1d3346; color: #b8e2ff; }
+.donneur .halo { fill: transparent; }
+/* survol d'une quête : un contour blanc qui suit la forme de l'icône (plus de rond blanc) */
+#couche .donneur.vise image, #couche .donneur:hover image, #couche .objdj.vise image, #couche .objdj:hover image {
+  filter: drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, .6)); }
+#couche .donneur.vise.bloque image { opacity: 1; }
+/* le point du joueur : une bordure fine à l'écran quel que soit le zoom (avant, la bordure, épaisse dans le repère de
+   la carte, finissait par recouvrir tout le point bleu en zoomant) */
+.joueur-pt { fill: var(--bleu); stroke: #fff; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.livre { cursor: pointer; }
+.livre rect { fill: #000; stroke: #c9a2ff; stroke-width: 2; }
+.livre.sac rect { stroke: #f2a93b; stroke-width: 3.5; }
+.livre.fait { opacity: .8; } .livre.fait rect { stroke: #3fbf5f; stroke-width: 3.5; }
+.livre .coche circle { fill: #2e9b4e; stroke: #000; stroke-width: 1.5; }
+.livre .coche path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bulle .suite { margin-top: 5px; padding-top: 4px; border-top: 1px solid #444; }
+.bulle .suite a { color: #7fd6e0; font-weight: 600; cursor: pointer; text-decoration: underline; }
+#couche .cible circle { fill: none; stroke: #fff; stroke-width: 3; }
+#couche .cible .onde { stroke: #ffd24a; animation: onde 1.1s ease-out infinite; }
+@keyframes onde { from { r: 16; opacity: 1; } to { r: 42; opacity: 0; } }
+.carte { position: relative; }
+.zoomctl { position: absolute; z-index: 4; right: 10px; top: 8px; display: flex; gap: 4px; align-items: center;
+  background: rgba(12, 12, 16, .8); border: 1px solid var(--bord); border-radius: 8px; padding: 3px 6px; }
+.zoomctl button { width: 28px; padding: 1px 0; font-size: 16px; line-height: 1.2; }
+#carteSvg.monde { width: 100cqw; height: 100cqh; background: #172635; border-radius: 0; }
+#couche .nomzone { font-family: "Segoe UI", sans-serif; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central;
+  stroke: #000; paint-order: stroke; pointer-events: none; opacity: .92; }
+#couche .nomzone.ville { fill: #ffe9a8; font-weight: 600; }
+#couche .nomcont { font-family: Georgia, serif; font-style: italic; fill: #f2e2b0; text-anchor: middle; stroke: #000; paint-order: stroke; pointer-events: none; opacity: .9; }
+#carteSvg { cursor: grab; } #carteSvg:active { cursor: grabbing; }
+/* les noms se survolent et se cliquent comme leur icône */
+#couche .etiq { font: 600 11px "Segoe UI", sans-serif; fill: #fff; text-anchor: middle; stroke: #000; stroke-width: 3px;
+  paint-order: stroke; pointer-events: visiblePainted; cursor: pointer; }
+#couche g:hover > .etiq { fill: #ffe9a8; }
+/* icônes empilées, rangées en liste au survol (monde.js : ouvrirAmas) */
+#couche .amas { pointer-events: none; }
+#couche .amas-fond { fill: rgba(12, 12, 16, 0.86); stroke: rgba(255, 210, 120, 0.5); }
+#couche .amas-trait { stroke: rgba(255, 236, 190, 0.7); }
+#couche .amas-point { fill: #ffd24a; }
+.bulle.epinglee { border-width: 2px; box-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 0 1px rgba(255, 210, 120, .25); }
+.bulle .fermer { float: right; margin: -4px -4px 0 8px; padding: 0 7px; font-size: 16px; line-height: 1.3; }
+.bulle a.quete { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.bulle a.quete:hover { color: #fff; border-bottom-style: solid; }
+.bulle .wh-fleche { color: #7fd6e0; text-decoration: none; font-weight: 700; padding: 0 2px; }
+.bulle .wh-fleche:hover { color: #fff; }
+.service { cursor: pointer; }
+.service circle { fill: rgba(10, 10, 14, .55); }
+.donneur.bloque image { opacity: .45; }
+.onglets { display: flex; gap: 4px; flex: none; }
+.onglets button { flex: 1; padding: 5px 4px; font-size: 13px; }
+.onglets button.actif { background: #3a2f17; border-color: var(--or); color: var(--or); }
+.onglet { display: flex; flex-direction: column; gap: 12px; min-height: 0; flex: 1; }
+.ligne-titre { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ligne-titre h3 { margin: 0; }
+.rec { display: grid; grid-template-columns: 14px 1fr; gap: 0 6px; padding: 5px 4px; border-bottom: 1px solid #23232b; cursor: pointer; }
+.rec:hover, .rec.vise { background: #24242d; }
+.rec .pt { margin-top: 5px; width: 10px; height: 10px; }
+.pt.orange { background: var(--q-orange); } .pt.jaune { background: var(--q-jaune); }
+.pt.vert { background: var(--q-vert); } .pt.gris { background: var(--q-gris); }
+.rec .src { grid-column: 2; font-size: 12.5px; color: var(--gris); }
+.qual1 { color: #fff; } .qual2 { color: #1eff00; } .qual3 { color: #4a9eff; } .qual4 { color: #c86bff; } .qual5 { color: #ff8000; } .qual0 { color: #9d9d9d; }
+.sec { margin: 8px 0 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--or); }
+.sec-pli > summary.sec { cursor: pointer; list-style: none; user-select: none; }
+.sec-pli > summary.sec::-webkit-details-marker { display: none; }
+.sec-pli > summary.sec::before { content: "▸"; display: inline-block; width: 1em; transition: transform .15s; }
+.sec-pli[open] > summary.sec::before { transform: rotate(90deg); }
+.sec-pli > summary.sec:hover { color: #F0C870; }
+.meth-tete { display: flex; align-items: center; gap: 6px; } .meth-tete img { width: 18px; height: 18px; border-radius: 3px; }
+.meth-tete a { color: var(--or); }
+.meth-et { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.meth-et.fait { opacity: .45; }
+.meth-et.encours { background: rgba(240,200,112,.08); border-left: 2px solid var(--or); padding-left: 6px; }
+.meth-et.alt { padding-left: 14px; }
+.meth-plage { display: inline-block; min-width: 62px; color: var(--or); font-variant-numeric: tabular-nums; }
+.meth-det { margin: 0 0 2px 66px; }
+.meth-palier { margin-top: 6px; }
+.meth-ligne { padding: 2px 0; }
+.pnjmet { cursor: pointer; }
+.taille { margin-top: 8px; }
+.taille input { flex: 1; accent-color: var(--or); }
+.leg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
+#liste .q { cursor: pointer; }
+.deplier { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 7px; font-size: 12px; color: var(--or);
+  background: #262118; border-color: #4a3d1a; }
+.etapes { margin: 0 0 6px 34px; border-left: 2px solid #4a3d1a; padding-left: 8px; }
+.etape { display: grid; grid-template-columns: 18px 22px 1fr; gap: 4px; align-items: start; padding: 4px 2px; cursor: pointer;
+  font-size: 13px; border-bottom: 1px dashed #2a2a33; }
+.etape:hover { background: #24242d; }
+.etape.faite { opacity: .55; }
+.etape.courante b { color: var(--q-jaune); }
+.etape .num { color: var(--gris); text-align: right; }
+.wh { color: var(--bleu); text-decoration: none; margin-left: 3px; }
+
+.bulle { position: absolute; z-index: 5; pointer-events: auto; background: rgba(12, 12, 16, .96); border: 1px solid var(--or);
+  border-radius: 8px; padding: 8px 10px; max-width: 360px; font-size: 13.5px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.bulle .qui { color: var(--or); font-weight: 600; margin-bottom: 4px; }
+.bulle .ligne { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- colonne de droite */
+.cote { width: 380px; flex: none; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.carteau { background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: 10px 12px; min-height: 0; }
+.grandit { flex: 1; display: flex; flex-direction: column; }
+.case { display: flex; gap: 6px; align-items: center; font-size: 13.5px; margin: 3px 0; cursor: pointer; }
+/* cases à cocher : les interrupteurs de Simulation Craft (icones/blackforge), partout dans l'app */
+.case input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 40px; height: 16px; margin: 0 4px 0 0;
+  border: 0; border-radius: 0; cursor: pointer; background: url("icones/blackforge/toggle_off.png") 0 0 / 100% 100%; }
+.case input[type="checkbox"]::after { content: ""; position: absolute; top: -1px; left: -1px; width: 18px; height: 18px;
+  background: url("icones/blackforge/toggle_knob.png") 0 0 / 18px 18px; transition: left .15s; }
+.case input[type="checkbox"]:checked { background-image: url("icones/blackforge/toggle_on.png"); }
+.case input[type="checkbox"]:checked::after { left: 23px; }
+.case input[type="checkbox"]:disabled { opacity: .35; cursor: default; }
+.case input[type="checkbox"]:focus-visible { outline: 1px solid var(--or); outline-offset: 2px; }
+.sous-titre { margin: 8px 0 4px; }
+.metiers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.metiers .case.a { color: var(--texte); } .metiers .case.b { color: var(--gris); }
+.liste { flex: 1; min-height: 0; overflow: auto; }
+#liste .q { display: grid; grid-template-columns: 30px 1fr; gap: 0 6px; padding: 5px 4px; border-bottom: 1px solid #23232b; cursor: pointer; }
+#liste .q:hover, #liste .q.vise { background: #24242d; }
+#liste .q .lv { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+#liste .q .nom { font-weight: 600; }
+#liste .q .det { grid-column: 2; font-size: 12.5px; color: var(--gris); }
+.tag { display: inline-block; font-size: 11px; padding: 0 5px; border-radius: 4px; margin-left: 4px; vertical-align: 1px; }
+.tag.nouv { background: #2b3f5c; color: #b8d8ff; } .tag.met { background: #4a3a1a; color: #ffd98a; }
+.tag.cls { background: #3b2a4a; color: #e2c4ff; } .tag.bientot { background: #333; color: #ccc; }
+.vide { color: var(--gris); font-style: italic; }
+.pied { flex: none; }
+
+/* fenêtre étroite : la carte en haut, les options dessous, la page défile */
+@media (max-width: 1100px) {
+  html, body { overflow: auto; height: auto; }
+  .barre { flex-wrap: wrap; }
+  main { flex-direction: column; }
+  .carte { flex: none; height: min(70vh, calc((100vw - 24px) * 668 / 1022)); }
+  .cote { width: auto; }
+  .liste { max-height: 60vh; }
+}
+
+/* donjons : entrées, boss, objectifs, étages */
+#couche .entree { cursor: pointer; }
+#couche .entree circle { fill: rgba(10, 30, 40, .55); stroke: #7fd6e0; stroke-width: 1.5; }
+#couche .entree:hover circle { stroke: #fff; stroke-width: 2.5; }
+#couche .objdj { cursor: pointer; }
+#couche .objdj.bloque { opacity: .6; }
+#couche .objdj.fait { filter: grayscale(1); opacity: .55; }
+.etages { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 8px; vertical-align: middle; }
+.etages[hidden] { display: none !important; }
+.etage { font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid #6b5a3a;
+  background: #2a2318; color: #e8dcc0; cursor: pointer; }
+.etage.actif { background: #c9a227; color: #1b1408; border-color: #c9a227; font-weight: 600; }
+
+/* vues : carte, talents, Legacy */
+.vues { display: inline-flex; gap: 4px; margin-right: 8px; }
+.vues button { padding: 3px 12px; }
+.vues button.actif { background: var(--or); color: #1b1408; border-color: var(--or); font-weight: 600; }
+.vue-talents { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.vue-talents[hidden], .carte[hidden], .legende[hidden] { display: none !important; }
+.arbres { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.arbre { background: #15151a center top / cover no-repeat; border: 1px solid var(--bord); border-radius: 8px;
+  padding: 6px 10px 12px; box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, .35); }
+.arbre h4 { margin: 2px 0 8px; color: var(--or); display: flex; align-items: center; gap: 6px; }
+.grille { display: grid; gap: 10px; position: relative; }
+.talent { position: relative; width: 44px; height: 44px; justify-self: center; align-self: center; cursor: pointer;
+  border: 2px solid #555; border-radius: 6px; background: #000; z-index: 1; }
+.talent img { width: 100%; height: 100%; border-radius: 4px; display: block; }
+.talent.ferme img { filter: grayscale(1) brightness(.55); }
+.talent.ouvert { border-color: #3fae4a; }
+.talent.partiel, .talent.plein { border-color: #e2b437; }
+.talent.prochain { border-color: #7dff8a; box-shadow: 0 0 10px 3px #5fe06c; }
+.talent .rang { position: absolute; right: -8px; bottom: -8px; background: #000; color: #e8e8e8; font-size: 11px;
+  padding: 0 4px; border-radius: 6px; border: 1px solid #555; }
+.talent.partiel .rang, .talent.plein .rang { color: #ffd65a; border-color: #e2b437; }
+.talent.ferme .rang { color: #888; }
+.talent .ordre { position: absolute; left: -8px; top: -9px; background: #1f3d63; color: #d6e8ff; font-size: 10.5px;
+  padding: 0 4px; border-radius: 6px; border: 1px solid #59a8ff; max-width: 70px; overflow: hidden; white-space: nowrap; }
+.fleche { justify-self: center; width: 4px; background: #e2b437; opacity: .55; margin: -6px 0; z-index: 0; }
+.talents-bas .points { font-size: 15px; }
+.talents-bas .hors { color: #f0a35e; }
+
+/* talents : plan (calculateur) et mes talents */
+.barre-tal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.choix-mode { display: inline-flex; gap: 4px; }
+.choix-mode button.actif, .boutons-plan button:hover { background: var(--or); color: #1b1408; border-color: var(--or); }
+.curseur { display: inline-flex; align-items: center; gap: 6px; }
+.curseur input { width: 220px; }
+.boutons-plan { display: inline-flex; gap: 4px; }
+.aide { margin: -2px 0 2px; }
+.arbre h4 .compte { margin-left: auto; font-size: 18px; color: #fff; }
+.talent .ordre.apres { opacity: .45; }
+.talent.refuse { animation: refuse .4s; }
+@keyframes refuse { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.liste-plan { overflow: auto; }
+
+/* colonne de droite : elle défile ; chaque carte garde sa taille (avant, elles étaient écrasées et débordaient) */
+.onglet { overflow-y: auto; padding-right: 2px; }
+.onglet > .carteau { flex: none; }
+.onglet > .carteau.grandit { flex: 1 0 auto; min-height: 320px; }
+.onglet > .carteau.grandit .liste { max-height: 75vh; }
+
+/* marqueurs de donjon : un contour autour de l'icône (doré = quête à faire, bleu = en cours, blanc = survol) */
+#couche .objdj .halo { fill: transparent; stroke: none; }
+#couche .objdj.quete image { filter: drop-shadow(0 0 .8px #f2c94c) drop-shadow(0 0 .8px #f2c94c) drop-shadow(0 0 .8px #f2c94c); }
+#couche .objdj.journal image { filter: drop-shadow(0 0 .8px #59a8ff) drop-shadow(0 0 .8px #59a8ff) drop-shadow(0 0 1px #59a8ff); }
+#couche .objdj.vise image, #couche .objdj:hover image {
+  filter: drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, .6)); }
+/* atelier (onglet Métiers : plan de montée, sacs et banque) */
+.vuesmet { display: flex; gap: 4px; margin: 6px 0 4px; flex-wrap: wrap; }
+.vuesmet button { padding: 3px 10px; }
+.vuesmet button.actif { background: var(--or); color: #1b1408; border-color: var(--or); font-weight: 600; }
+.resume { padding: 6px 4px 8px; border-bottom: 1px solid #23232b; display: grid; gap: 3px; }
+.resume .attention { color: #ffb070; }
+.etape { display: grid; grid-template-columns: 74px 1fr auto; gap: 0 8px; padding: 5px 4px; border-bottom: 1px solid #23232b; align-items: start; }
+.etape .rg { font-variant-numeric: tabular-nums; color: var(--or); font-weight: 600; }
+.etape .pt { display: inline-block; width: 9px; height: 9px; vertical-align: 0; }
+.ligne-at { display: flex; justify-content: space-between; gap: 8px; padding: 3px 4px; border-bottom: 1px solid #1f1f26; align-items: baseline; }
+.ligne-at > span:first-child { min-width: 0; }
+.cout { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.po { color: #f2c45a; } .pa { color: #c9ccd4; } .pc { color: #d8955a; }
+.tag.hv { background: #3d2a4d; color: #e2c4ff; } .tag.marchand { background: #2a3a2a; color: #bfe6b0; }
+a.wh { text-decoration: none; } a.wh:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------- vue Donjons : liste, carte, quêtes et butin */
+.dj-liste[hidden], .dj-panneau[hidden] { display: none !important; }
+body.mode-donjons .cote { display: none; }
+body.sans-cote .cote { display: none; }
+body.mode-donjons .carte-bloc { display: grid; grid-template-columns: 310px minmax(0, 1fr) 400px; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+body.mode-donjons .carte-titre { grid-column: 1 / -1; }
+body.mode-donjons #djListe { grid-column: 1; grid-row: 2; }
+body.mode-donjons #carte { grid-column: 2; grid-row: 2; }
+body.mode-donjons #djPanneau { grid-column: 3; grid-row: 2; }
+.dj-liste, .dj-panneau { min-height: 0; overflow: auto; background: var(--panneau); border: 1px solid var(--bord); border-radius: 8px; }
+.dj-liste { padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.dj-liste > * { flex-shrink: 0; }
+.dj-groupe { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); padding: 8px 6px 3px; }
+.dj-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; text-align: left; padding: 6px 8px; background: transparent; border: 1px solid transparent; border-radius: 6px; }
+.dj-l:hover { background: #24242d; }
+.dj-l.actif { background: #2a2617; border-color: #6b5524; }
+.dj-l .dn { flex: 1 1 100%; font-weight: 600; }
+.dj-l.actif .dn { color: var(--or); }
+.tag.ici { background: #1d3d2a; color: #9fe6b8; }
+.tag.afaire { background: #4a3a1a; color: #ffd98a; }
+.dj-panneau { padding: 0 12px 14px; }
+.dj-tete { position: sticky; top: 0; z-index: 2; background: var(--panneau); padding: 12px 0 8px; border-bottom: 1px solid var(--bord); }
+.dj-nom { font-size: 20px; font-weight: 700; color: var(--or); }
+.dj-tete .suit { color: #9fe6b8; margin-top: 3px; }
+.dj-suivre { margin-top: 6px; padding: 3px 10px; }
+.dj-sous { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 4px; font-size: 15px; font-weight: 700; color: var(--texte); border-bottom: 1px solid var(--bord); padding-bottom: 3px; }
+.dj-sous .case { font-weight: 400; margin: 0; }
+.sect { margin-top: 4px; }
+.sect-t { width: 100%; text-align: left; background: transparent; border: none; padding: 4px 2px; font-weight: 600; color: var(--texte); }
+.sect-t:hover { color: var(--or); }
+.qd { display: grid; grid-template-columns: 28px 1fr; gap: 0 8px; padding: 6px 4px; border-radius: 6px; cursor: pointer; }
+.qd:hover { background: #24242d; }
+.qd .lv { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.qd .nom { font-weight: 600; }
+.qd.fait { opacity: .55; }
+.qd.bloque { opacity: .75; }
+.qd .obj { display: grid; grid-template-columns: 1fr 90px 46px; gap: 8px; align-items: center; font-size: 12.5px; color: var(--gris); margin-top: 3px; }
+.qd .obj.fini { color: #9fe6b8; }
+.qd .obj-src { margin: 0 0 4px 2px; font-size: 11.5px; }
+.qd .obj .nb { text-align: right; font-variant-numeric: tabular-nums; }
+.barre-p { height: 6px; background: #2c2c36; border-radius: 3px; overflow: hidden; }
+.barre-p i { display: block; height: 100%; background: #59a8ff; }
+.qd .obj.fini .barre-p i { background: #4fc38a; }
+.puces { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.puce { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #2b3f5c; color: #b8d8ff; text-decoration: none; }
+.puce:hover { background: #3a5580; }
+.puce.dehors { background: #3b2a4a; color: #e2c4ff; }
+.boss-b { border: 1px solid var(--bord); border-radius: 8px; margin-top: 6px; background: #17171c; }
+.boss-t { display: flex; align-items: center; gap: 8px; padding: 6px 8px; cursor: pointer; }
+.boss-t img { width: 22px; height: 22px; }
+.boss-t .bn { flex: 1; font-weight: 700; }
+.boss-b:hover { border-color: #6b5524; }
+.boss-b.plie .boss-t .bn { color: var(--gris); }
+.objets { padding: 0 6px 6px; display: flex; flex-direction: column; }
+.objet { display: grid; grid-template-columns: 28px 1fr auto; grid-template-rows: auto auto; gap: 0 8px; align-items: center; padding: 3px 4px; border-radius: 5px; text-decoration: none; color: inherit; }
+.objet:hover { background: #24242d; }
+.objet .ico { grid-row: 1 / 3; width: 28px; height: 28px; border-radius: 4px; border: 1px solid #444; }
+.objet .on { font-weight: 600; font-size: 13px; }
+.objet .og { grid-column: 2; font-size: 11.5px; color: var(--gris); }
+.objet .oc { grid-row: 1 / 3; grid-column: 3; font-size: 12px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.rares { padding: 0 10px 6px; }
+.dj-panneau .q0 { color: #9d9d9d; } .dj-panneau .q1 { color: #f0f0f0; } .dj-panneau .q2 { color: #1eff00; } .dj-panneau .q3 { color: #4a9eff; } .dj-panneau .q4 { color: #c27cff; } .dj-panneau .q5 { color: #ff8000; }
+.ico.q0 { border-color: #9d9d9d; } .ico.q2 { border-color: #1eff00; } .ico.q3 { border-color: #4a9eff; } .ico.q4 { border-color: #c27cff; } .ico.q5 { border-color: #ff8000; }
+@media (max-width: 1100px) {
+  body.mode-donjons .carte-bloc { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
+  body.mode-donjons #djListe, body.mode-donjons #carte, body.mode-donjons #djPanneau { grid-column: 1; grid-row: auto; }
+  body.mode-donjons #djListe { max-height: 30vh; }
+}
+
+/* infobulle Wowhead : compacte comme en jeu (les styles de la page ne doivent pas déteindre dessus) */
+.wowhead-tooltip { font-family: Verdana, "Segoe UI", sans-serif; font-size: 12px; line-height: 1.3; }
+.wowhead-tooltip .q, .wowhead-tooltip .q0, .wowhead-tooltip .q1, .wowhead-tooltip .q2, .wowhead-tooltip .q3, .wowhead-tooltip .q4, .wowhead-tooltip .q5 { display: inline; padding: 0; border: 0; }
+
+/* bouton de langue EN / FR (en haut à droite) */
+.langue { display: inline-flex; border: 1px solid var(--bord); border-radius: 6px; overflow: hidden; flex: none; }
+.langue button { border: 0; border-radius: 0; padding: 3px 8px; font-size: 11px; font-weight: 700; color: var(--gris); background: transparent; cursor: pointer; }
+.langue button.actif { color: var(--or); background: #26262e; }
+
+/* donjon ajouté par Forever, sans carte dans le jeu */
+.carte-vide { fill: #d8c9a8; font-size: 22px; text-anchor: middle; pointer-events: none; }
+.carte-vide.petit { fill: #9c8f76; font-size: 15px; }
+.tag.venir { background: #3a3326; color: #c9b27a; }
+/* zone d'objectif dans un donjon (monstres nombreux) : bleu comme les zones d'objectifs du jeu */
+#couche .zonedj { fill: #4da3ff; opacity: .22; cursor: pointer; }
+#couche .zonedj.journal { opacity: .32; }
+#couche .zonedj:hover { opacity: .42; }
+#couche .zonedj.fait { fill: #e8ecf0; opacity: .3; }
+#couche .zonedj circle.haut { fill-opacity: .45; stroke: #d7ecff; stroke-width: 3; stroke-dasharray: 6 5; }
+#couche .objdj.haut .halo { stroke: #d7ecff; stroke-width: 2; stroke-dasharray: 3 3; }
+/* où rendre une quête du journal */
+.rendu { cursor: pointer; }
+.rendu .halo { fill: transparent; }
+
+/* livre ramassé (dans ton sac) : cadre et coche orange ; rendu : cadre et coche verts */
+.livre .coche.sac circle { fill: #e08a1e; }
+
+/* Quêtes à rendre (rendre.js) : petit bouton en haut à gauche de la carte, liste dépliée dessous */
+.rendre-btn { position: absolute; z-index: 4; left: 10px; top: 8px; display: flex; align-items: center; gap: 3px;
+  background: rgba(12, 12, 16, .8); border: 1px solid var(--bord); border-radius: 8px; padding: 2px 8px 2px 3px;
+  font-size: 13px; font-weight: 600; cursor: pointer; }
+.rendre-btn img { width: 20px; height: 20px; }
+.rendre-btn.vide { opacity: .5; }
+.rendre-btn.actif { border-color: #ffd24a; }
+.rendre-panneau { position: absolute; z-index: 4; left: 10px; top: 40px; width: 320px; max-height: calc(100% - 56px); overflow: auto;
+  background: rgba(12, 12, 16, .93); border: 1px solid var(--bord); border-radius: 8px; padding: 7px 9px; font-size: 13px; }
+.rendre-panneau .rp-titre { font-weight: 700; margin-bottom: 4px; }
+.rendre-panneau ol { list-style: none; margin: 4px 0; padding: 0; }
+.rendre-panneau .rp-arrets > li { border-radius: 6px; }
+.rendre-panneau .rp-arrets > li.ouvert { background: rgba(255, 255, 255, .05); }
+.rendre-panneau .rp-tete { display: grid; grid-template-columns: 22px 1fr auto; gap: 0 6px; padding: 5px 4px; border-radius: 6px; cursor: pointer; }
+.rendre-panneau .rp-tete:hover { background: rgba(255, 255, 255, .08); }
+.rendre-panneau .num { width: 20px; height: 20px; border-radius: 50%; background: #ffd24a; color: #000;
+  font-weight: 700; font-size: 12px; text-align: center; line-height: 20px; }
+.rendre-panneau .rp-q { display: block; color: #ffd24a; }
+.rendre-panneau .rp-t { white-space: nowrap; }
+.rendre-panneau .rp-etapes { margin: 0 0 4px 0; padding: 0 4px 4px 28px; }
+.rendre-panneau .rp-etape { display: grid; grid-template-columns: 16px 1fr; gap: 0 5px; padding: 3px 4px; border-radius: 5px; line-height: 1.3; }
+.rendre-panneau .rp-etape[data-z] { cursor: pointer; }
+.rendre-panneau .rp-etape[data-z]:hover { background: rgba(255, 255, 255, .08); }
+.rendre-panneau .rp-ico { text-align: center; color: #ffd24a; }
+.rendre-panneau .rp-etape.vol .rp-ico { color: #fff3c4; }
+.rendre-panneau .rp-etape.zeppelin .rp-ico, .rendre-panneau .rp-etape.bateau .rp-ico { color: #6fc3ff; }
+.rendre-panneau .rp-etape.tp .rp-ico { color: #c9a6ff; }
+.rendre-panneau .rp-du { opacity: .75; }
+.rendre-panneau .rp-etapes-vide { padding: 0 4px 6px 32px; opacity: .8; }
+.rendre-panneau .rp-sans, .rendre-panneau .rp-note { margin-top: 6px; opacity: .8; }
+/* sur la carte : halo qui pulse et numéro d'étape */
+#couche .arendre .pulse { fill: none; stroke: #ffd24a; animation: pulse-rendre 1.4s ease-in-out infinite; }
+@keyframes pulse-rendre { 0%, 100% { stroke-width: 2.5; stroke-opacity: .95; } 50% { stroke-width: 7; stroke-opacity: .2; } }
+#couche .arendre image { filter: drop-shadow(0 0 3px #ffd24a); }
+#couche .numero circle { fill: #ffd24a; stroke: #000; stroke-width: 1.5; }
+#couche .numero text { font: 700 11px "Segoe UI", sans-serif; fill: #000; text-anchor: middle; dominant-baseline: central; }
+/* le trajet : plein à pied (le long des routes), tirets pour les vols, tirets bleus en bateau ou zeppelin,
+   pointillés en téléportation ; l'arrêt déplié plus épais */
+#couche .itineraire { pointer-events: none; }
+#couche .itineraire polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#couche .it-ombre { stroke: #000; stroke-width: 5px; opacity: .45; }
+#couche .it-pied { stroke: #ffd24a; stroke-width: 2.5px; }
+#couche .it-vol { stroke: #fff3c4; stroke-width: 2px; stroke-dasharray: 10 6; }
+#couche .it-bateau { stroke: #6fc3ff; stroke-width: 2.5px; stroke-dasharray: 9 6; }
+#couche .it-tp { stroke: #c08cff; stroke-width: 2.5px; stroke-dasharray: 1 7; opacity: .9; }
+#couche .itineraire .fort { stroke-width: 4px; }
+#couche .itineraire .it-ombre.fort { stroke-width: 7px; }
+#couche .it-tp-pt { fill: #c08cff; stroke: #000; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+/* salle où tu es en donjon de Classic (le jeu ne donne que son nom) */
+
+/* vue Donjons : quêtes à cocher (colonne de gauche), couleur de chaque quête cochée sur la carte */
+.dj-choix { width: 100%; font: inherit; font-weight: 600; padding: 5px 6px; margin-bottom: 6px; background: #1d1d24; color: var(--or); border: 1px solid var(--bord); border-radius: 6px; }
+.djq-t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; padding: 4px 2px 3px; border-bottom: 1px solid var(--bord); margin-bottom: 2px; }
+.djq-b button { font: inherit; font-size: 11px; padding: 1px 7px; margin-left: 4px; }
+.djq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 2px; border-radius: 5px; }
+.djq:hover { background: #24242d; }
+.djq-l { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; cursor: pointer; font-size: 13px; line-height: 1.25; padding: 2px 0; }
+.djq-l input { margin: 0; flex: none; }
+.djq .sw { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid #4a4a55; }
+.djq.on .sw { border-color: transparent; }
+.djq .lv { width: 20px; text-align: right; font-weight: 700; font-size: 12px; flex: none; font-variant-numeric: tabular-nums; }
+.djq .nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.djq.on .nom { font-weight: 600; }
+.djq.faite .nom { opacity: .6; }
+.djq .st { flex: none; font-size: 11px; } .djq .st.fait { color: #9fe6b8; } .djq .st.journal { color: #59a8ff; }
+.djq .wh-fleche { flex: none; opacity: 0; } .djq:hover .wh-fleche { opacity: 1; }
+.djq-d { flex: none; margin: 0 0 5px 30px; font-size: 11.5px; color: var(--gris); line-height: 1.35; }
+.djq-d .puces { margin: 2px 0 3px; }
+.djq-d .sans { color: #d9b36a; }
+.djq-d .note { font-style: italic; }
+.puce.ici { background: #c9a227; color: #1b1408; }
+.djcl { margin-top: 10px; border-top: 1px solid var(--bord); padding-top: 4px; }
+.djcl summary { cursor: pointer; font-weight: 700; padding: 4px 2px; }
+.djcl-g { border-left: 3px solid var(--cl); padding-left: 5px; margin: 4px 0 6px; }
+.djcl-n { color: var(--cl); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 0; }
+.etage .nbq { display: inline-block; margin-left: 5px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: #4dd0ff; color: #08131a; font-weight: 700; font-size: 11px; text-align: center; }
+.etage.actif .nbq { background: #1b1408; color: #ffd23f; }
+#couche .objdj .anneau { fill: none; stroke-width: 3.5; }
+#couche .objdj.coul image { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+#couche .zonedj.coul { opacity: .26; }
+#couche .zonedj.coul:hover { opacity: .45; }
+.eq-reglages { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: 4px 0; }
+.eq-reglages input { width: 70px; }
+.simc { display: flex; flex-direction: column; gap: 6px; min-height: 0; flex: 1 1 auto; overflow: auto; }
+.simc details summary { cursor: pointer; font-weight: 700; padding: 3px 2px; }
+.simc .eq-reglages select { max-width: 220px; }
+/* Simulation Craft : fiche de personnage (touche C en jeu) */
+.vue-simc { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; }
+/* fenêtre étroite : buffs et consommables passent sous les réglages */
+/* moins large : quatre colonnes, puis trois ; les fenêtres en trop passent dessous */
+@container (max-width: 1800px) { .vue-simc .sc-vue { grid-template-columns: minmax(380px, 440px) minmax(230px, 270px) minmax(400px, 480px) minmax(240px, 300px); } }
+@container (max-width: 1340px) { .vue-simc .sc-vue { grid-template-columns: minmax(380px, 440px) minmax(230px, 270px) minmax(400px, 480px); } }
+@container (max-width: 1060px) { .vue-simc .sc-vue { grid-template-columns: minmax(380px, 440px) minmax(400px, 480px); } .vue-simc .sc-milieu { grid-column: span 1; } .vue-simc .sc-milieu-haut { grid-template-columns: 1fr; } }
+.vue-simc[hidden] { display: none !important; }
+/* Simulation Craft : identité « Blackforge Ledger » (assets dans icones/blackforge, palette dans design_simc/blackforge/palette.txt)
+   charbon #111316, pierre #202428, bronze #5B4630, or ancien #A8844A, parchemin #F0E6D2, acier #7C8188, gain #6FA53A, enchant #9C6BDA */
+/* six colonnes en haut, le tableau des objets dessous sur toute la largeur */
+.sc-vue { display: grid; grid-template-columns: minmax(430px, 470px) minmax(230px, 270px) minmax(440px, 500px) minmax(220px, 280px) minmax(240px, 320px) minmax(210px, 270px); justify-content: center; align-content: start; align-items: start; gap: 12px; padding: 12px 12px 16px; color: #E8DFCB; }
+.sc-gauche { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sc-droite { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* réglages et résultat côte à côte (même hauteur), le meilleur ensemble dessous sur les deux colonnes */
+.sc-milieu { grid-column: span 2; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sc-milieu-haut { display: grid; grid-template-columns: minmax(230px, 270px) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.sc-milieu-haut > details:not([open]) { align-self: start; }
+.sc-col-reg, .sc-droite2, .sc-droite3, .sc-droite4 { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* tableau des objets (comme les listes de Wowhead) */
+.sc-tableau { grid-column: 1 / -1; }
+.sc-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.sc-filtre { cursor: pointer; font: inherit; font-size: .85em; color: #C9BFA8; background: #15171a; border: 1px solid rgba(168,132,74,.35); border-radius: 12px; padding: 3px 11px; }
+.sc-filtre:hover { border-color: #A8844A; color: #F3E7C9; } .sc-filtre.on { background: #3a2f1f; border-color: #E2C27A; color: #F3E7C9; }
+.sc-tab-tete { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; } .sc-tab-tete .sc-bascule { flex: none; }
+.sc-table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.sc-table th { text-align: left; color: #A8844A; font-weight: 600; padding: 6px 10px; border-bottom: 1px solid rgba(168,132,74,.45); cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; background: #1b1d20; z-index: 1; }
+.sc-table th:hover { color: #E2C27A; } .sc-table th.tri { color: #E2C27A; } .sc-table th.tri::after { content: " \25BC"; font-size: .75em; } .sc-table th.tri.asc::after { content: " \25B2"; }
+.sc-table td { padding: 4px 10px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
+.sc-table tbody tr:nth-child(even) { background: rgba(255,255,255,.02); } .sc-table tbody tr:hover { background: rgba(168,132,74,.10); }
+.sc-table .num { text-align: right; white-space: nowrap; } .sc-table th.num { text-align: right; }
+.sc-table .sc-ligne { gap: 8px; align-items: center; } .sc-tab-src { color: #9C927C; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* consommables : une ligne chacun, le nom coupé si trop long (entier au survol) */
+.sc-compact { gap: 4px; }
+.sc-compact .sc-bascule > span { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
+.sc-compact .sc-bascule .sc-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sc-compact .sc-bascule small { display: inline; flex: none; }
+/* fenêtres repliables : flèche à droite du titre, résumé (actifs, dps) à côté ; repliée, il ne reste que le titre */
+.sc-carte.sc-volet > summary.sc-h { padding-left: 16px; padding-right: 16px; }
+.sc-carte.sc-volet:not([open]) { padding-bottom: 8px; } .sc-carte.sc-volet:not([open]) > summary.sc-h { margin-bottom: 0; padding-bottom: 0; background: none; }
+.sc-resume { font-family: inherit; font-weight: 400; font-size: .78em; color: #9C927C; margin-left: 4px; }
+/* meilleur ensemble compact : enchantement et source sur une ligne */
+.sc-ens-det { display: block; font-size: .82em; line-height: 1.35; color: #9C927C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-ens-det .sc-src { display: inline; margin: 0; font-size: 1em; }
+.sc-ens-el .sc-ens-det .sc-ench { display: inline; color: #1eff00; } .sc-tot-t i { cursor: help; }
+.sc-ens-el .sc-ens-nom { line-height: 20px; } .sc-ens-el .sc-ligne > .sc-ic { margin-top: 13px; }
+.sc-info { cursor: help; font-family: inherit; font-weight: 400; font-size: .85em; color: #9C927C; }
+.sc-fiche, .sc-carte { position: relative; background: linear-gradient(180deg, rgba(30,33,37,.94), rgba(18,20,23,.94)); border: 1px solid rgba(168,132,74,.38); border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.sc-fiche { padding: 10px 12px 12px; overflow: hidden; background: linear-gradient(180deg, #2a2927 0%, #1a1b1c 100%); }
+.sc-carte { padding: 8px 12px 12px; }
+.sc-h { font-family: Georgia, "Times New Roman", serif; font-size: 1em; font-weight: 700; color: #E2C27A; text-align: center; margin: 0 0 8px; padding: 0 0 6px; background: linear-gradient(90deg, transparent, rgba(168,132,74,.55), transparent) center bottom / 100% 1px no-repeat; }
+.sc-h .petit { font-family: inherit; font-weight: 400; color: #7C8188; font-size: .78em; }
+.sc-entete { position: relative; z-index: 1; text-align: center; margin-bottom: 6px; }
+.sc-titre { font-family: Georgia, "Times New Roman", serif; font-size: 1.6em; font-weight: 700; color: #F3E7C9; text-shadow: 0 2px 6px #000, 0 0 2px #000; letter-spacing: .03em; }
+.sc-sous { color: #E2C27A; font-size: .95em; text-shadow: 0 1px 3px #000; }
+/* pastille du niveau d'objet moyen, à droite du nom : couleur de qualité, plus claire quand le niveau monte */
+.sc-niv { display: inline-flex; align-items: baseline; gap: 4px; margin-left: 10px; padding: 2px 9px; vertical-align: middle; border-radius: 999px; font-family: inherit; font-size: .5em; letter-spacing: 0; color: var(--c); background: rgba(12,13,15,.82); box-shadow: inset 0 0 0 1px var(--c), 0 0 8px color-mix(in srgb, var(--c) 35%, transparent); text-shadow: none; cursor: help; }
+.sc-niv small { font-size: .72em; font-weight: 400; color: #A89F8A; }
+.sc-parts b { color: #F3E7C9; font-weight: 600; }
+.sc-corps { position: relative; z-index: 1; display: grid; grid-template-columns: 124px 1fr 124px; gap: 8px; }
+.sc-col { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.sc-fiche > .sc-modele { position: absolute !important; left: 0; right: 0; top: 0; bottom: 92px; height: auto !important; z-index: 0; overflow: hidden; }
+.sc-fiche > .sc-modele::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, rgba(26,27,28,0), #1d1d1d); pointer-events: none; }
+.sc-centre { min-height: 470px; }
+.sc-modele canvas { display: block; width: 100% !important; height: 100% !important; }
+/* pas de modèle 3D : un message au centre, entre les deux colonnes d'emplacements, sur un fond lisible */
+.sc-m-err { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 290px); max-width: 220px; box-sizing: border-box;
+  padding: 8px 12px; text-align: center; line-height: 1.4; color: #C9BFA8; background: rgba(12,13,15,.85); border: 1px solid rgba(168,132,74,.45); border-radius: 6px; }
+.sc-bas { position: relative; z-index: 1; display: flex; justify-content: center; gap: 26px; margin-top: 10px; }
+.sc-slot { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.sc-slot.d { flex-direction: row-reverse; text-align: right; }
+.sc-slot.b { flex-direction: column; gap: 2px; }
+.sc-slot.inerte { cursor: default; opacity: .6; }
+.sc-case { position: relative; flex: none; width: 48px; height: 48px; }
+.sc-case::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(168,132,74,.8); box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(0,0,0,.8); pointer-events: none; }
+/* contour de la couleur de qualité de l'objet porté (la case choisie garde son halo doré) */
+.sc-case.qual::after { border: 2px solid var(--q); box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(0,0,0,.8), 0 0 5px color-mix(in srgb, var(--q) 45%, transparent); }
+.sc-slot.choisi .sc-case::after { border-color: #F3D488; box-shadow: inset 0 0 0 1px #000, 0 0 8px 2px rgba(243,212,136,.55); }
+.sc-case .sc-ic { position: absolute; left: 2px; top: 2px; width: 44px !important; height: 44px !important; border: 0; border-radius: 0; box-shadow: none; }
+.sc-slot:hover .sc-ic { filter: brightness(1.2); }
+.sc-lib { font-size: .84em; color: #C9BFA8; white-space: nowrap; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+.sc-slot:hover .sc-lib, .sc-slot.choisi .sc-lib { color: #F0E6D2; }
+.sc-slot.b .sc-lib { font-size: .74em; }
+.sc-up-m, .sc-ench-m { position: absolute; z-index: 1; width: 20px; height: 20px; background: center / 20px 20px no-repeat; filter: drop-shadow(0 1px 1px #000); }
+.sc-up-m { top: -5px; right: -5px; background-image: url("icones/blackforge/badge_upgrade.png"); }
+.sc-ench-m { top: -5px; left: -5px; background-image: url("icones/blackforge/badge_enchant.png"); }
+.sc-ic { flex: none; display: inline-block; border: 2px solid #555; border-radius: 4px; overflow: hidden; background: #111; vertical-align: middle; box-shadow: 0 0 0 1px #000; }
+.sc-ic img { width: 100%; height: 100%; display: block; }
+.sc-ic.vide { opacity: .55; }
+.sc-puces { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 12px; }
+.sc-puce { --c: #E2C27A; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 2px; border-radius: 999px; font-size: .8em; white-space: nowrap; color: #C9BFA8; background: rgba(12,13,15,.82); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); }
+.sc-puce.violet { --c: #C08CFF; } .sc-puce.orange { --c: #FFA347; } .sc-puce.vert { --c: #7DDB4F; } .sc-puce.bleu { --c: #5AAEFF; }
+.sc-puce img { width: 22px; height: 22px; }
+.sc-puce b { font-size: 1.12em; color: var(--c); }
+.sc-puce-t { display: flex; flex-direction: column; line-height: 1.1; } .sc-puce-t small { font-size: .82em; color: #A89F8A; } .sc-puce-t b { font-size: 1.08em; }
+/* pastilles plus grandes : elles remplissent la ligne sous le personnage */
+.sc-puces { flex-wrap: nowrap; gap: 5px; } .sc-puce { flex: 1 1 auto; padding: 4px 10px 4px 4px; gap: 6px; font-size: .9em; }
+.sc-puce img { width: 32px; height: 32px; } .sc-puce-t small { font-size: .8em; } .sc-puce-t b { font-size: 1.12em; }
+.sc-detail-corps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sc-porte { display: flex; flex-direction: column; gap: 6px; padding-right: 14px; border-right: 1px solid rgba(168,132,74,.35); }
+.sc-gros { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.sc-conseil { margin-top: 4px; line-height: 1.5; }
+.sc-mini { font-size: .74em; text-transform: uppercase; letter-spacing: .08em; color: #A8844A; display: block; }
+.sc-mieux { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-ligne { display: flex; gap: 8px; align-items: center; }
+.sc-l-txt { flex: 1; min-width: 0; line-height: 1.3; }
+.sc-gain { flex: none; display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: .82em; font-weight: 700; color: #EAF7DD; background: #2F5E34; box-shadow: inset 0 0 0 1px #6FA53A; vertical-align: middle; }
+.sc-ens { columns: 3 200px; column-gap: 18px; margin-bottom: 6px; }
+.sc-ens .deja { opacity: .6; }
+/* meilleur ensemble : l'emplacement au-dessus, le nom de l'objet aligné sur son icône, le reste dessous */
+.sc-ens .sc-ligne { align-items: flex-start; }
+.sc-ens-el { break-inside: avoid; margin-bottom: 8px; }
+.sc-ens-el .sc-mini { line-height: 13px; }
+.sc-ens-el .sc-ligne > .sc-ic { margin-top: 12px; }
+.sc-plus { color: #3fdc3f; } .sc-bascule small .sc-plus { color: #4fd24f; }
+.sc-totaux { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; margin: 2px 0 12px; padding: 8px 10px; background: rgba(0,0,0,.22); border: 1px solid rgba(168,132,74,.25); border-radius: 4px; font-size: .88em; }
+/* totaux : un tableau, une stat par ligne, les chiffres alignés en colonnes */
+.sc-totaux { grid-template-columns: 1fr auto auto auto 1fr auto auto auto; gap: 2px 7px; align-items: baseline; font-size: .8em; }
+.sc-totaux .sc-tot:nth-child(even) > span:first-child { padding-left: 8px; border-left: 1px solid rgba(168,132,74,.4); }
+.sc-totaux { row-gap: 0 !important; } .sc-tot > * { padding-top: 2px; padding-bottom: 2px; }
+.sc-tot { display: contents; } .sc-tot > span:first-child { color: #C9BFA8; }
+.sc-tot i, .sc-tot b, .sc-tot em { text-align: right; font-style: normal; white-space: nowrap; }
+.sc-tot i { color: #9C927C; } .sc-tot b { color: #F3E7C9; } .sc-tot em { min-width: 3.2em; }
+.sc-tot-t i, .sc-tot-t b { font-size: .82em; color: #A8844A; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.sc-tot-note { grid-column: 1 / -1; font-size: .85em; color: #8F8672; margin-top: 4px; }
+/* meilleur ensemble : deux colonnes qui s'empilent chacune de leur côté */
+.sc-ens-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-ens-nom { display: block; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-ens-el .sc-ench { display: block; }
+.sc-ens-el.deja { opacity: .6; }
+.sc-set { margin-top: 4px; line-height: 1.4; }
+.sc-lancer { align-self: center; width: 260px; height: 44px; cursor: pointer; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.08em; letter-spacing: .02em; color: #F3E7C9; text-shadow: 0 1px 2px #000; background: linear-gradient(180deg, #4a3c27, #2c2419); border: 1px solid #A8844A; border-radius: 5px; box-shadow: inset 0 1px 0 rgba(255,230,170,.15), 0 2px 6px rgba(0,0,0,.4); }
+.sc-lancer:hover:not(:disabled) { background: linear-gradient(180deg, #5a4930, #362c1e); border-color: #E2C27A; }
+.sc-lancer:active:not(:disabled) { background: linear-gradient(180deg, #2c2419, #3a2f20); }
+.sc-lancer:disabled { background: #222; border-color: #555; color: #7C8188; cursor: default; }
+.sc-centre-txt { text-align: center; }
+.sc-dps { display: flex; align-items: center; gap: 8px; font-size: 1.05em; }
+.sc-dps img { width: 28px; height: 28px; border-radius: 4px; box-shadow: 0 0 0 1px #000; }
+.sc-dps b { font-size: 1.7em; color: #8FD3FF; font-family: Georgia, serif; }
+.sc-barre-lib { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; font-size: .92em; }
+.sc-vert { color: #8CC85A; }
+.sc-barre { height: 10px; margin: 6px 0 8px; background: #0c0d0f; border: 1px solid rgba(168,132,74,.4); border-radius: 3px; overflow: hidden; }
+.sc-barre i { display: block; height: 100%; background: linear-gradient(90deg, #3f7d2a, #7cc24a) !important; }
+.sc-details { color: #7C8188; line-height: 1.45; margin-top: 3px; }
+.sc-champs { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; font-size: .9em; margin-bottom: 10px; }
+.sc-champs input, .sc-champs select, .sc-butin-tete select { background: #111316; color: #E8DFCB; border: 1px solid #5B4630; border-radius: 3px; padding: 2px 5px; }
+.sc-champs input { width: 64px; }
+.sc-champs label, .sc-champs > span { white-space: nowrap; } .sc-champs { column-gap: 8px; } .sc-champs > span input { width: 50px; } .sc-champs .sc-plein { grid-column: 1 / -1; } .sc-champs label.sc-plein { margin-bottom: -2px; }
+.sc-champs select.sc-plein { width: 100%; }
+.sc-bascules { display: flex; flex-direction: column; gap: 7px; }
+.sc-bascule { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .92em; }
+.sc-bascule img { width: 22px; height: 22px; border-radius: 3px; box-shadow: 0 0 0 1px #000; }
+.sc-bascule span { flex: 1; min-width: 0; }
+.sc-bascule small { display: block; font-size: .8em; color: #7C8188; }
+.sc-alt { font-size: .8em; font-weight: 400; color: #7C8188; }
+.sc-liste { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.sc-liste .sc-ligne { padding: 2px 4px; border-radius: 3px; }
+.sc-liste .sc-ligne:hover { background: rgba(255,255,255,.04); }
+.sc-ligne.porte { background: rgba(168,132,74,.12); }
+.sc-lien { text-decoration: none; font-weight: 700; }
+.sc-tip { color: inherit; text-decoration: none; } .sc-tip:hover { color: #F3E7C9; text-decoration: underline dotted rgba(226,194,122,.6); }
+.sc-lien:hover { text-decoration: underline; }
+.sc-lien:not([class*="qual"]) { color: #F0E6D2; font-weight: 400; }
+.sc-nul { flex: none; font-size: .82em; color: #8a8578; min-width: 54px; text-align: right; } .sc-moins { color: #d9776a; }
+/* perte : la même bulle que le gain, en rouge */
+.sc-nul.sc-moins { display: inline-block; padding: 1px 6px; border-radius: 3px; font-weight: 700; color: #F7E1DD; background: #6A2F2A; box-shadow: inset 0 0 0 1px #C0564A; vertical-align: middle; min-width: 0; text-align: center; }
+.sc-ench, a.sc-ench { color: #1eff00; }
+.sc-sous-liste { display: flex; flex-direction: column; gap: 6px; margin: -2px 0 4px 14px; padding-left: 10px; border-left: 1px solid rgba(168,132,74,.35); font-size: .95em; }
+.sc-butin-tete { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.sc-boss { margin-top: 8px; }
+.sc-boss .sc-mini { color: #E2C27A; }
+.sc-bascules .sc-mini { margin-top: 6px; }
+.sc-bascule input { position: absolute; opacity: 0; pointer-events: none; }
+.sc-bascule i { position: relative; flex: none; width: 40px; height: 16px; background: url("icones/blackforge/toggle_off.png") 0 0 / 100% 100%; }
+.sc-bascule i::after { content: ""; position: absolute; top: -1px; left: -1px; width: 18px; height: 18px; background: url("icones/blackforge/toggle_knob.png") 0 0 / 18px 18px; transition: left .15s; }
+.sc-bascule input:checked + i { background-image: url("icones/blackforge/toggle_on.png"); }
+.sc-bascule input:checked + i::after { left: 23px; }
+.sc-acc { padding: 0; }
+.sc-acc summary { cursor: pointer; list-style: none; padding: 4px 6px; font-weight: 700; color: #DED2B7; display: flex; justify-content: space-between; align-items: center; }
+.sc-acc summary::-webkit-details-marker { display: none; }
+.sc-acc summary::after { content: ""; width: 16px; height: 16px; background: url("icones/blackforge/chevron_down.png") 0 0 / 16px 16px; transition: transform .15s; }
+.sc-acc[open] summary::after { transform: rotate(180deg); }
+.sc-acc > div, .sc-acc > .petit { padding: 4px 6px 6px; }
+.sc-manque { color: #C99BFF; }
+.sc-reco { color: #8CC85A; }
+/* le modèle 3D est sous la fiche : la souris le tourne (clic gauche) et le déplace (clic droit) partout sauf sur les emplacements */
+.sc-entete, .sc-corps, .sc-bas, .sc-puces { pointer-events: none; }
+.sc-slot, .sc-puce { pointer-events: auto; }
+.sc-src { display: block; font-size: .78em; color: #9a927f; line-height: 1.3; }
+.sc-volet > summary { cursor: pointer; list-style: none; position: relative; }
+.sc-volet > summary::-webkit-details-marker { display: none; }
+.sc-volet > summary::after { content: ""; position: absolute; right: 2px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid #A8844A; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.sc-volet[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.sc-detail.sc-volet:not([open]) > summary.sc-h { margin-bottom: 0; }
+.sc-dj { border-top: 1px solid rgba(168,132,74,.25); padding: 6px 0 2px; }
+.sc-dj > summary { font-weight: 700; color: #E8DFCB; padding: 2px 18px 2px 0; }
+.sc-dj[open] > summary { color: #E2C27A; }
+.sc-lancer.relancer { animation: scRelancer 1.6s ease-in-out infinite; }
+@keyframes scRelancer { 50% { box-shadow: 0 0 0 2px rgba(226,194,122,.7), 0 0 14px rgba(226,194,122,.45); } }
+/* bouton de simulation et nombre de combats à côté */
+.sc-spec-ligne { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sc-spec-ligne label { color: #C9BFA8; font-size: 13px; white-space: nowrap; }
+.sc-spec-ligne select { flex: 1; min-width: 0; }
+.sc-role { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.sc-role.role-dps { color: #E08A5A; } .sc-role.role-soin { color: #7BD88F; } .sc-role.role-tank { color: #7FB0E8; }
+.sc-note-moteur { padding: 4px 2px; line-height: 1.45; color: #D9CFB8; }
+.sc-note-moteur b { color: #F0C870; } .sc-note-moteur p { margin: 8px 0 0; font-size: 13px; }
+.sc-lancer-ligne { display: flex; align-items: stretch; gap: 8px; } .sc-lancer-ligne .sc-lancer { flex: 1; min-width: 0; }
+.sc-iter { display: flex; align-items: center; gap: 6px; white-space: nowrap; color: #C9BFA8; font-size: .88em; }
+.sc-iter input { width: 68px; }
+.sc-err { font-size: .78em; font-weight: 400; color: #9C927C; }
+
+/* avancement du calcul sur le bouton « Lancer la simulation » */
+.sc-lancer.calcul { position: relative; overflow: hidden; }
+.sc-lancer.calcul::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--prog, 0%); background: rgba(255,255,255,.16); pointer-events: none; transition: width .2s; }
+.sc-gain small.sc-err, .sc-nul small.sc-err { font-size: .82em; opacity: .75; font-weight: 400; }
+
+/* blocs courts du résultat (part des dégâts, valeur des stats) : titre doré, paires nom / valeur */
+.sc-bloc { margin-top: 10px; }
+.sc-bloc-t { font-size: .72em; color: #A8844A; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.sc-bloc-t .sc-info { text-transform: none; }
+.sc-bloc-l { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.sc-bloc-l span { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 8px; background: rgba(0,0,0,.22); border: 1px solid rgba(168,132,74,.25); border-radius: 4px; font-size: .82em; }
+.sc-bloc-l small { color: #C9BFA8; font-size: 1em; }
+.sc-bloc-l b { color: #F3E7C9; font-weight: 600; }
+.sc-alerte { margin-top: 10px; color: #FF7A6B; font-size: .85em; }
+
+/* pastille du niveau d'objet : accrochée à droite du nom, hors du flux, le nom reste centré */
+.sc-nom { position: relative; }
+.sc-nom .sc-niv { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+
+/* tableau : deux gains côte à côte pour un anneau ou un bijou (à la place de chacune de tes deux pièces) */
+/* grille fixe : nom de l'emplacement, puis le gain dans une case de même largeur partout, alignée à droite */
+.sc-g2 { display: inline-grid; grid-template-columns: auto 9.6em auto 9.6em; column-gap: 8px; align-items: center; }
+.sc-g2 > span { display: contents; }
+.sc-g2 .sc-gain, .sc-g2 .sc-nul { display: block; box-sizing: border-box; width: 100%; min-width: 0; text-align: center; }
+.sc-g2 > span > small { text-align: right; }
+.sc-g2 > span > small { color: #C9BFA8; font-size: .85em; }
+.sc-apport { margin-top: 6px; font-size: .85em; color: #C9BFA8; }
+.sc-apport .sc-gain { margin-left: 4px; }
+.sc-bloc-l small.sc-plus { margin-left: 4px; font-size: .8em; }
+/* infobulle Wowhead d'un sort à composant : le composant à la suite de « Reagents: », la description sur sa ligne */
+.wowhead-tooltip br:has(+ .indent) { display: none; }
+.wowhead-tooltip .indent { margin-left: .3em; }
+.wowhead-tooltip .indent + .indent::before { content: ", "; }
+/* aura qui demande une forme (Moonkin Aura : « Requires Moonkin Form ») : la description sur sa ligne aussi */
+.wowhead-tooltip .indent + div.q, .wowhead-tooltip span.wowhead-tooltip-requirements + div.q { display: block; margin-top: .4em; }
+/* Farsight : un double clic sur ce qui se clique (en-tête à replier, bouton, interrupteur, onglet) ne sélectionne pas de texte */
+summary, button, label, select, .sc-h, .sc-bascule, [data-plier], .boss-t, .sc-filtre, .onglet, .onglets, nav { user-select: none; -webkit-user-select: none; }
+/* Farsight : écran de chargement (logo, barre) ; rien n'est cliquable dessous tant que tout n'est pas chargé */
+body.charge > :not(.chargement) { pointer-events: none; }
+.chargement { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(ellipse at 50% 42%, #142338 0%, #0b0f18 55%, #08090d 100%); transition: opacity .5s; }
+.chargement.fini { opacity: 0; pointer-events: none; }
+.ch-logo { width: 168px; height: 168px; filter: drop-shadow(0 0 28px rgba(242,196,90,.28)) drop-shadow(0 6px 18px rgba(0,0,0,.8)); animation: ch-souffle 2.4s ease-in-out infinite; }
+@keyframes ch-souffle { 50% { filter: drop-shadow(0 0 40px rgba(242,196,90,.45)) drop-shadow(0 6px 18px rgba(0,0,0,.8)); } }
+.ch-nom { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700; letter-spacing: .12em; color: #E2C27A; text-shadow: 0 2px 6px #000; }
+.ch-barre { position: relative; width: 420px; height: 14px; margin-top: 10px; padding: 2px; box-sizing: border-box; border-radius: 8px;
+  background: linear-gradient(180deg, #0b0a09, #1d1a16); border: 1px solid #8a6a2e; box-shadow: 0 0 0 1px #000, inset 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(242,196,90,.12); overflow: hidden; }
+.ch-plein { position: relative; height: 100%; width: 0; border-radius: 5px; transition: width .35s ease-out; overflow: hidden;
+  background: linear-gradient(180deg, #fbe3a0, #e0ae4a 55%, #b07a25); box-shadow: 0 0 8px rgba(242,196,90,.6); }
+.ch-plein::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); background-size: 60px 100%; background-repeat: no-repeat; animation: ch-reflet 1.3s linear infinite; }
+@keyframes ch-reflet { from { background-position: -60px 0; } to { background-position: 480px 0; } }
+.ch-etape { font-size: 13px; color: #8f8b84; min-height: 1.4em; }
+.marque { display: flex; align-items: center; gap: 6px; }
+.marque-logo { width: 24px; height: 24px; }
+
+/* cartes du panneau de droite : flèche pour replier (comme dans Simulation Craft) */
+.pli { cursor: pointer; position: relative; padding-right: 18px; user-select: none; -webkit-user-select: none; }
+.pli::after { content: ""; position: absolute; right: 3px; top: 50%; width: 7px; height: 7px; margin-top: -2px; border: solid #A8844A; border-width: 0 2px 2px 0; transform: rotate(-135deg); transition: transform .15s; }
+.plie > .pli::after, .plie > .ligne-titre > .pli::after { transform: rotate(45deg); margin-top: -6px; }
+.ligne-titre > .pli { display: inline-block; }
+.carteau.plie > :not(.pli):not(.ligne-titre) { display: none !important; }
+.carteau.plie > .pli { margin-bottom: 0; }
+.onglet > .carteau.grandit.plie { flex: none; min-height: 0; }
+.groupe { border-top: 1px solid var(--bord); padding: 2px 0; }
+.groupe > .sous-titre.pli { margin: 4px 0; color: #E2C27A; font-weight: 600; font-size: 13px; }
+.groupe.plie > .corps { display: none; }
+.groupe > .corps { padding-bottom: 4px; }
+
+/* quêtes en cours : un interrupteur par quête, sa couleur sur la carte */
+#enCours { display: flex; flex-direction: column; gap: 6px; max-height: 42vh; overflow-y: auto; }
+.enc-tout a { color: var(--gris); }
+.enc-tout a:hover { color: var(--or); }
+.sc-bascule.enc { padding: 3px 4px; border-radius: 5px; }
+.sc-bascule.enc.vise { background: rgba(255,255,255,.06); }
+.sc-bascule.enc.finie span { color: var(--gris); }
+.sc-bascule.enc input:disabled + i { opacity: .3; }
+.lv-enc { color: var(--gris); font-size: .85em; margin-right: 2px; }
+.pastille { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #000; vertical-align: -1px; }
+.sc-bascule .pastille { flex: none; min-width: 11px; }
+/* zones des objectifs sur la carte */
+.objzone { fill: var(--c); fill-opacity: .16; stroke: var(--c); stroke-opacity: .85; stroke-width: 1.6px; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: visibleFill; cursor: help; }
+/* quêtes en cours : le nom mène à la quête sur la carte ; pourquoi une quête n'a pas de zone */
+.enc-nom { cursor: pointer; }
+.enc-nom:hover { color: var(--or); text-decoration: underline dotted rgba(226,194,122,.6); }
+.enc-sans { color: #b39a6a; }
+.obj-vise .objzone { fill-opacity: .05; stroke-opacity: .25; }
+.obj-vise .objzone.vise { fill-opacity: .3; stroke-opacity: 1; stroke-width: 2.6px; stroke-dasharray: none; }
+.objq { cursor: pointer; }
+.objq circle { fill: #15151b; stroke: var(--c); stroke-width: 2.5px; }
+.obj-vise .objq:not(.vise) { opacity: .35; }
+/* onglets Talents et Legacy : de l'air entre les arbres et le plan ; lignes du plan alignées (numéro, icône, texte) */
+.vue-talents .etapes { margin-left: 0; }
+.vue-talents .etape { grid-template-columns: 30px 22px 1fr; gap: 0 8px; align-items: center; border-bottom: 1px solid #23232b; }
+.vue-talents .etape > span:last-child { text-align: left; }
+.vue-talents .etape .num { text-align: right; }
+/* nom du personnage à la couleur de sa classe */
+.nom-perso { font-weight: 600; }
+/* onglets Talents et Legacy : presets à gauche, arbres et plan à droite */
+/* une seule barre de défilement : la page tient dans la fenêtre, la liste du plan (et celle des presets) défile en
+   elle-même. contain:size : ces listes ne poussent pas la hauteur de la page ; si la fenêtre est trop petite,
+   la vue entière défile en dernier recours. Sur un écran de 1080 lignes, des cases un peu plus petites. */
+.vue-talents { --case: 58px; }
+@media (max-height: 1150px) { .vue-talents { --case: 50px; } .vue-talents .grille { gap: 6px; } }
+.tal-cadre { flex: 1 0 auto; display: flex; gap: 14px; align-items: stretch; }
+.tal-principal { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+#talCorps { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#talCorps > .talents-bas { margin-top: 12px; flex: 1 1 0; min-height: 170px; display: flex; flex-direction: column; contain: size; }
+#talCorps > .talents-bas > .etapes { flex: 1 1 0; min-height: 0; overflow: auto; }
+.tal-haut { display: flex; gap: 12px; align-items: stretch; }
+.tal-haut > .arbres { flex: 1; min-width: 0; }
+.tal-presets { flex: none; width: 250px; box-sizing: border-box; background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tal-presets-liste { flex: 1 1 0; min-height: 0; overflow: auto; contain: size; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
+.tal-presets-tete { display: flex; align-items: center; gap: 8px; }
+.tal-presets-tete h3 { margin: 0; }
+.choix-source { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
+/* le menu reste dans le panneau (des noms longs comme AllThingsHow le faisaient déborder) */
+.choix-source select { flex: 1 1 auto; min-width: 0; max-width: 140px; width: 100%; text-overflow: ellipsis; }
+.logo-source { width: 22px; height: 22px; border-radius: 4px; box-shadow: 0 0 0 1px #000; flex: none; }
+.tal-presets .sous-titre { margin: 6px 0 0; color: #E2C27A; font-weight: 600; font-size: 13px; }
+.tal-presets .preset { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 6px 8px; cursor: pointer; flex: none; }
+.tal-presets .preset small { color: var(--gris); font-size: 11.5px; }
+.tal-presets .preset:hover { border-color: #6a5a32; }
+.tal-presets .preset.actif { border-color: var(--or); background: #2a2416; }
+.talents-bas .origine { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; color: var(--texte); }
+/* mes builds : à droite des arbres, 5 par spé */
+.mes-builds { flex: none; width: 210px; background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: 10px;
+  display: flex; flex-direction: column; gap: 6px; overflow: auto; contain: size; }
+.mes-builds h3 { margin: 0; }
+.mes-builds .sous-titre { margin: 6px 0 0; color: #E2C27A; font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; }
+.mes-builds .sauver-build:disabled { opacity: .45; cursor: default; }
+.mon-build { display: flex; gap: 3px; flex: none; }
+.mon-build .mb-charger { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; padding: 4px 7px; }
+.mon-build .mb-charger b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mon-build .mb-charger small { color: var(--gris); font-size: 11px; }
+.mon-build.actif .mb-charger { border-color: var(--or); background: #2a2416; }
+.mon-build .mb-renommer, .mon-build .mb-suppr { flex: none; padding: 0 6px; }
+.mon-build .mb-suppr.sur { background: #6b1f1f; border-color: #c44; color: #fff; font-size: 11px; }
+.mon-build .mb-champ { flex: 1; min-width: 0; }
+.mes-builds .mb-message { color: #f0a35e; }
+
+/* ---- fenêtre Legacy (comme celle du jeu) : cadre brun, titre or, sections en onglets verticaux à droite */
+.leg-fen { flex: 1 0 auto; display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 0 10px;
+  background: linear-gradient(#1d1610, #120e0a); border: 2px solid #6b4f2a; border-radius: 10px; box-shadow: inset 0 0 0 1px #2a1f12, 0 0 0 1px #000; padding: 10px 12px 12px; }
+.leg-tete { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 2px 4px 10px; border-bottom: 1px solid #4a3720; margin-bottom: 10px; }
+.leg-titre { display: flex; align-items: center; gap: 14px; }
+.leg-tete .leg-onglets { flex-direction: row; }
+.leg-tete .leg-onglets button { padding: 7px 14px; }
+.leg-stats { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #cdbf9f; text-align: right; }
+.leg-stat b { font-size: 15px; margin: 0 2px; }
+.leg-or { color: var(--or); }
+.leg-ok { color: #6be36b; }
+.leg-reste { color: #ff9f40; }
+.leg-perso { color: #f0e6cc; font-weight: 700; margin-right: 6px; }
+.leg-sep { display: inline-block; width: 1px; height: 16px; background: #6b4f2a; }
+.leg-tete h2 { margin: 0; color: var(--or); font-size: 22px; letter-spacing: .04em; }
+.leg-blason { width: 46px; height: 52px; display: grid; place-items: center; flex: none;
+  background: radial-gradient(circle at 50% 35%, #3b6fb0, #1b355c); border: 2px solid #c9a24a; border-radius: 6px 6px 50% 50% / 6px 6px 60% 60%; }
+.leg-blason b { color: #fff; font-size: 18px; text-shadow: 0 1px 2px #000; }
+.leg-zone { min-width: 0; display: flex; flex-direction: column; }
+.leg-onglets { display: flex; flex-direction: column; gap: 8px; }
+.leg-onglets button { display: flex; align-items: center; gap: 8px; padding: 10px 8px; text-align: left; background: #221a12; border: 1px solid #4a3720; border-radius: 8px; color: #D9CFB8; }
+.leg-onglets button.actif { border-color: var(--or); box-shadow: 0 0 0 1px var(--or) inset; color: var(--or); }
+.leg-o-ic { width: 22px; text-align: center; font-size: 16px; }
+/* récompenses */
+.leg-recomp { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 20px 10px; }
+.leg-gros-blason { width: 120px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #3b6fb0, #1b355c); border: 3px solid #c9a24a; border-radius: 10px 10px 50% 50% / 10px 10px 60% 60%; }
+.leg-gros-blason b { font-size: 44px; color: #fff; text-shadow: 0 2px 3px #000; } .leg-gros-blason span { font-size: 12px; color: #E8DFCB; }
+.leg-piste { position: relative; width: min(900px, 92%); height: 14px; background: #2a2016; border: 1px solid #5a4426; border-radius: 7px; margin: 6px 0 16px; }
+.leg-piste > i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #3b6fb0, #7fd5ff); border-radius: 7px; }
+.leg-jalon { position: absolute; top: 18px; transform: translateX(-50%); font-size: 12px; color: #8a7b62; }
+.leg-jalon::before { content: ""; position: absolute; left: 50%; top: -14px; width: 2px; height: 10px; background: #5a4426; transform: translateX(-50%); }
+.leg-jalon.ok { color: var(--or); }
+.leg-cartes { display: grid; grid-template-columns: repeat(4, minmax(150px, 210px)); gap: 14px; }
+.leg-carte { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 26px 10px 12px;
+  background: #1a1510; border: 1px solid #4a3720; border-radius: 10px; filter: grayscale(1); opacity: .6; }
+.leg-carte.ok { filter: none; opacity: 1; border-color: #c9a24a; }
+.leg-losange { position: absolute; top: -12px; width: 26px; height: 26px; display: grid; place-items: center; transform: rotate(45deg); background: #2a2016; border: 1px solid #c9a24a; font-size: 11px; }
+.leg-losange { font-weight: 700; color: var(--or); } .leg-carte .leg-losange { line-height: 1; }
+.leg-coche { color: #6fd36f; font-size: 18px; }
+.leg-note { max-width: 760px; text-align: center; }
+/* défis */
+.leg-defis { flex: 1; display: grid; grid-template-columns: 230px 1fr; gap: 12px; min-height: 0; }
+.leg-gauche { display: flex; flex-direction: column; gap: 4px; }
+.leg-gauche input { margin-bottom: 6px; }
+.leg-cat { display: flex; align-items: center; gap: 6px; text-align: left; padding: 6px 8px; background: transparent; border: 1px solid transparent; border-radius: 6px; color: #E8DFCB; }
+.leg-cat:hover { background: #221a12; } .leg-cat.actif { border-color: #6b4f2a; background: #2a2016; color: var(--or); }
+.leg-cat.sous { padding-left: 26px; font-size: 13px; }
+.leg-plus { width: 14px; color: var(--or); font-weight: 700; }
+.leg-n { margin-left: auto; font-size: 12px; color: #8a7b62; }
+.leg-liste { display: flex; flex-direction: column; gap: 6px; overflow: auto; }
+.leg-defi { display: grid; grid-template-columns: 38px 1fr 34px; align-items: center; gap: 10px; padding: 8px 10px; background: #18130e; border: 1px solid #3a2c1a; border-radius: 8px; opacity: .7; }
+.leg-defi.fait { opacity: 1; border-color: #6b4f2a; background: #221a12; }
+.leg-defi[hidden] { display: none; }
+.leg-ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; background: #2a2016; color: #8a7b62; font-size: 16px; }
+.leg-defi.fait .leg-ic { color: #6fd36f; background: #1f2a18; }
+.leg-defi-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.leg-defi.fait .leg-defi-t b { color: var(--or); }
+.leg-crit { color: #b9a988; }
+.leg-pt { width: 28px; height: 32px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff;
+  background: radial-gradient(circle at 50% 35%, #3b6fb0, #1b355c); border: 1px solid #c9a24a; border-radius: 4px 4px 50% 50% / 4px 4px 60% 60%; }
+.leg-defi:not(.fait) .leg-pt { filter: grayscale(1); }
+.leg-rec-nom { color: inherit; text-decoration: none; } .leg-rec-nom:hover b { color: var(--or); }
+
+/* vue Donjons : taille des icônes à côté du zoom ; pas de bouton « quêtes à rendre » (il sert sur la carte du monde) */
+.dj-taille { display: none; align-items: center; gap: 5px; font-size: 12px; margin-right: 6px; }
+.dj-taille input { width: 90px; }
+body.mode-donjons .dj-taille { display: flex; }
+body.mode-donjons .rendre-btn, body.mode-donjons .rendre-panneau { display: none !important; }
+/* objectifs des quêtes cochées : pastille sombre, anneau épais à la couleur de la quête qui pulse, liseré blanc */
+#couche .objdj.coul .halo { fill: rgba(10, 8, 6, .72); stroke: #fff; stroke-width: 1.6; }
+#couche .objdj.coul .anneau { stroke-width: 5; animation: dj-pulse 1.4s ease-in-out infinite; }
+#couche .objdj.coul .contour { fill: none; stroke: #fff; stroke-width: 1.4; opacity: .85; }
+@keyframes dj-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .45; } }
+#couche .zonedj.coul { opacity: .38; }
+#couche .zonedj.coul:hover { opacity: .55; }
+/* survol d'une quête dans la liste : ses repères grossissent, les autres pâlissent */
+#couche.dj-vise .objdj:not(.vise) { opacity: .35; }
+#couche .objdj.vise .halo { fill: rgba(255, 255, 255, .25); stroke: #fff; stroke-width: 2.5; }
+/* endroit possible d'un monstre (un seul des points à la fois) : pointillés et pastille « ? » */
+#couche .objdj.possible .pointille { fill: none; stroke: #ffd23f; stroke-width: 2; stroke-dasharray: 4 3; }
+#couche .objdj.possible image { opacity: .85; }
+#couche .poss-badge circle { fill: #ffd23f; stroke: #1b1408; stroke-width: 1.2; }
+#couche .poss-badge text { fill: #1b1408; font: 700 10px sans-serif; text-anchor: middle; }
+
+/* entrée de donjon : nombre de quêtes de ce donjon à faire */
+#couche .entree .nb-quetes circle { fill: #ffd23f; stroke: #2a1c08; stroke-width: 1.5; }
+#couche .entree .nb-quetes text { fill: #2a1c08; font: 700 10px sans-serif; text-anchor: middle; pointer-events: none; }
+
+/* zoom tapé à la main et bouton cible (recentrer / suivre le personnage) */
+.zoomctl .zoom-saisie { display: flex; align-items: center; gap: 2px; }
+.zoomctl #zoomVal { width: 44px; padding: 1px 4px; font-size: 12px; text-align: right; background: rgba(0, 0, 0, .35);
+  color: inherit; border: 1px solid var(--bord); border-radius: 4px; }
+.zoomctl #zoomVal:focus { outline: none; border-color: #ffd23f; }
+.zoomctl .cible-btn { display: flex; align-items: center; justify-content: center; }
+.zoomctl .cible-btn.suivi { color: #ffd23f; box-shadow: 0 0 0 2px #ffd23f, 0 0 8px rgba(255, 210, 63, .6); }
+
+/* bouton de simulation : une seule ligne, jamais coupé en deux */
+.sc-lancer { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
+/* flèche qui replie la liste des donjons (sources des objets), à côté de « Donjons » */
+.sc-pli-dj { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 18px; margin-left: 4px; padding: 0;
+  vertical-align: middle; font-size: 12px; line-height: 1; color: #E2C27A; background: rgba(0,0,0,.25); border: 1px solid rgba(168,132,74,.5);
+  border-radius: 3px; cursor: pointer; transition: transform .15s; }
+.sc-pli-dj:hover { color: #fff; border-color: #E2C27A; }
+.sc-pli-dj.plie { transform: rotate(-90deg); }
+
+/* ================================================================ thème commun (palette Blackforge, comme Simulation Craft)
+   charbon #111316, pierre #202428, bronze #5B4630, or ancien #A8844A, or clair #E2C27A, parchemin #F0E6D2 */
+/* fond de pierre des onglets hors carte (base\construire_fond.py) */
+body.vue-fond { background: #0f0e0d url("icones/theme/fond_app.jpg") center / cover no-repeat fixed; }
+body.vue-fond main { background: transparent; }
+
+/* barres de défilement : rail creusé, poignée de bronze avec un liseré d'or et un grip au milieu */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: linear-gradient(90deg, #0b0a09, #16120e 50%, #0b0a09); box-shadow: inset 0 0 3px #000; border-radius: 6px; }
+::-webkit-scrollbar-track:horizontal { background: linear-gradient(180deg, #0b0a09, #16120e 50%, #0b0a09); }
+::-webkit-scrollbar-thumb {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10' width='8' height='10'%3E%3Cpath d='M1 2h6M1 5h6M1 8h6' stroke='%23F0E6D2' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E") center / 8px 10px no-repeat,
+    linear-gradient(90deg, #3a2c1a, #7d5f33 35%, #b8914a 50%, #7d5f33 65%, #3a2c1a);
+  border: 2px solid #0e0c0a; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 220, 150, .22); min-height: 36px; }
+::-webkit-scrollbar-thumb:horizontal {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' width='10' height='8'%3E%3Cpath d='M2 1v6M5 1v6M8 1v6' stroke='%23F0E6D2' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E") center / 10px 8px no-repeat,
+    linear-gradient(180deg, #3a2c1a, #7d5f33 35%, #b8914a 50%, #7d5f33 65%, #3a2c1a); min-width: 36px; }
+::-webkit-scrollbar-thumb:hover { filter: brightness(1.2); box-shadow: inset 0 0 0 1px rgba(255, 226, 160, .5); }
+::-webkit-scrollbar-thumb:active { box-shadow: inset 0 0 0 1px #E2C27A; }
+::-webkit-scrollbar-corner { background: #0b0a09; }
+::-webkit-scrollbar-button { display: none; }
+
+/* champs de recherche : creusés dans la pierre, loupe d'or, croix d'or pour effacer */
+input[type="search"] { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; height: 30px; padding: 4px 10px 4px 30px;
+  font: inherit; font-size: 13px; color: #F0E6D2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.6' fill='none' stroke='%23C9A24A' stroke-width='1.8'/%3E%3Cpath d='M10 10l4.2 4.2' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 9px center / 14px 14px no-repeat,
+    linear-gradient(#0c0a08, #16110c);
+  border: 1px solid #5B4630; border-radius: 5px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 220, 150, .06); }
+input[type="search"]:hover { border-color: #7d5f33; }
+input[type="search"]:focus { outline: none; border-color: #E2C27A; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .85), 0 0 0 2px rgba(226, 194, 122, .18); }
+input[type="search"]::placeholder { color: #8a7b62; font-style: italic; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; width: 12px; height: 12px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23C9A24A' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
+
+/* fenêtre Legacy : le fond de pierre transparaît ; ses modules (préréglages, mes builds, plan, arbres) dans son brun */
+.leg-fen { background: linear-gradient(rgba(31, 24, 17, .86), rgba(18, 14, 10, .9)); }
+.leg-fen { --panneau: #1f1812; --bord: #4a3720; }
+.leg-fen .tal-presets, .leg-fen .mes-builds, .leg-fen .talents-bas, .leg-fen .arbre, .leg-fen .carteau {
+  background-color: rgba(26, 20, 14, .92); border-color: #4a3720; box-shadow: inset 0 1px 0 rgba(255, 220, 150, .05); }
+.leg-fen .tal-cadre button { background-color: #231b13; border-color: #4a3720; color: #E8DFCB; }
+.leg-fen .tal-cadre button:hover:not(:disabled) { border-color: #A8844A; }
+.leg-fen .tal-presets .preset.actif, .leg-fen .mon-build.actif .mb-charger { background: #3a2c1a; border-color: var(--or); }
+.leg-fen .tal-presets h3, .leg-fen .mes-builds h3 { color: #E2C27A; }
+.leg-fen select { background-color: #231b13; border-color: #4a3720; }
+/* mes builds : une ligne par build (nom, points), les 5 visibles sans défiler */
+.leg-fen .mon-build .mb-charger { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 7px; }
+.leg-fen .mon-build .mb-charger small { flex: none; }
+.leg-fen .mon-build .mb-renommer, .leg-fen .mon-build .mb-suppr { padding: 0 5px; }
+/* onglets hors carte : les panneaux génériques (Talents) passent au charbon chaud du thème */
+body.vue-fond { --panneau: rgba(26, 23, 20, .92); --bord: #3a2f22; }
+.mes-builds .mb-message:empty { display: none; }
+.leg-fen .mes-builds { gap: 5px; }
+.leg-fen .mes-builds .sous-titre { margin-top: 2px; }
+.leg-fen .mes-builds { width: 240px; }
+/* quête en cours sans objectif placé : au clic, la raison clignote au lieu d'aller chez le donneur */
+.enc-sans.clignote { animation: enc-clignote .45s ease-in-out 3; }
+@keyframes enc-clignote { 50% { color: #fff; background: rgba(242, 169, 59, .35); } }
+/* conseil tiré des commentaires Wowhead sous une quête de donjon cochée */
+.djq-d .note.conseil { font-style: normal; margin-top: 4px; padding: 4px 6px; border-left: 2px solid #A8844A; background: rgba(168, 132, 74, .08); }
+.djq-d .note.conseil b { color: #E2C27A; font-weight: 600; }
+
+/* ================================================================ onglet Quêtes : journal en suivi (comme le suivi de quêtes du jeu) */
+#enCours.journal { max-height: none; gap: 8px; }
+.jq { padding: 4px 6px 5px; border-radius: 6px; border: 1px solid transparent; }
+.jq.vise { background: rgba(255, 255, 255, .05); border-color: rgba(168, 132, 74, .35); }
+.jq-tete { display: flex; align-items: center; gap: 6px; }
+.jq-nom { flex: 1; min-width: 0; font-weight: 600; cursor: pointer; }
+.jq-nom:hover { text-decoration: underline dotted; }
+.jq.finie .jq-nom { opacity: .8; }
+.jq-zones { flex: none; padding: 0; gap: 0; }
+.jq-zones input:disabled + i { opacity: .3; }
+.jq-obj { margin: 2px 0 0 17px; font-size: 13px; color: #d8d2c4; cursor: pointer; }
+.jq-obj:hover { color: #fff; }
+.jq-obj.fait { color: var(--gris); }
+.jq-obj.fini { color: #6be36b; cursor: default; }
+.jq-obj.enc-sans { cursor: default; font-size: 12px; }
+.jq-prog { display: inline-block; min-width: 34px; color: #F0E6D2; font-variant-numeric: tabular-nums; font-weight: 600; }
+.jq-obj.fait .jq-prog { color: var(--gris); }
+
+/* fenêtre d'une quête (clic sur une quête du journal ou de la zone), par-dessus la carte, à gauche */
+.fiche-q { position: absolute; z-index: 8; left: 12px; top: 46px; bottom: 12px; width: min(430px, 46%); display: flex; flex-direction: column;
+  background: linear-gradient(rgba(29, 23, 17, .97), rgba(17, 14, 11, .97)); border: 2px solid #6b4f2a; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #2a1f12, 0 6px 24px rgba(0, 0, 0, .7); color: #E8DFCB; }
+.fiche-q[hidden] { display: none; }
+.fq-tete { display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px; border-bottom: 1px solid #4a3720; }
+.fq-titre { flex: 1; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+.fq-fermer { flex: none; width: 26px; height: 24px; padding: 0; background: #231b13; border-color: #4a3720; }
+.fq-corps { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 10px; }
+.fq-info { font-size: 13px; color: #cdbf9f; }
+.fq-info b { color: #F0E6D2; font-weight: 600; }
+.fq-bloc { display: flex; flex-direction: column; gap: 4px; }
+.fq-h { color: #E2C27A; font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-weight: 700; border-bottom: 1px solid rgba(168, 132, 74, .3); padding-bottom: 2px; }
+.fq-h .petit { font-family: "Segoe UI", sans-serif; font-weight: 400; color: #b9a988; }
+.fq-texte { font-size: 14px; line-height: 1.5; color: #E8DFCB; }
+.fq-bloc .jq-obj { margin-left: 0; cursor: default; }
+.fq-etapes { display: flex; flex-direction: column; gap: 2px; }
+.fq-etape { display: flex; align-items: baseline; gap: 6px; padding: 2px 6px; border-radius: 4px; color: #d8d2c4; text-decoration: none; font-size: 13px; }
+.fq-etape:hover { background: rgba(168, 132, 74, .15); color: #fff; }
+.fq-etape.fait { color: var(--gris); }
+.fq-etape.cur { color: var(--q-jaune); }
+.fq-etape.ici { outline: 1px solid rgba(226, 194, 122, .55); }
+.fq-n { flex: none; width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 50%; font-size: 11px; font-weight: 700;
+  background: #2a2016; border: 1px solid #6b4f2a; color: #E2C27A; }
+.fq-etape.cur .fq-n { background: #5a4a14; border-color: var(--q-jaune); color: #fff; }
+.fq-boutons, .fq-pied { display: flex; flex-wrap: wrap; gap: 6px; }
+.fq-lieux { font-size: 13px; gap: 2px; }
+.fq-l { color: #b9a988; }
+.fq-pied { padding: 8px 12px 10px; border-top: 1px solid #4a3720; align-items: center; }
+.fiche-q button { background: #231b13; border: 1px solid #5B4630; color: #F0E6D2; padding: 4px 10px; font-size: 13px; }
+.fiche-q button:hover { border-color: #E2C27A; }
+.fq-wh { margin-left: auto; padding: 4px 10px; font-size: 13px; color: #E2C27A; border: 1px solid #5B4630; border-radius: 6px; text-decoration: none; background: #15110d; }
+.fq-wh:hover { border-color: #E2C27A; color: #fff; }
+
+/* ================================================================ champs du thème (palette Blackforge) : nombres, curseurs, menus
+   (scrollbar-width retiré partout : dans Chromium il désactive les barres de défilement dessinées plus haut) */
+/* champs numériques : creusés, sans les flèches de Windows ; deux petites flèches d'or à droite (journal.js : champsTheme) */
+input[type="number"] { -webkit-appearance: none; appearance: textfield; -moz-appearance: textfield; box-sizing: border-box; height: 24px; padding: 2px 6px;
+  font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; color: #F0E6D2; background: linear-gradient(#0c0a08, #16110c);
+  border: 1px solid #5B4630; border-radius: 4px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .85); }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"]:hover { border-color: #7d5f33; }
+input[type="number"]:focus { outline: none; border-color: #E2C27A; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .85), 0 0 0 2px rgba(226, 194, 122, .18); }
+.num-champ { position: relative; display: inline-flex; align-items: stretch; vertical-align: middle; }
+.num-champ input[type="number"] { padding-right: 18px; }
+.num-fleches { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 15px; display: flex; flex-direction: column;
+  border-left: 1px solid #3a2c1a; border-radius: 0 3px 3px 0; overflow: hidden; }
+.num-fleches button { flex: 1; min-height: 0; width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; cursor: pointer;
+  background: #1d1610 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5l4-4 4 4' fill='none' stroke='%23C9A24A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 8px 5px no-repeat; }
+.num-fleches button + button { transform: scaleY(-1); border-bottom: 1px solid #3a2c1a; }
+.num-fleches button:hover { background-color: #3a2c1a; }
+.num-fleches button:active { background-color: #5B4630; }
+
+/* curseurs : rail creusé, partie remplie en or, bouton de bronze */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 16px; background: transparent; cursor: pointer; vertical-align: middle;
+  --pct: 50%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; border: 1px solid #3a2c1a;
+  background: linear-gradient(90deg, #8a6a38, #E2C27A) 0 0 / var(--pct) 100% no-repeat, #0e0b09; box-shadow: inset 0 1px 2px #000; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f3dca0, #b8914a 45%, #5B4630); border: 1px solid #1a130c; box-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+input[type="range"]:hover::-webkit-slider-thumb { filter: brightness(1.15); }
+input[type="range"]:focus { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px rgba(226, 194, 122, .45); }
+input[type="range"]:disabled { opacity: .45; cursor: default; }
+
+/* menus déroulants : chevron d'or */
+select { -webkit-appearance: none; appearance: none; padding-right: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C9A24A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; background-size: 10px 6px; }
+select:hover, select:focus { border-color: #A8844A; outline: none; }
+select option { background: #1b1612; color: #E8DFCB; }
+/* les menus qui redéfinissent leur fond gardent le chevron */
+.sc-champs select, .sc-butin-tete select, .leg-fen select, .choix-source select, .cote select, .barre select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C9A24A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; background-size: 10px 6px; padding-right: 24px; }
+.sc-champs .num-champ input[type="number"] { padding-right: 18px; }
+/* mes builds : le message (« déjà 5 builds »…) flotte en bas du panneau au lieu de l'allonger */
+.mes-builds { position: relative; }
+.mes-builds h3 .petit { font-weight: 400; margin-left: 4px; }
+.mes-builds .mb-message:not(:empty) { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; padding: 6px 8px; border-radius: 6px;
+  background: rgba(20, 15, 10, .97); border: 1px solid #f0a35e; box-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
+/* fenêtre de quête : à droite sous les outils de zoom (ou à gauche, bouton ⇄), hauteur selon son contenu */
+.fiche-q { left: auto; top: 46px; bottom: auto; width: min(400px, 44%); }
+.fq-fermer, .fq-cote { display: grid; place-items: center; width: 26px; height: 24px; padding: 0; line-height: 0; color: #E8DFCB; }
+.fq-fermer svg, .fq-cote svg { display: block; }
+.fq-cote { flex: none; background: #231b13; border-color: #4a3720; }
+.fq-lignes { display: flex; flex-direction: column; gap: 2px; }
+.fq-lignes .jq-obj { margin: 0; font-size: 13.5px; }
+.fq-lignes .jq-obj.va { cursor: pointer; }
+.fq-lignes .jq-obj.va:hover { color: #fff; text-decoration: underline dotted rgba(226, 194, 122, .7); }
+.jq-quoi { color: #b9a988; }
+.fq-pnj { color: #E2C27A; text-decoration: none; }
+.fq-pnj:hover { color: #fff; text-decoration: underline; }
+/* blocs repliables (Objectifs, Description) : repliés de base */
+.fq-tete-pli { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.fq-tete-pli:hover { color: #F3E7C9; }
+.fq-chevron { margin-left: auto; width: 10px; height: 6px; transition: transform .15s; transform: rotate(-90deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C9A24A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 6px no-repeat; }
+.fq-pli.ouvert .fq-chevron { transform: none; }
+.fq-pli:not(.ouvert) .fq-plie { display: none; }
+body.vue-fond .fiche-q { display: none; }
+/* boutons de l'en-tête de la fenêtre de quête : sans le rembourrage des autres boutons (qui décentrait les icônes) */
+.fiche-q .fq-fermer, .fiche-q .fq-cote { display: grid; place-items: center; width: 26px; height: 24px; padding: 0; line-height: 0; box-sizing: border-box; }
+/* mes builds (Talents et Legacy) : une ligne basse par build (nom à gauche, points à droite), pour voir les 5 (ou 3 x 5) sans défiler */
+.mes-builds { width: 230px; gap: 4px; }
+.mes-builds .sauver-build { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 8px; font-size: 13px; }
+.mes-builds .sauver-build.refus { border-color: #f0a35e; color: #f0a35e; }
+.mes-builds .sous-titre { margin: 4px 0 0; }
+.mon-build { gap: 3px; height: 24px; }
+.mon-build .mb-charger { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; padding: 0 7px; height: 24px; }
+.mon-build .mb-charger b { font-size: 13px; }
+.mon-build .mb-charger small { flex: none; font-size: 11px; }
+.mon-build .mb-renommer, .mon-build .mb-suppr { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; font-size: 12px; line-height: 1; }
+.leg-fen .mes-builds { width: 240px; }
+/* mes builds sur toute la hauteur à droite (à côté des arbres ET du plan), comme les presets à gauche :
+   avec 3 spés x 5 builds, la place sous les arbres seuls ne suffisait pas */
+#talCorps { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(170px, 1fr); column-gap: 12px; }
+#talCorps > .tal-haut { display: contents; }
+#talCorps > .tal-haut > .arbres { grid-column: 1; grid-row: 1; min-width: 0; }
+#talCorps > .tal-haut > .mes-builds { grid-column: 2; grid-row: 1 / 3; }
+#talCorps > .talents-bas { grid-column: 1; grid-row: 2; }
+/* mises à jour (version client) et numéro de version */
+.version-app { color: #6f6656; }
+.maj-dispo { background: linear-gradient(#5a4220, #3a2a14); border: 1px solid #E2C27A; color: #F3E7C9; font-weight: 600; padding: 4px 12px;
+  animation: maj-pulse 2.2s ease-in-out infinite; }
+.maj-dispo:disabled { animation: none; opacity: .9; cursor: default; }
+@keyframes maj-pulse { 50% { box-shadow: 0 0 10px rgba(226, 194, 122, .55); } }
+/* premier lancement : choix du dossier du jeu */
+.fen-dossier { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0, 0, 0, .72); }
+.fen-dossier[hidden] { display: none; }
+.fd-boite { width: min(560px, 92vw); padding: 18px 20px; border-radius: 10px; border: 1px solid #6b4f2a;
+  background: linear-gradient(#2a2016, #18120c); box-shadow: 0 10px 40px rgba(0, 0, 0, .7); }
+.fd-boite h3 { margin: 0 0 8px; color: #E2C27A; }
+.fd-boite p { margin: 0 0 12px; line-height: 1.45; }
+.fd-ligne { display: flex; gap: 8px; }
+.fd-ligne input { flex: 1; min-width: 0; }
+.fd-msg { min-height: 1.4em; margin: 8px 0 0; }
+.fd-pied { display: flex; justify-content: flex-end; margin-top: 8px; }
+.fd-boite { max-height: 92vh; overflow-y: auto; }
+.fd-info { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(0, 0, 0, .28); border: 1px solid #3c2e1c; font-size: 13px; }
+.fd-info b { color: #E2C27A; }
+.fd-info p { margin: 3px 0 9px; }
+.fd-info p:last-child { margin-bottom: 0; }
+.fd-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.fd-tete h3 { margin: 0; }
+
+/* Simulation Craft : personnage sous le niveau 60 */
+.sc-sousniv { line-height: 1.45; }
+.sc-sousniv .sc-forcer { display: block; margin-top: 6px; }
+
+/* rares sur la carte (rares.js) : étoile argentée, dorée pour un rare élite ; trajet de patrouille en pointillés */
+.rare { cursor: pointer; }
+.rare path { fill: #d9dde6; stroke: #2a2d34; stroke-width: 1.6; }
+.rare.elite path { fill: #f2c14e; stroke: #5a3d0c; }
+.rare .halo { fill: rgba(12, 13, 15, .55); stroke: rgba(217, 221, 230, .55); stroke-width: 1.2; }
+.rare.elite .halo { stroke: rgba(242, 193, 78, .7); }
+.rare:hover .halo { fill: rgba(40, 42, 48, .85); }
+.rare-trajet { fill: none; stroke: #d9dde6; stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; opacity: .8; vector-effect: non-scaling-stroke; pointer-events: none; }
+.rare-trajet.elite { stroke: #f2c14e; }
+.rare-pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #d9dde6; vertical-align: middle; }
+.rare-pastille.elite { background: #f2c14e; }

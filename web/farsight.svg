@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Farsight : piste 5 (étoile guide sur l'horizon), SVG fourni par ChatGPT le 2026-12-08 -->
+  <defs>
+    <clipPath id="icon-interior">
+      <path d="M66 31 H446 L481 66 V446 L446 481 H66 L31 446 V66 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- cadre de métal -->
+  <path fill="#090B0E" d="M43 0 H469 L512 43 V469 L469 512 H43 L0 469 V43 Z"/>
+  <path fill="#725638" d="M45 7 H467 L505 45 V467 L467 505 H45 L7 467 V45 Z"/>
+  <path fill="#DFC18A" d="M45 7 H467 L457 19 H55 Z"/>
+  <path fill="#A88A5C" d="M7 45 L19 55 V457 L7 467 Z"/>
+  <path fill="#F5DEAD" d="M7 45 L45 7 L55 19 L19 55 Z"/>
+  <path fill="#B59A70" d="M467 7 L505 45 L493 55 L457 19 Z"/>
+  <path fill="#423326" d="M505 45 V467 L493 457 V55 Z"/>
+  <path fill="#59432E" d="M45 505 L55 493 H457 L467 505 Z"/>
+  <path fill="#917451" d="M7 467 L19 457 L55 493 L45 505 Z"/>
+  <path fill="#30261F" d="M505 467 L467 505 L457 493 L493 457 Z"/>
+  <path fill="#BDA075" d="M55 19 H457 L493 55 V457 L457 493 H55 L19 457 V55 Z"/>
+  <path fill="#302720" d="M58 23 H454 L489 58 V454 L454 489 H58 L23 454 V58 Z"/>
+  <path fill="#090F19" d="M63 27 H449 L485 63 V449 L449 485 H63 L27 449 V63 Z"/>
+
+  <g clip-path="url(#icon-interior)">
+    <!-- fond bleu nuit et halo : anneaux centrés sur le cœur de l'étoile (256, 215), écarts réguliers de 40,
+         du plus clair au centre au plus sombre vers le cadre -->
+    <rect width="512" height="512" fill="#031329"/>
+    <circle cx="256" cy="215" r="335" fill="#041A35"/>
+    <circle cx="256" cy="215" r="295" fill="#052242"/>
+    <circle cx="256" cy="215" r="255" fill="#062A50"/>
+    <circle cx="256" cy="215" r="215" fill="#07335E"/>
+    <circle cx="256" cy="215" r="175" fill="#083C6C"/>
+    <circle cx="256" cy="215" r="135" fill="#09467A"/>
+    <circle cx="256" cy="215" r="95" fill="#0B5088"/>
+
+    <!-- horizon -->
+    <path fill="#073968" d="M12 459 Q256 273 500 459 L512 512 H0 Z"/>
+    <path fill="#21A9E2" d="M12 459 Q256 273 500 459 Q256 307 12 459 Z"/>
+    <path fill="#9DEEFF" d="M12 459 Q256 273 500 459 Q256 292 12 459 Z"/>
+    <path fill="#03172F" d="M0 477 Q256 327 512 477 V512 H0 Z"/>
+    <path fill="#0A315B" d="M73 512 Q256 369 439 512 H392 Q256 399 120 512 Z"/>
+
+    <!-- étoile à huit branches, chaque branche en deux tons -->
+    <!-- une seule lumière, en haut à gauche : chaque demi-branche prend un des 4 tons d'or selon le côté vers lequel
+         elle est tournée (vers la lumière = clair, à l'opposé = sombre) ; pas de blanc au centre -->
+    <path fill="#D9A240" d="M256 25 L278 170 L340 135 L303 193 L467 215 L303 237 L340 295 L278 260 L256 433 L234 260 L172 295 L209 237 L45 215 L209 193 L172 135 L234 170 Z"/>
+    <path fill="#F8D987" d="M256 25 L234 170 L256 215 Z"/>
+    <path fill="#EFC468" d="M256 25 L278 170 L256 215 Z"/>
+    <path fill="#EFC468" d="M340 135 L278 170 L256 215 Z"/>
+    <path fill="#D9A240" d="M340 135 L303 193 L256 215 Z"/>
+    <path fill="#D9A240" d="M467 215 L303 193 L256 215 Z"/>
+    <path fill="#B98128" d="M467 215 L303 237 L256 215 Z"/>
+    <path fill="#B98128" d="M340 295 L303 237 L256 215 Z"/>
+    <path fill="#B98128" d="M340 295 L278 260 L256 215 Z"/>
+    <path fill="#B98128" d="M256 433 L278 260 L256 215 Z"/>
+    <path fill="#D9A240" d="M256 433 L234 260 L256 215 Z"/>
+    <path fill="#D9A240" d="M172 295 L234 260 L256 215 Z"/>
+    <path fill="#EFC468" d="M172 295 L209 237 L256 215 Z"/>
+    <path fill="#EFC468" d="M45 215 L209 237 L256 215 Z"/>
+    <path fill="#F8D987" d="M45 215 L209 193 L256 215 Z"/>
+    <path fill="#F8D987" d="M172 135 L209 193 L256 215 Z"/>
+    <path fill="#F8D987" d="M172 135 L234 170 L256 215 Z"/>
+  </g>
+
+  <!-- reflet en haut à gauche, ombre en bas à droite -->
+  <path fill="#FFE6B5" d="M45 7 H467 L465 10 H46 L10 46 V43 Z"/>
+  <path fill="#1B1714" d="M502 50 H505 V467 L467 505 H49 V502 H466 L502 466 Z"/>
+</svg>

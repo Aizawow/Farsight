@@ -1,0 +1,425 @@
+{
+ "metier": "Blacksmithing",
+ "url": "https://www.method.gg/wow-forever/blacksmithing-in-wow-forever-leveling-guide-and-trainers",
+ "date": "2026-11-06",
+ "etapes": [
+  {
+   "de": 1,
+   "a": 25,
+   "recette": "Rough Sharpening Stone",
+   "nb": "25-30",
+   "texte": "25-30 x Rough Sharpening Stone, 15 / 35 / 55, learned from the Trainer",
+   "reactifs": "1 x Rough Stone each / 25-30 x Rough Stone total"
+  },
+  {
+   "de": 25,
+   "a": 50,
+   "recette": "Rough Grinding Stone",
+   "nb": "25-30",
+   "texte": "25-30 x Rough Grinding Stone, 25 / 45 / 65 / 85, learned from the Trainer",
+   "reactifs": "2 x Rough Stone each / 50-60 x Rough Stone total"
+  },
+  {
+   "de": 50,
+   "a": 70,
+   "recette": "Coarse Grinding Stone",
+   "nb": "40-60",
+   "texte": "40-60 x Coarse Grinding Stone, 50 / 62 / 75, learned from the Trainer",
+   "reactifs": "2 x Coarse Stone each / 80-120 x Coarse Stone total"
+  },
+  {
+   "de": 70,
+   "a": 75,
+   "recette": "Runed Copper Belt",
+   "nb": 5,
+   "note": "Choix 1 sur 2 pour 70-75. Quest (Alliance): The quest Gearing Redridge requires 4 x Runed Copper Belt. (Alongside 4 x Heavy Copper Maul 40 / 80 / 100 / 120 - 12 x Copper Bar, 2 x Weak Flux, 2 x Light Leather each)",
+   "texte": "5 x Runed Copper Belt, 45 / 85 / 105 / 125, learned from the Trainer",
+   "reactifs": "10 x Copper Bar each / 50 x Copper Bar total"
+  },
+  {
+   "de": 70,
+   "a": 75,
+   "recette": "Rough Bronze Boots",
+   "nb": 5,
+   "note": "OR : alternative a Runed Copper Belt pour 70-75",
+   "texte": "5 x Rough Bronze Boots, 70 / 100 / 115 / 130, learned from the Trainer",
+   "reactifs": "6 x Bronze Bar, 6 x Rough Grinding Stone each / 30 x Bronze Bar, 30 x Rough Grinding Stone total",
+   "alternative": true
+  },
+  {
+   "de": 75,
+   "a": 85,
+   "recette": "Runed Copper Belt",
+   "nb": 10,
+   "note": "Choix principal 75-85",
+   "texte": "10 x Runed Copper Belt, 45 / 85 / 105 / 125, learned from the Trainer",
+   "reactifs": "10 x Copper Bar each / 100 x Copper Bar total"
+  },
+  {
+   "de": 75,
+   "a": 80,
+   "recette": "Rough Bronze Boots",
+   "nb": 5,
+   "note": "OR if Bronze is cheap (alternative a Runed Copper Belt 75-85, suivie de Rough Bronze Leggings 80-85)",
+   "texte": "75-80 with 5 x Rough Bronze Boots, 70 / 100 / 115 / 130, learned from the Trainer",
+   "reactifs": "6 x Bronze Bar 6 x Rough Grinding Stone each / 30 x Bronze Bar, 30 x Rough Grinding Stone total",
+   "alternative": true
+  },
+  {
+   "de": 80,
+   "a": 85,
+   "recette": "Rough Bronze Leggings",
+   "nb": 5,
+   "note": "Suite de l'alternative bronze 75-85",
+   "texte": "and 80-85 with 5 x Rough Bronze Leggings, 80 / 120 / 135 / 150, learned from the Trainer",
+   "reactifs": "6 x Bronze Bar each / 30 x Bronze Bar total",
+   "alternative": true
+  },
+  {
+   "de": 85,
+   "a": 95,
+   "recette": "Rough Bronze Leggings",
+   "nb": 10,
+   "note": "This is the cheapest Bronze item up to 95.",
+   "texte": "10 x Rough Bronze Leggings, 80 / 120 / 135 / 150, learned from the Trainer",
+   "reactifs": "6 x Bronze Bar each / 60 x Bronze Bar total"
+  },
+  {
+   "de": 95,
+   "a": 100,
+   "recette": "Patterned Bronze Bracers",
+   "nb": 5,
+   "note": "This is an even cheaper Bronze item that becomes available at 95. Quest (Horde): The quest Barbaric Battlements requires 2 x Patterned Bronze Bracers. (Alongside 2 x Bronze Greatsword 105 / 135 / 150 / 165 and 2 x Sharp Claw).",
+   "texte": "5 x Patterned Bronze Bracers, 95 / 125 / 140 / 155, learned from the Trainer",
+   "reactifs": "5 x Bronze Bar, 2 x Coarse Grinding Stone each / 25 x Bronze Bar, 10 x Coarse Grinding Stone total"
+  },
+  {
+   "de": 100,
+   "a": 115,
+   "recette": "Heavy Grinding Stone",
+   "nb": 30,
+   "note": "You may only need 20 for the levels, but you will need 30 for crafting later. Goes grey at 125: if you want to continue all the way there, you need to craft around 100 x Heavy Grinding Stone.",
+   "texte": "30 x Heavy Grinding Stone, 100 / 112 / 125, learned from the Trainer",
+   "reactifs": "3 x Heavy Stone each / 90 x Heavy Stone total"
+  },
+  {
+   "de": 115,
+   "a": 125,
+   "recette": "Patterned Bronze Bracers",
+   "nb": 10,
+   "texte": "10 x Patterned Bronze Bracers, 95 / 125 / 140 / 155, learned from the Trainer",
+   "reactifs": "5 x Bronze Bar, 2 x Coarse Grinding Stone each / 50 x Bronze Bar, 20 x Coarse Grinding Stone total"
+  },
+  {
+   "de": 125,
+   "a": 150,
+   "recette": "Bronze Warhammer",
+   "nb": 25,
+   "note": "Choix principal 125-150. Bronze Warhammer is the last Bronze item to give skill gains. It goes yellow only at 155. This is not in line with the other Bronze items, so it may be changed at some point. Quest (Horde): The quest On Iron Pauldrons requires 4 x Bronze Warhammer. (Alongside 4 x Bronze Battle Axe 110 / 140 / 155 / 170)",
+   "texte": "25 x Bronze Warhammer, 100 / 155 / 170 / 185, learned from the Trainer",
+   "reactifs": "8 x Bronze Bar, Strong Flux, Medium Leather each / 200 x Bronze Bar, 25 x Strong Flux, 25 x Medium Leather total"
+  },
+  {
+   "de": 125,
+   "a": 130,
+   "recette": "Golden Rod",
+   "nb": 5,
+   "note": "OR (alternative a Bronze Warhammer 125-150, avec Bronze Battle Axe puis Green Iron Bracers). Every Enchanter needs one Golden Rod. If there is demand for these when you are leveling, it is possible to grab a few gains for free or even at a profit.",
+   "texte": "125-130 with 5 x Golden Rod, 125 / 130 / 132 / 135, learned from the Trainer",
+   "reactifs": "Gold Bar, 2 x Coarse Grinding Stone each / 5 x Gold Bar, 10 x Coarse Grinding Stone total",
+   "alternative": true
+  },
+  {
+   "de": 130,
+   "a": 140,
+   "recette": "Bronze Battle Axe",
+   "nb": 10,
+   "note": "Suite de l'alternative 125-150",
+   "texte": "130-140 with 10 x Bronze Battle Axe, 110 / 140 / 155 / 170, learned from the Trainer",
+   "reactifs": "12 x Bronze Bar, Strong Flux, 2 x Medium Leather each / 120 x Bronze Bar, 10 x Strong Flux, 20 x Medium Leather total",
+   "alternative": true
+  },
+  {
+   "de": 140,
+   "a": 150,
+   "recette": "Green Iron Bracers",
+   "nb": 10,
+   "note": "Suite de l'alternative 125-150. You can buy Green Dye from Tailoring and Leatherworking vendors. If Iron is cheap, this can be better than sticking to Bronze",
+   "texte": "140-150 with 10 x Green Iron Bracers, 140 / 165 / 177 / 190, learned from the Trainer",
+   "reactifs": "6 x Iron Bar, Green Dye each / 60 x Iron Bar, 10 x Green Dye total",
+   "alternative": true
+  },
+  {
+   "de": 150,
+   "a": 155,
+   "recette": "Bronze Warhammer",
+   "nb": 5,
+   "note": "Choix 1 sur 2 pour 150-155",
+   "texte": "5 x Bronze Warhammer, 100 / 155 / 170 / 185, learned from the Trainer",
+   "reactifs": "8 x Bronze Bar, Strong Flux, Medium Leather each / 40 x Bronze Bar, 5 x Strong Flux, 5 x Medium Leather total"
+  },
+  {
+   "de": 150,
+   "a": 155,
+   "recette": "Green Iron Bracers",
+   "nb": 5,
+   "note": "OR : alternative a Bronze Warhammer 150-155. You can buy Green Dye from Tailoring and Leatherworking vendors. If Iron is cheap, this can be better than sticking to Bronze.",
+   "texte": "150-155 with 5 x Green Iron Bracers, 140 / 165 / 177 / 190, learned from the Trainer",
+   "reactifs": "6 x Iron Bar, Green Dye each / 30 x Iron Bar, 5 x Green Dye total",
+   "alternative": true
+  },
+  {
+   "de": 155,
+   "a": 160,
+   "recette": "Green Iron Bracers",
+   "nb": 5,
+   "note": "You can buy Green Dye from Tailoring and Leatherworking vendors.",
+   "texte": "5 x Green Iron Bracers, 140 / 165 / 177 / 190, learned from the Trainer",
+   "reactifs": "6 x Iron Bar, Green Dye each / 30 x Iron Bar, 5 x Green Dye total"
+  },
+  {
+   "de": 160,
+   "a": 175,
+   "recette": "Golden Scale Bracers",
+   "nb": 15,
+   "note": "Quest (Alliance): The Alliance Armorsmith quest The Origins Of Smithing requires 6 x Golden Scale Bracers",
+   "texte": "15 x Golden Scale Bracers, 160 / 168 / 197 / 210, learned from the Trainer",
+   "reactifs": "5 x Steel Bar, 2 x Heavy Grinding Stone each / 75 x Steel Bar, 30 x Heavy Grinding Stone total"
+  },
+  {
+   "de": 175,
+   "a": 185,
+   "recette": "Solid Grinding Stone",
+   "nb": "30-40",
+   "note": "On average, you need to craft 7 x Solid Grinding Stone to reach 180 and 30 x Solid Grinding Stone to reach 185.",
+   "texte": "30-40 x Solid Grinding Stone, 175 / 180 / 185, learned from the Trainer",
+   "reactifs": "4 x Solid Stone each / 120-160 x Solid Stone total"
+  },
+  {
+   "de": 185,
+   "a": 200,
+   "recette": "Heavy Mithril Gauntlet",
+   "nb": 15,
+   "texte": "15 x Heavy Mithril Gauntlet, 180 / 200 / 210 / 220, learned from the Trainer",
+   "reactifs": "6 x Mithril Bar, 4 x Mageweave Cloth each / 90 x Mithril Bar, 60 x Mageweave Cloth total"
+  },
+  {
+   "de": 200,
+   "a": 210,
+   "recette": "Steel Plate Helm",
+   "nb": 10,
+   "note": "Quest (Horde): The quest The Old Ways requires 4 x Steel Plate Helm. (alongside 4 x Steel Breastplate 175 / 200 / 212 / 225).",
+   "texte": "10 x Steel Plate Helm, 190 / 210 / 220 / 230, learned from the Trainer",
+   "reactifs": "14 x Steel Bar, Solid Grinding Stone each / 140 x Steel Bar, 10 x Solid Grinding Stone total"
+  },
+  {
+   "de": 210,
+   "a": 225,
+   "recette": "Mithril Coif",
+   "nb": 15,
+   "note": "Choix 1 sur 2 pour 210-225. The trainer recipe alternative to reach 225. Another trainer recipe alternative is the Heavy Mithril Breastplate 205 / 225 / 235 / 245, which replaces the Mageweave Cloth with even more Mithril Bar and takes 16 x Mithril Bar each.",
+   "texte": "15 x Mithril Coif, 205 / 225 / 235 / 245, learned from the Trainer in Booty Bay",
+   "reactifs": "10 x Mithril Bar, 6 x Mageweave Cloth each / 150 x Mithril Bar, 90 x Mageweave Cloth total"
+  },
+  {
+   "de": 210,
+   "a": 225,
+   "recette": "Mithril Spurs",
+   "nb": 15,
+   "note": "OR : alternative a Mithril Coif. Mithril Spurs is by far the cheapest item to craft to 225, but because it is a world drop recipe, the recipe itself may cost too much or be unavailable.",
+   "texte": "15 x Mithril Spurs, 210 / 235 / 240 / 250, World Drop recipe",
+   "reactifs": "4 x Mithril Bar, 3 x Solid Grinding Stone each / 60 x Mithril Bar, 45 x Solid Grinding Stone total",
+   "alternative": true
+  },
+  {
+   "de": 225,
+   "a": 235,
+   "recette": "Dense Sharpening Stone",
+   "nb": "15-30",
+   "note": "Dense Grinding Stone is only used in a few crafts, so it is better to opt for the cheaper Dense Sharpening Stone instead. Before launch, there have been some concerns whether the recipe is now available at 225 as the skill requirement indicates (lowered from Classic). Continuing to 235 with Mithril Coif is an option.",
+   "texte": "15-30 x Dense Sharpening Stone, 225 / 230 / 232 / 235, learned from the Trainer in Booty Bay",
+   "reactifs": "1 x Dense Stone each / 15-30 x Dense Stone total"
+  },
+  {
+   "de": 235,
+   "a": 245,
+   "recette": "Heavy Mithril Boots",
+   "nb": "15-30",
+   "note": "One of the last trainer recipes and Mithril recipes that can still give you gains. The recipe goes grey at 250, but the last green points are so hard to get that it is not worth pushing through it all unless you have no other option.",
+   "texte": "15-30 x Heavy Mithril Boots, 210 / 230 / 240 / 250, learned from the Trainer in Booty Bay",
+   "reactifs": "14 x Mithril Bar, 4 x Thick Leather each / 210-420 x Mithril Bar, 60-120 x Thick Leather total"
+  },
+  {
+   "de": 250,
+   "a": 270,
+   "recette": "Blight",
+   "nb": "20-40",
+   "note": "Blight looks like a highly desirable BoE weapon in WoW Forever. If there is a market, it can be a reasonable way to improve your skill. Before launch, it is uncertain if Blight will require the Weaponsmith specialization in WoW Forever. It takes on average 22 x Blight to reach 265 and 38 x Blight to reach 270. The recipe goes grey at 275, but the last green points often require 10+ crafts each.",
+   "texte": "20-40 x Blight, 250 / 262 / 275, learned from the Trainer",
+   "reactifs": "28 x Mithril Bar, 10 x Ichor Of Undeath, 10 x Truesilver Bar, 6 x Solid Grinding Stone, 6 x Thick Leather (pas de 'each'/'total' ecrit)"
+  },
+  {
+   "de": 225,
+   "a": 250,
+   "recette": "Thorium Belt",
+   "nb": 25,
+   "note": "The Thorium World Drop set : valeurs preliminaires, pourrait devenir une voie principale pour une ou plusieurs parties d'Artisan une fois confirmee en jeu. Chevauche les autres etapes 225-300.",
+   "texte": "225-250, 25 x Thorium Belt, 225 / 250 / 255 / 265 (preliminary)",
+   "reactifs": "12 x Thorium Bar, 4 x Red Power Crystal each / 300 x Thorium Bar, 100 Red Power Crystal total",
+   "alternative": true
+  },
+  {
+   "de": 230,
+   "a": 255,
+   "recette": "Thorium Bracers",
+   "nb": 25,
+   "note": "The Thorium World Drop set : valeurs preliminaires, pourrait devenir une voie principale pour une ou plusieurs parties d'Artisan une fois confirmee en jeu. Chevauche les autres etapes 225-300.",
+   "texte": "230-255, 25 x Thorium Bracers, 230 / 255 / 260 / 270 (preliminary)",
+   "reactifs": "12 x Thorium Bar, 4 x Blue Power Crystal each / 300 x Thorium Bar, 100 Blue Power Crystal total",
+   "alternative": true
+  },
+  {
+   "de": 255,
+   "a": 285,
+   "recette": "Thorium Boots",
+   "nb": 30,
+   "note": "The Thorium World Drop set : valeurs preliminaires, pourrait devenir une voie principale pour une ou plusieurs parties d'Artisan une fois confirmee en jeu. Chevauche les autres etapes 225-300.",
+   "texte": "255-285, 30 x Thorium Boots, 255 / 280 / 285 / 295 (preliminary)",
+   "reactifs": "20 x Thorium Bar, 8 x Rugged Leather, 4 x Green Power Crystal each / 600 x Thorium Bar, 240 x Rugged Leather, 90 x Green Power Crystal total",
+   "alternative": true
+  },
+  {
+   "de": 275,
+   "a": 300,
+   "recette": "Thorium Leggings",
+   "nb": 25,
+   "note": "The Thorium World Drop set : valeurs preliminaires, pourrait devenir une voie principale pour une ou plusieurs parties d'Artisan une fois confirmee en jeu. Chevauche les autres etapes 225-300.",
+   "texte": "275-300, 25 x Thorium Leggings, 275 / 300 / 305 / 315 (preliminary)",
+   "reactifs": "26 x Thorium Bar, 4 x Red Power Crystal each / 650 x Thorium Bar, 100 x red Power Crystal total",
+   "alternative": true
+  }
+ ],
+ "materiaux": [
+  {
+   "objet": "Rough Stone",
+   "nb": 90,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Coarse Stone",
+   "nb": 120,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Copper Bar",
+   "nb": 50,
+   "palier": "1-75"
+  },
+  {
+   "objet": "Copper Bar",
+   "nb": 100,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Bronze Bar",
+   "nb": 335,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Heavy Stone",
+   "nb": 90,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Strong Flux",
+   "nb": 25,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Medium Leather",
+   "nb": 25,
+   "palier": "75-150"
+  },
+  {
+   "objet": "Bronze Bar",
+   "nb": 40,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Strong Flux",
+   "nb": 5,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Medium Leather",
+   "nb": 5,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Iron Bar",
+   "nb": 30,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Green Dye",
+   "nb": 5,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Steel Bar",
+   "nb": 215,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Solid Stone",
+   "nb": 160,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Mithril Bar",
+   "nb": 240,
+   "palier": "150-225"
+  },
+  {
+   "objet": "Mageweave Cloth",
+   "nb": 150,
+   "palier": "150-225"
+  }
+ ],
+ "formateurs": [
+  "Rangs: Apprentice 1-75 (skill 0, No requirements) | Journeyman 75-150 (Blacksmithing 50, niveau 10) | Expert 150-225 (Blacksmithing 125, niveau 20) | Artisan 225-300 (Blacksmithing 200, niveau 35). Each trainer can teach all ranks that are below their skill level.",
+  "Alliance: You can begin your Blacksmithing journey in all other Alliance starter zones except for Teldrassil, the Night Elf starter zone. Night Elves need to journey to Darnassus, take the portal down to Rut'theran Village, and travel by boat to Auberdine in Darkshore, which is the closest location where they can be trained.",
+  "Alliance: Journeyman training is offered in multiple locations, Expert training is available in Ironforge and Dalaran, and Artisan training is offered by a Neutral trainer in Booty Bay.",
+  "Alliance | Apprentice | Dane Lindgren | Dwarven District, Stormwind City | /tway #1453 64.0 37.2",
+  "Alliance | Apprentice | Groum Stonebeard | The Great Forge, Ironforge | /tway #1455 52.2 41.4",
+  "Alliance | Apprentice | Smith Argus | Goldshire, Elwynn Forest | /tway #1429 41.6 65.6",
+  "Alliance | Apprentice | Tognus Flintfire | Kharanos, Dun Morogh | /tway #1426 45.2 52.0",
+  "Alliance | Apprentice | Delfrum Flintbeard | Auberdine, Darkshore | /tway #1439 38.2 41.0",
+  "Alliance | Apprentice | Alphonse Dumas | Riverglades | /tway #2548 64.4 82.0",
+  "Alliance | Apprentice | Aedi Thriceforged | Shen'dar Village, Zephras Isle | /tway #2991 44.8 44.4",
+  "Alliance | Journeyman | Therum Deepforge | Dwarven District, Stormwind City | /tway #1453 63.8 37.2",
+  "Alliance | Journeyman | Rotgath Stonebeard | The Great Forge, Ironforge | /tway #1455 52.0 42.6",
+  "Alliance | Journeyman | Clarise Gnarltree | Darkshire, Duskwood | /tway #1431 74.0 48.4",
+  "Alliance | Journeyman | Daeann Steelwind | Valanaar, Zephras Isle | /tway #2991 65.4 80.2",
+  "Alliance | Expert | Bengus Deepforge | The Great Forge, Ironforge | /tway #1455 52.6 40.8",
+  "Alliance | Expert | Alard Schmied | Dalaran, Alterac Mountains | /tway #1416 19.8 63.6",
+  "Alliance | Artisan (Artisan level recipes are only available here.) | Brikk Keencraft | Booty Bay, Stranglethorn Vale | /tway #1434 29.0 75.6",
+  "Horde: You can begin your Blacksmithing journey in all other Horde starter zones except for Mulgore, the Tauren starter zone. The capital city Thunder Bluff is the closest location where blacksmithing training is offered for Tauren.",
+  "Horde: Journeyman training is offered in multiple locations, Expert training is available in Orgrimmar, and Artisan training is offered by a Neutral trainer in Booty Bay.",
+  "Horde | Apprentice | Ug'thok | Valley of Honor, Orgrimmar | /tway #1454 80.6 23.6",
+  "Horde | Apprentice | Basil Frye | War Quarter, Undercity | /tway #1458 60.0 28.6",
+  "Horde | Apprentice | Thrag Stonehoof | Lower Rise, Thunder Bluff | /tway #1456 39.6 56.8",
+  "Horde | Apprentice | Dwukk | Razor Hill, Durotar | /tway #1411 52.0 40.6",
+  "Horde | Apprentice | Guillaume Sorouy | The Sepulcher, Silverpine Forest | /tway #1421 43.2 41.0",
+  "Horde | Apprentice | Aedi Thriceforged | Shen'dar Village, Zephras Isle | /tway #2991 44.8 44.4",
+  "Horde | Journeyman | Snarl | Valley of Honor, Orgrimmar | /tway #1454 79.8 23.4",
+  "Horde | Journeyman | James Van Brunt | War Quarter, Undercity | /tway #1458 61.6 30.2",
+  "Horde | Journeyman | Karn Stonehoof | Lower Rise, Thunder Bluff | /tway #1456 39.6 55.6",
+  "Horde | Journeyman | Traugh | The Crossroads, The Barrens | /tway #1413 51.2 28.8",
+  "Horde | Journeyman | Angus Hammerhand | Bandarion Keep, Tirisfal Glades | /tway #1420 21.2 45.8",
+  "Horde | Journeyman | Daeann Steelwind | Valanaar, Zephras Isle | /tway #2991 65.4 80.2",
+  "Horde | Expert | Saru Steelfury | Valley of Honor, Orgrimmar | /tway #1454 82.4 23.6",
+  "Horde | Artisan (Artisan level recipes are only available here.) | Brikk Keencraft | Booty Bay, Stranglethorn Vale | /tway #1434 29.0 75.6"
+ ],
+ "remarques": "URL reelle sans '1-300' dans le slug (le motif avec 1-300 renvoie 404). Date = 'Written by Old Guardian - 6th November 2026'. Guide en texte libre (pas de tableau) : chaque bloc 'Leveling X-Y' donne une ligne de recette ; 'texte' = cette ligne, 'reactifs' = lignes each/total, 'note' = commentaires du bloc. Les nombres sont souvent des fourchettes ('25-30', '40-60', '30-40', '15-30', '20-40') gardees en texte. Nombreux choix 'OR' : 70-75 (Runed Copper Belt ou Rough Bronze Boots), 75-85 (Runed Copper Belt ou Rough Bronze Boots 75-80 + Rough Bronze Leggings 80-85), 125-150 (Bronze Warhammer ou Golden Rod 125-130 + Bronze Battle Axe 130-140 + Green Iron Bracers 140-150), 150-155 (Bronze Warhammer ou Green Iron Bracers), 210-225 (Mithril Coif ou Mithril Spurs, recette world drop ; Heavy Mithril Breastplate citee sans quantite). Les etapes alternatives ont 'alternative': true. 225-300 est 'Work In Progress' : pas de liste de materiaux 225-300 ('Calculating a shopping list is not possible at this time'), recettes non confirmees. Trou 245-250 : aucune etape ne couvre 245-250 (Heavy Mithril Boots s'arrete a 245 dans le guide, gris a 250). Rien de chiffre au-dela de 270 hors set Thorium. Set Thorium (world drop, valeurs 'preliminary') donne en parallele avec des tranches qui se chevauchent (225-250, 230-255, 255-285, 275-300). Ornate Mithril / Imperial Plate (voies possibles jusqu'a 255 et 300, acquisition inconnue) et recettes Scholomance de Magnus Frostwake (Ebon Shiv 230, Ornate Thorium Handaxe 250, Huge Thorium Battleaxe 255) sont seulement mentionnes, sans quantites : non mis en etapes. Quetes de faction utilisant les crafts notees dans 'note'. Coordonnees formateurs ecrites '/tway' sur la page."
+}

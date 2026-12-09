@@ -1,0 +1,7381 @@
+{
+ "version": "development",
+ "variantes": {
+  "mage_arcane": {
+   "n": [
+    "Arcane",
+    "Arcane"
+   ],
+   "role": "dps",
+   "fichier": "mage_arcane.siml",
+   "essai": {
+    "dps": 833.9,
+    "hps": 14.8,
+    "dtps": 0,
+    "threat": 734.1,
+    "tmi": 0
+   },
+   "spec": "ClassMage",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_whale",
+     "k": "elixir",
+     "g": "item",
+     "id": 250348
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_imbue_precision",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 277502
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "innervates",
+     "g": "spell",
+     "id": 29166
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_tide_totems",
+     "g": "spell",
+     "id": 1325257
+    },
+    {
+     "s": "party_buffs",
+     "n": "dark_inspiration",
+     "g": "spell",
+     "id": 1326168
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "mage_feu": {
+   "n": [
+    "Feu",
+    "Fire"
+   ],
+   "role": "dps",
+   "fichier": "mage_feu.siml",
+   "essai": {
+    "dps": 950.4,
+    "hps": 13.8,
+    "dtps": 0,
+    "threat": 949.0,
+    "tmi": 0
+   },
+   "spec": "ClassMage",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_whale",
+     "k": "elixir",
+     "g": "item",
+     "id": 250348
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_imbue_greater_flame",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 277500
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "innervates",
+     "g": "spell",
+     "id": 29166
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_tide_totems",
+     "g": "spell",
+     "id": 1325257
+    },
+    {
+     "s": "party_buffs",
+     "n": "dark_inspiration",
+     "g": "spell",
+     "id": 1326168
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "mage_givrefeu": {
+   "n": [
+    "Éclair de givrefeu",
+    "Frostfire Bolt"
+   ],
+   "role": "dps",
+   "fichier": "mage_givrefeu.siml",
+   "essai": {
+    "dps": 896.5,
+    "hps": 12.5,
+    "dtps": 0,
+    "threat": 922.5,
+    "tmi": 0
+   },
+   "spec": "ClassMage",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_whale",
+     "k": "elixir",
+     "g": "item",
+     "id": 250348
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_imbue_greater_flame",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 277500
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "innervates",
+     "g": "spell",
+     "id": 29166
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_tide_totems",
+     "g": "spell",
+     "id": 1325257
+    },
+    {
+     "s": "party_buffs",
+     "n": "dark_inspiration",
+     "g": "spell",
+     "id": 1326168
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "mage_givre": {
+   "n": [
+    "Givre",
+    "Frost"
+   ],
+   "role": "dps",
+   "fichier": "mage_givre.siml",
+   "essai": {
+    "dps": 884.7,
+    "hps": 12.2,
+    "dtps": 0,
+    "threat": 903.9,
+    "tmi": 0
+   },
+   "spec": "ClassMage",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_whale",
+     "k": "elixir",
+     "g": "item",
+     "id": 250348
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_imbue_greater_frost",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 277501
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "innervates",
+     "g": "spell",
+     "id": 29166
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_tide_totems",
+     "g": "spell",
+     "id": 1325257
+    },
+    {
+     "s": "party_buffs",
+     "n": "dark_inspiration",
+     "g": "spell",
+     "id": 1326168
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "druide_equilibre": {
+   "n": [
+    "Équilibre",
+    "Balance"
+   ],
+   "role": "dps",
+   "fichier": "druide_equilibre.siml",
+   "essai": {
+    "dps": 883.2,
+    "hps": 0,
+    "dtps": 6.6,
+    "threat": 883.4,
+    "tmi": 0
+   },
+   "spec": "ClassDruid",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "cerebral_cortex_compound",
+     "k": "extra",
+     "g": "item",
+     "id": 8423
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_nature_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 250343
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "druide_chat": {
+   "n": [
+    "Félin",
+    "Cat"
+   ],
+   "role": "dps",
+   "fichier": "druide_chat.siml",
+   "essai": {
+    "dps": 1002.9,
+    "hps": 0,
+    "dtps": 9.9,
+    "threat": 743.4,
+    "tmi": 0
+   },
+   "spec": "ClassDruid",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dark_bomb",
+     "k": "explosive",
+     "g": "item",
+     "id": 260817
+    },
+    {
+     "s": "consumables",
+     "n": "dense_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12643
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "rumsey_rum_black_label",
+     "k": "extra",
+     "g": "item",
+     "id": 21151
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "gift_of_arthas",
+     "k": "elixir",
+     "g": "item",
+     "id": 9088
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_minor_force",
+     "k": "elixir",
+     "g": "item",
+     "id": 247755
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "mighty_rage_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 13442
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "vindication",
+     "g": "spell",
+     "id": 440667
+    }
+   ]
+  },
+  "druide_ours": {
+   "n": [
+    "Ours",
+    "Bear"
+   ],
+   "role": "tank",
+   "fichier": "druide_ours.siml",
+   "essai": {
+    "dps": 573.8,
+    "hps": 87.8,
+    "dtps": 397.1,
+    "threat": 1847.1,
+    "tmi": 0.6
+   },
+   "spec": "ClassDruid",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_the_titans",
+     "k": "flask",
+     "g": "item",
+     "id": 13510
+    },
+    {
+     "s": "consumables",
+     "n": "savory_turtle_stew",
+     "k": "food",
+     "g": "item",
+     "id": 250068
+    },
+    {
+     "s": "consumables",
+     "n": "major_healthstone",
+     "k": "conjured",
+     "g": "item",
+     "id": 9421
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dark_bomb",
+     "k": "explosive",
+     "g": "item",
+     "id": 260817
+    },
+    {
+     "s": "consumables",
+     "n": "dense_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12643
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "lung_juice_cocktail",
+     "k": "extra",
+     "g": "item",
+     "id": 8411
+    },
+    {
+     "s": "consumables",
+     "n": "rumsey_rum_black_label",
+     "k": "extra",
+     "g": "item",
+     "id": 21151
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "gift_of_arthas",
+     "k": "elixir",
+     "g": "item",
+     "id": 9088
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_minor_force",
+     "k": "elixir",
+     "g": "item",
+     "id": 247755
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "greater_stoneshield_potion",
+     "k": "defensive_pot",
+     "g": "item",
+     "id": 13455
+    },
+    {
+     "s": "consumables",
+     "n": "mighty_rage_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 13442
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "thorns",
+     "g": "spell",
+     "id": 9910
+    },
+    {
+     "s": "party_buffs",
+     "n": "devotion_aura",
+     "g": "spell",
+     "id": 10293
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "party_buffs",
+     "n": "retribution_aura",
+     "g": "spell",
+     "id": 10301
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "shadow_protection",
+     "g": "spell",
+     "id": 7242
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "vindication",
+     "g": "spell",
+     "id": 440667
+    }
+   ]
+  },
+  "chasseur_bm": {
+   "n": [
+    "Maîtrise des bêtes",
+    "Beast Mastery"
+   ],
+   "role": "dps",
+   "fichier": "chasseur_bm.siml",
+   "essai": {
+    "dps": 946.5,
+    "hps": 0,
+    "dtps": 9.5,
+    "threat": 650.4,
+    "tmi": 0
+   },
+   "spec": "ClassHunter",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "minor_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20745
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "chasseur_pre": {
+   "n": [
+    "Précision",
+    "Marksmanship"
+   ],
+   "role": "dps",
+   "fichier": "chasseur_pre.siml",
+   "essai": {
+    "dps": 968.0,
+    "hps": 0,
+    "dtps": 9.7,
+    "threat": 856.3,
+    "tmi": 0
+   },
+   "spec": "ClassHunter",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "minor_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20745
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "chasseur_survie": {
+   "n": [
+    "Survie (distance)",
+    "Survival (ranged)"
+   ],
+   "role": "dps",
+   "fichier": "chasseur_survie.siml",
+   "essai": {
+    "dps": 811.8,
+    "hps": 0,
+    "dtps": 10.7,
+    "threat": 834.6,
+    "tmi": 0
+   },
+   "spec": "ClassHunter",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "minor_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20745
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "chasseur_survie_tissage": {
+   "n": [
+    "Survie (tissage)",
+    "Survival (weave)"
+   ],
+   "role": "dps",
+   "fichier": "chasseur_survie_tissage.siml",
+   "essai": {
+    "dps": 1063.3,
+    "hps": 15.3,
+    "dtps": 13.2,
+    "threat": 1092.7,
+    "tmi": 0
+   },
+   "spec": "ClassHunter",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "chasseur_survie_melee": {
+   "n": [
+    "Survie (mêlée)",
+    "Survival (melee)"
+   ],
+   "role": "dps",
+   "fichier": "chasseur_survie_melee.siml",
+   "essai": {
+    "dps": 991.1,
+    "hps": 44.2,
+    "dtps": 12.6,
+    "threat": 796.9,
+    "tmi": 0
+   },
+   "spec": "ClassHunter",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_natural_aggression",
+     "k": "flask",
+     "g": "item",
+     "id": 274274
+    },
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "paladin_sacre": {
+   "n": [
+    "Sacré",
+    "Holy"
+   ],
+   "role": "soin",
+   "fichier": "paladin_sacre.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 324.0,
+    "dtps": 0,
+    "threat": 95.0,
+    "tmi": 0
+   },
+   "spec": "ClassPaladin",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "soaring_pamplona",
+     "k": "food",
+     "g": "item",
+     "id": 250066
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "paladin_prot": {
+   "n": [
+    "Protection",
+    "Protection"
+   ],
+   "role": "tank",
+   "fichier": "paladin_prot.siml",
+   "essai": {
+    "dps": 528.7,
+    "hps": 25.2,
+    "dtps": 775.0,
+    "threat": 1784.4,
+    "tmi": 33.9
+   },
+   "spec": "ClassPaladin",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "ez_thro_dynamite_ii",
+     "k": "explosive",
+     "g": "item",
+     "id": 18588
+    },
+    {
+     "s": "consumables",
+     "n": "brilliant_wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20749
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_holy_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 21546
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_defense",
+     "k": "elixir",
+     "g": "item",
+     "id": 13445
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_ferocity",
+     "k": "elixir",
+     "g": "item",
+     "id": 250350
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "greater_stoneshield_potion",
+     "k": "defensive_pot",
+     "g": "item",
+     "id": 13455
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "thorns",
+     "g": "spell",
+     "id": 9910
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "shadow_protection",
+     "g": "spell",
+     "id": 7242
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_the_crusader",
+     "g": "spell",
+     "id": 20303
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "demoralizing_shout",
+     "g": "spell",
+     "id": 11556
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    }
+   ]
+  },
+  "paladin_vindicte": {
+   "n": [
+    "Vindicte (Courroux)",
+    "Retribution (Unsealed Wrath)"
+   ],
+   "role": "dps",
+   "fichier": "paladin_vindicte.siml",
+   "essai": {
+    "dps": 966.9,
+    "hps": 26.9,
+    "dtps": 7.6,
+    "threat": 792.9,
+    "tmi": 0
+   },
+   "spec": "ClassPaladin",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "holy_hand_grenade_of_alterac",
+     "k": "explosive",
+     "g": "item",
+     "id": 284868
+    },
+    {
+     "s": "consumables",
+     "n": "shadow_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 3824
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_holy_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 21546
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    }
+   ]
+  },
+  "paladin_vindicte_horion": {
+   "n": [
+    "Vindicte (Horion sacré)",
+    "Retribution (Holy Shock)"
+   ],
+   "role": "dps",
+   "fichier": "paladin_vindicte_horion.siml",
+   "essai": {
+    "dps": 940.1,
+    "hps": 24.6,
+    "dtps": 8.3,
+    "threat": 773.1,
+    "tmi": 0
+   },
+   "spec": "ClassPaladin",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "lobster_stew",
+     "k": "food",
+     "g": "item",
+     "id": 13933
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "holy_hand_grenade_of_alterac",
+     "k": "explosive",
+     "g": "item",
+     "id": 284868
+    },
+    {
+     "s": "consumables",
+     "n": "shadow_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 3824
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_holy_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 21546
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "frost_oil",
+     "k": "swap_mh_imbue",
+     "g": "item",
+     "id": 3829
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_light",
+     "g": "spell",
+     "id": 20346
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    }
+   ]
+  },
+  "pretre_disc": {
+   "n": [
+    "Discipline",
+    "Discipline"
+   ],
+   "role": "soin",
+   "fichier": "pretre_disc.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 233.4,
+    "dtps": 0,
+    "threat": 127.2,
+    "tmi": 0
+   },
+   "spec": "ClassPriest",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "sunny_tea",
+     "k": "food",
+     "g": "item",
+     "id": 249869
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "brilliant_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20748
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_grizzly",
+     "k": "elixir",
+     "g": "item",
+     "id": 250351
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_cunning",
+     "k": "elixir",
+     "g": "item",
+     "id": 250328
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_sages",
+     "k": "elixir",
+     "g": "item",
+     "id": 250338
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "greater_clerics_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250333
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_light",
+     "g": "spell",
+     "id": 25890
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "pretre_sacre": {
+   "n": [
+    "Sacré",
+    "Holy"
+   ],
+   "role": "soin",
+   "fichier": "pretre_sacre.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 714.8,
+    "dtps": 8.7,
+    "threat": 370.5,
+    "tmi": 0
+   },
+   "spec": "ClassPriest",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "sunny_tea",
+     "k": "food",
+     "g": "item",
+     "id": 249869
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "brilliant_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20748
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_grizzly",
+     "k": "elixir",
+     "g": "item",
+     "id": 250351
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_cunning",
+     "k": "elixir",
+     "g": "item",
+     "id": 250328
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_sages",
+     "k": "elixir",
+     "g": "item",
+     "id": 250338
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "greater_clerics_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250333
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_light",
+     "g": "spell",
+     "id": 25890
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "druide_resto": {
+   "n": [
+    "Restauration",
+    "Restoration"
+   ],
+   "role": "soin",
+   "fichier": "druide_resto.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 614.8,
+    "dtps": 9.8,
+    "threat": 315.1,
+    "tmi": 0
+   },
+   "spec": "ClassDruid",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "soaring_pamplona",
+     "k": "food",
+     "g": "item",
+     "id": 250066
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_light",
+     "g": "spell",
+     "id": 25890
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "chaman_resto": {
+   "n": [
+    "Restauration (Salve de guérison)",
+    "Restoration (Chain Heal)"
+   ],
+   "role": "soin",
+   "fichier": "chaman_resto.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 730.1,
+    "dtps": 8.9,
+    "threat": 327.1,
+    "tmi": 0
+   },
+   "spec": "ClassShaman",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_distilled_wisdom",
+     "k": "flask",
+     "g": "item",
+     "id": 13511
+    },
+    {
+     "s": "consumables",
+     "n": "sages_tea",
+     "k": "food",
+     "g": "item",
+     "id": 249870
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "lesser_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20747
+    },
+    {
+     "s": "consumables",
+     "n": "greater_clerics_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250333
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_light",
+     "g": "spell",
+     "id": 25890
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "chaman_resto_r1": {
+   "n": [
+    "Restauration (Remous rang 1)",
+    "Restoration (Rank 1 Riptide)"
+   ],
+   "role": "soin",
+   "fichier": "chaman_resto_r1.siml",
+   "essai": {
+    "dps": 0,
+    "hps": 714.4,
+    "dtps": 8.6,
+    "threat": 320.3,
+    "tmi": 0
+   },
+   "spec": "ClassShaman",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_distilled_wisdom",
+     "k": "flask",
+     "g": "item",
+     "id": 13511
+    },
+    {
+     "s": "consumables",
+     "n": "sages_tea",
+     "k": "food",
+     "g": "item",
+     "id": 249870
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "lesser_mana_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20747
+    },
+    {
+     "s": "consumables",
+     "n": "greater_clerics_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250333
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_light",
+     "g": "spell",
+     "id": 25890
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    }
+   ]
+  },
+  "pretre_ombre": {
+   "n": [
+    "Ombre",
+    "Shadow"
+   ],
+   "role": "dps",
+   "fichier": "pretre_ombre.siml",
+   "essai": {
+    "dps": 905.8,
+    "hps": 103.2,
+    "dtps": 5.9,
+    "threat": 668.6,
+    "tmi": 0
+   },
+   "spec": "ClassPriest",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "cerebral_cortex_compound",
+     "k": "extra",
+     "g": "item",
+     "id": 8423
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "mana_spring_totem",
+     "g": "spell",
+     "id": 10497
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_the_crusader",
+     "g": "spell",
+     "id": 20303
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "voleur": {
+   "n": [
+    "Attaque pernicieuse",
+    "Sinister Strike"
+   ],
+   "role": "dps",
+   "fichier": "voleur.siml",
+   "essai": {
+    "dps": 996.6,
+    "hps": 0,
+    "dtps": 0,
+    "threat": 707.6,
+    "tmi": 0
+   },
+   "spec": "ClassRogue",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "thistle_tea",
+     "k": "conjured",
+     "g": "item",
+     "id": 7676
+    },
+    {
+     "s": "consumables",
+     "n": "dense_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12643
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "oh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "instant_poison_vi",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 8928
+    },
+    {
+     "s": "consumables",
+     "n": "deadly_poison_iv",
+     "k": "oh_weapon_imbue",
+     "g": "item",
+     "id": 8985
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "voleur_attaque": {
+   "n": [
+    "Attaque sournoise",
+    "Backstab"
+   ],
+   "role": "dps",
+   "fichier": "voleur_attaque.siml",
+   "essai": {
+    "dps": 830.2,
+    "hps": 0,
+    "dtps": 0,
+    "threat": 589.5,
+    "tmi": 0
+   },
+   "spec": "ClassRogue",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "swiftstrike_steak",
+     "k": "food",
+     "g": "item",
+     "id": 250072
+    },
+    {
+     "s": "consumables",
+     "n": "thistle_tea",
+     "k": "conjured",
+     "g": "item",
+     "id": 7676
+    },
+    {
+     "s": "consumables",
+     "n": "dense_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12643
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "oh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "ground_scorpok_assay",
+     "k": "extra",
+     "g": "item",
+     "id": 8412
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_strength",
+     "k": "elixir",
+     "g": "item",
+     "id": 9206
+    },
+    {
+     "s": "consumables",
+     "n": "instant_poison_vi",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 8928
+    },
+    {
+     "s": "consumables",
+     "n": "deadly_poison_iv",
+     "k": "oh_weapon_imbue",
+     "g": "item",
+     "id": 8985
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "chaman_elem": {
+   "n": [
+    "Élémentaire",
+    "Elemental"
+   ],
+   "role": "dps",
+   "fichier": "chaman_elem.siml",
+   "essai": {
+    "dps": 879.7,
+    "hps": 0,
+    "dtps": 4.6,
+    "threat": 794.4,
+    "tmi": 0
+   },
+   "spec": "ClassShaman",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "cerebral_cortex_compound",
+     "k": "extra",
+     "g": "item",
+     "id": 8423
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_nature_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 250343
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_sages",
+     "k": "elixir",
+     "g": "item",
+     "id": 250338
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "party_buffs",
+     "n": "dark_inspiration",
+     "g": "spell",
+     "id": 1326168
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    }
+   ]
+  },
+  "chaman_amelio": {
+   "n": [
+    "Amélioration",
+    "Enhancement"
+   ],
+   "role": "dps",
+   "fichier": "chaman_amelio.siml",
+   "essai": {
+    "dps": 1056.4,
+    "hps": 0,
+    "dtps": 8.3,
+    "threat": 770.1,
+    "tmi": 0
+   },
+   "spec": "ClassShaman",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "bat_hachee",
+     "k": "food",
+     "g": "item",
+     "id": 250067
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "shadow_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 3824
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_nature_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 250343
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "gift_of_arthas",
+     "k": "elixir",
+     "g": "item",
+     "id": 9088
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_phalanx",
+     "k": "elixir",
+     "g": "item",
+     "id": 250329
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "frost_oil",
+     "k": "swap_mh_imbue",
+     "g": "item",
+     "id": 3829
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "battle_shout",
+     "g": "spell",
+     "id": 11551
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "hunters_mark",
+     "g": "spell",
+     "id": 14325
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_elements",
+     "g": "spell",
+     "id": 1311680
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "demo_afflic": {
+   "n": [
+    "Affliction (Wrack)",
+    "Affliction (Wrack)"
+   ],
+   "role": "dps",
+   "fichier": "demo_afflic.siml",
+   "essai": {
+    "dps": 977.1,
+    "hps": 77.5,
+    "dtps": 10.1,
+    "threat": 796.9,
+    "tmi": 0
+   },
+   "spec": "ClassWarlock",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_agility_iv",
+     "k": "extra",
+     "g": "item",
+     "id": 10309
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellstone",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 13603
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    }
+   ]
+  },
+  "demo_demono_feu": {
+   "n": [
+    "Démonologie (feu)",
+    "Demonology (Fire Brand)"
+   ],
+   "role": "dps",
+   "fichier": "demo_demono_feu.siml",
+   "essai": {
+    "dps": 956.7,
+    "hps": 0.6,
+    "dtps": 9.1,
+    "threat": 748.6,
+    "tmi": 0
+   },
+   "spec": "ClassWarlock",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_agility_iv",
+     "k": "extra",
+     "g": "item",
+     "id": 10309
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_firestone",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 13701
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    }
+   ]
+  },
+  "demo_demono_ombre": {
+   "n": [
+    "Démonologie (ombre)",
+    "Demonology (Shadow Brand)"
+   ],
+   "role": "dps",
+   "fichier": "demo_demono_ombre.siml",
+   "essai": {
+    "dps": 955.1,
+    "hps": 0,
+    "dtps": 11.5,
+    "threat": 787.7,
+    "tmi": 0
+   },
+   "spec": "ClassWarlock",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_agility_iv",
+     "k": "extra",
+     "g": "item",
+     "id": 10309
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellstone",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 13603
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    }
+   ]
+  },
+  "demo_destru": {
+   "n": [
+    "Destruction",
+    "Destruction"
+   ],
+   "role": "dps",
+   "fichier": "demo_destru.siml",
+   "essai": {
+    "dps": 906.5,
+    "hps": 0,
+    "dtps": 10.7,
+    "threat": 721.2,
+    "tmi": 0
+   },
+   "spec": "ClassWarlock",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_agility_iv",
+     "k": "extra",
+     "g": "item",
+     "id": 10309
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_firestone",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 13701
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    }
+   ]
+  },
+  "demo_sm_ruine": {
+   "n": [
+    "Sombre maléfice / Ruine",
+    "SM/Ruin"
+   ],
+   "role": "dps",
+   "fichier": "demo_sm_ruine.siml",
+   "essai": {
+    "dps": 819.7,
+    "hps": 36.0,
+    "dtps": 8.9,
+    "threat": 662.0,
+    "tmi": 0
+   },
+   "spec": "ClassWarlock",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "flask_of_supreme_power",
+     "k": "flask",
+     "g": "item",
+     "id": 13512
+    },
+    {
+     "s": "consumables",
+     "n": "baked_salmon",
+     "k": "food",
+     "g": "item",
+     "id": 13935
+    },
+    {
+     "s": "consumables",
+     "n": "demonic_rune",
+     "k": "conjured",
+     "g": "item",
+     "id": 12662
+    },
+    {
+     "s": "consumables",
+     "n": "wizard_oil",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 20750
+    },
+    {
+     "s": "consumables",
+     "n": "gordok_green_grog",
+     "k": "extra",
+     "g": "item",
+     "id": 18269
+    },
+    {
+     "s": "consumables",
+     "n": "scroll_of_agility_iv",
+     "k": "extra",
+     "g": "item",
+     "id": 10309
+    },
+    {
+     "s": "consumables",
+     "n": "greater_mageblood_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 250341
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "greater_arcane_elixir",
+     "k": "elixir",
+     "g": "item",
+     "id": 13454
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_owl",
+     "k": "elixir",
+     "g": "item",
+     "id": 250337
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_shadow_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 9264
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_fire_power",
+     "k": "elixir",
+     "g": "item",
+     "id": 6373
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellstone",
+     "k": "mh_weapon_imbue",
+     "g": "item",
+     "id": 13603
+    },
+    {
+     "s": "consumables",
+     "n": "major_mana_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13444
+    },
+    {
+     "s": "consumables",
+     "n": "major_spellblasting_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250937
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_wisdom",
+     "g": "spell",
+     "id": 25894
+    },
+    {
+     "s": "raid_buffs",
+     "n": "arcane_intellect",
+     "g": "spell",
+     "id": 10157
+    },
+    {
+     "s": "raid_buffs",
+     "n": "prayer_of_spirit",
+     "g": "spell",
+     "id": 27681
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "raid_buffs",
+     "n": "moonkin_aura",
+     "g": "spell",
+     "id": 24907
+    },
+    {
+     "s": "debuffs",
+     "n": "judgement_of_wisdom",
+     "g": "spell",
+     "id": 20355
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    }
+   ]
+  },
+  "guerrier_armes": {
+   "n": [
+    "Armes",
+    "Arms"
+   ],
+   "role": "dps",
+   "fichier": "guerrier_armes.siml",
+   "essai": {
+    "dps": 917.3,
+    "hps": 0,
+    "dtps": 2.8,
+    "threat": 735.3,
+    "tmi": 0
+   },
+   "spec": "ClassWarrior",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "smoked_desert_dumplings",
+     "k": "food",
+     "g": "item",
+     "id": 20452
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "bogling_root",
+     "k": "extra",
+     "g": "item",
+     "id": 5206
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "mighty_rage_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13442
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "guerrier_fureur": {
+   "n": [
+    "Fureur (deux armes)",
+    "Fury (dual wield)"
+   ],
+   "role": "dps",
+   "fichier": "guerrier_fureur.siml",
+   "essai": {
+    "dps": 973.2,
+    "hps": 0,
+    "dtps": 3.1,
+    "threat": 822.3,
+    "tmi": 0
+   },
+   "spec": "ClassWarrior",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "smoked_desert_dumplings",
+     "k": "food",
+     "g": "item",
+     "id": 20452
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "dense_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12643
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "oh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "bogling_root",
+     "k": "extra",
+     "g": "item",
+     "id": 5206
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "mighty_rage_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13442
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "guerrier_fureur_2m": {
+   "n": [
+    "Fureur (deux mains)",
+    "Fury (two-hander)"
+   ],
+   "role": "dps",
+   "fichier": "guerrier_fureur_2m.siml",
+   "essai": {
+    "dps": 967.3,
+    "hps": 12.3,
+    "dtps": 3.1,
+    "threat": 803.7,
+    "tmi": 0
+   },
+   "spec": "ClassWarrior",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "smoked_desert_dumplings",
+     "k": "food",
+     "g": "item",
+     "id": 20452
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "dense_sharpening_stone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 12404
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "bogling_root",
+     "k": "extra",
+     "g": "item",
+     "id": 5206
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "mighty_rage_potion",
+     "k": "resource_pot",
+     "g": "item",
+     "id": 13442
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "sunder_armor",
+     "g": "spell",
+     "id": 11597
+    },
+    {
+     "s": "debuffs",
+     "n": "gift_of_arthas",
+     "g": "spell",
+     "id": 11374
+    }
+   ]
+  },
+  "guerrier_prot": {
+   "n": [
+    "Protection",
+    "Protection"
+   ],
+   "role": "tank",
+   "fichier": "guerrier_prot.siml",
+   "essai": {
+    "dps": 561.2,
+    "hps": 1.1,
+    "dtps": 345.1,
+    "threat": 1833.2,
+    "tmi": 2.1
+   },
+   "spec": "ClassWarrior",
+   "options": [
+    {
+     "s": "consumables",
+     "n": "smoked_desert_dumplings",
+     "k": "food",
+     "g": "item",
+     "id": 20452
+    },
+    {
+     "s": "consumables",
+     "n": "major_healthstone",
+     "k": "conjured",
+     "g": "item",
+     "id": 9421
+    },
+    {
+     "s": "consumables",
+     "n": "saf_t_clever_dynamite",
+     "k": "explosive",
+     "g": "item",
+     "id": 260814
+    },
+    {
+     "s": "consumables",
+     "n": "heavy_weightstone",
+     "k": "mh_imbue",
+     "g": "item",
+     "id": 3241
+    },
+    {
+     "s": "consumables",
+     "n": "goblin_sapper_charge",
+     "k": "extra",
+     "g": "item",
+     "id": 10646
+    },
+    {
+     "s": "consumables",
+     "n": "rumsey_rum",
+     "k": "extra",
+     "g": "item",
+     "id": 17048
+    },
+    {
+     "s": "consumables",
+     "n": "juju_power",
+     "k": "extra",
+     "g": "item",
+     "id": 12451
+    },
+    {
+     "s": "consumables",
+     "n": "juju_might",
+     "k": "extra",
+     "g": "item",
+     "id": 12460
+    },
+    {
+     "s": "consumables",
+     "n": "bogling_root",
+     "k": "extra",
+     "g": "item",
+     "id": 5206
+    },
+    {
+     "s": "consumables",
+     "n": "r_o_i_d_s",
+     "k": "extra",
+     "g": "item",
+     "id": 8410
+    },
+    {
+     "s": "consumables",
+     "n": "dragonbreath_chili",
+     "k": "extra",
+     "g": "item",
+     "id": 12217
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_the_mongoose",
+     "k": "elixir",
+     "g": "item",
+     "id": 13452
+    },
+    {
+     "s": "consumables",
+     "n": "gift_of_arthas",
+     "k": "elixir",
+     "g": "item",
+     "id": 9088
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_fortitude",
+     "k": "elixir",
+     "g": "item",
+     "id": 250335
+    },
+    {
+     "s": "consumables",
+     "n": "elixir_of_greater_defense",
+     "k": "elixir",
+     "g": "item",
+     "id": 13445
+    },
+    {
+     "s": "consumables",
+     "n": "major_frenzy_potion",
+     "k": "offensive_pot",
+     "g": "item",
+     "id": 250943
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_kings",
+     "g": "spell",
+     "id": 25898
+    },
+    {
+     "s": "buffs",
+     "n": "greater_blessing_of_might",
+     "g": "spell",
+     "id": 25782
+    },
+    {
+     "s": "raid_buffs",
+     "n": "mark_of_the_wild",
+     "g": "spell",
+     "id": 9885
+    },
+    {
+     "s": "raid_buffs",
+     "n": "power_word_fortitude",
+     "g": "spell",
+     "id": 10938
+    },
+    {
+     "s": "raid_buffs",
+     "n": "shadow_protection",
+     "g": "spell",
+     "id": 7242
+    },
+    {
+     "s": "raid_buffs",
+     "n": "strength_of_earth_totem",
+     "g": "spell",
+     "id": 10442
+    },
+    {
+     "s": "raid_buffs",
+     "n": "grace_of_air_totem",
+     "g": "spell",
+     "id": 10627
+    },
+    {
+     "s": "raid_buffs",
+     "n": "windfury_totem",
+     "g": "spell",
+     "id": 10610
+    },
+    {
+     "s": "raid_buffs",
+     "n": "leader_of_the_pack",
+     "g": "spell",
+     "id": 24932
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_recklessness",
+     "g": "spell",
+     "id": 11717
+    },
+    {
+     "s": "debuffs",
+     "n": "faerie_fire",
+     "g": "spell",
+     "id": 9907
+    },
+    {
+     "s": "debuffs",
+     "n": "expose_armor",
+     "g": "spell",
+     "id": 11198
+    },
+    {
+     "s": "debuffs",
+     "n": "insect_swarm",
+     "g": "spell",
+     "id": 24977
+    },
+    {
+     "s": "debuffs",
+     "n": "curse_of_weakness",
+     "g": "spell",
+     "id": 11708
+    },
+    {
+     "s": "debuffs",
+     "n": "vindication",
+     "g": "spell",
+     "id": 440667
+    }
+   ]
+  }
+ },
+ "specs": {
+  "MAGE:0": [
+   "mage_arcane"
+  ],
+  "MAGE:1": [
+   "mage_feu",
+   "mage_givrefeu"
+  ],
+  "MAGE:2": [
+   "mage_givrefeu",
+   "mage_givre"
+  ],
+  "DRUID:0": [
+   "druide_equilibre"
+  ],
+  "DRUID:1d": [
+   "druide_chat"
+  ],
+  "DRUID:1t": [
+   "druide_ours"
+  ],
+  "HUNTER:0": [
+   "chasseur_bm",
+   "chasseur_pre",
+   "chasseur_survie",
+   "chasseur_survie_tissage",
+   "chasseur_survie_melee"
+  ],
+  "HUNTER:1": [
+   "chasseur_bm",
+   "chasseur_pre",
+   "chasseur_survie",
+   "chasseur_survie_tissage",
+   "chasseur_survie_melee"
+  ],
+  "HUNTER:2": [
+   "chasseur_bm",
+   "chasseur_pre",
+   "chasseur_survie",
+   "chasseur_survie_tissage",
+   "chasseur_survie_melee"
+  ],
+  "PALADIN:0": [
+   "paladin_sacre"
+  ],
+  "PALADIN:1": [
+   "paladin_prot"
+  ],
+  "PALADIN:2": [
+   "paladin_vindicte",
+   "paladin_vindicte_horion"
+  ],
+  "PRIEST:0": [
+   "pretre_disc"
+  ],
+  "PRIEST:1": [
+   "pretre_sacre"
+  ],
+  "DRUID:2": [
+   "druide_resto"
+  ],
+  "SHAMAN:2": [
+   "chaman_resto",
+   "chaman_resto_r1"
+  ],
+  "PRIEST:2": [
+   "pretre_ombre"
+  ],
+  "ROGUE:0": [
+   "voleur",
+   "voleur_attaque"
+  ],
+  "ROGUE:1": [
+   "voleur",
+   "voleur_attaque"
+  ],
+  "ROGUE:2": [
+   "voleur",
+   "voleur_attaque"
+  ],
+  "SHAMAN:0": [
+   "chaman_elem"
+  ],
+  "SHAMAN:1": [
+   "chaman_amelio"
+  ],
+  "WARLOCK:0": [
+   "demo_afflic",
+   "demo_sm_ruine"
+  ],
+  "WARLOCK:1": [
+   "demo_demono_feu",
+   "demo_demono_ombre"
+  ],
+  "WARLOCK:2": [
+   "demo_destru",
+   "demo_sm_ruine"
+  ],
+  "WARRIOR:0": [
+   "guerrier_armes"
+  ],
+  "WARRIOR:1": [
+   "guerrier_fureur",
+   "guerrier_fureur_2m"
+  ],
+  "WARRIOR:2": [
+   "guerrier_prot"
+  ]
+ },
+ "sans_moteur": {},
+ "noms": {
+  "item:13512": [
+   "Flacon de pouvoir suprême",
+   "Flask of Supreme Power"
+  ],
+  "item:13933": [
+   "Ragoût de homard",
+   "Lobster Stew"
+  ],
+  "item:20750": [
+   "Huile de sorcier",
+   "Wizard Oil"
+  ],
+  "item:13454": [
+   "Elixir des arcanes supérieur",
+   "Greater Arcane Elixir"
+  ],
+  "item:250348": [
+   "Élixir de la baleine",
+   "Elixir of the Whale"
+  ],
+  "item:250341": [
+   "Élixir magesang supérieur",
+   "Greater Mageblood Elixir"
+  ],
+  "item:250329": [
+   "Élixir de la phalange",
+   "Elixir of the Phalanx"
+  ],
+  "item:277502": [
+   "Parchemin d’imprégnation de précision",
+   "Scroll of Imbue Precision"
+  ],
+  "item:13444": [
+   "Potion de mana majeure",
+   "Major Mana Potion"
+  ],
+  "spell:25898": [
+   "Bénédiction des rois supérieure",
+   "Greater Blessing of Kings"
+  ],
+  "spell:25894": [
+   "Bénédiction de sagesse supérieure",
+   "Greater Blessing of Wisdom"
+  ],
+  "spell:29166": [
+   "Innervation",
+   "Innervate"
+  ],
+  "spell:10497": [
+   "Totem Fontaine de mana",
+   "Mana Spring Totem"
+  ],
+  "spell:1325257": [
+   "Vague de mana",
+   "Mana Tide"
+  ],
+  "spell:1326168": [
+   "Sombre inspiration",
+   "Dark Inspiration"
+  ],
+  "spell:10157": [
+   "Intelligence des arcanes",
+   "Arcane Intellect"
+  ],
+  "spell:27681": [
+   "Prière d'Esprit",
+   "Prayer of Spirit"
+  ],
+  "spell:9885": [
+   "Marque du fauve",
+   "Mark of the Wild"
+  ],
+  "spell:10938": [
+   "Mot de pouvoir : Robustesse",
+   "Power Word: Fortitude"
+  ],
+  "spell:24907": [
+   "Aura de sélénien",
+   "Moonkin Aura"
+  ],
+  "spell:20355": [
+   "Jugement de sagesse",
+   "Judgement of Wisdom"
+  ],
+  "spell:1311680": [
+   "Malédiction des éléments",
+   "Curse of the Elements"
+  ],
+  "item:277500": [
+   "Parchemin d’imprégnation de flamme supérieure",
+   "Scroll of Imbue Greater Flame"
+  ],
+  "item:277501": [
+   "Parchemin d’imprégnation de givre supérieur",
+   "Scroll of Imbue Greater Frost"
+  ],
+  "item:12662": [
+   "Rune démoniaque",
+   "Demonic Rune"
+  ],
+  "item:260814": [
+   "Dynamite futée SUR-T",
+   "SAF-T Clever Dynamite"
+  ],
+  "item:8423": [
+   "Potion de cortex cérébral",
+   "Cerebral Cortex Compound"
+  ],
+  "item:250343": [
+   "Élixir de puissance de la nature",
+   "Elixir of Nature Power"
+  ],
+  "item:250337": [
+   "Élixir de la chouette",
+   "Elixir of the Owl"
+  ],
+  "item:250937": [
+   "Potion d’explosion de sorts majeure",
+   "Major Spellblasting Potion"
+  ],
+  "item:274274": [
+   "Flacon d’agression naturelle",
+   "Flask of Natural Aggression"
+  ],
+  "item:250072": [
+   "Steak de frappe rapide",
+   "Swiftstrike Steak"
+  ],
+  "item:260817": [
+   "Bombe ténébreuse Ev-Lan",
+   "EZ-Thro Dark Bomb"
+  ],
+  "item:12643": [
+   "Caillou dense",
+   "Dense Weightstone"
+  ],
+  "item:12460": [
+   "Puissance de Juju",
+   "Juju Might"
+  ],
+  "item:8412": [
+   "Poudre de scorpok terrestre",
+   "Ground Scorpok Assay"
+  ],
+  "item:10646": [
+   "Charge de sapeur gobelin",
+   "Goblin Sapper Charge"
+  ],
+  "item:12451": [
+   "Pouvoir de Juju",
+   "Juju Power"
+  ],
+  "item:21151": [
+   "Rhum de Rumsey label noir",
+   "Rumsey Rum Black Label"
+  ],
+  "item:12217": [
+   "Chili de souffle de dragon",
+   "Dragonbreath Chili"
+  ],
+  "item:13452": [
+   "Elixir de la Mangouste",
+   "Elixir of the Mongoose"
+  ],
+  "item:9088": [
+   "Don d'Arthas",
+   "Gift of Arthas"
+  ],
+  "item:247755": [
+   "Élixir de Force mineure",
+   "Elixir of Minor Force"
+  ],
+  "item:6373": [
+   "Elixir de Maîtrise du feu",
+   "Elixir of Firepower"
+  ],
+  "item:13442": [
+   "Potion de rage puissante",
+   "Mighty Rage Potion"
+  ],
+  "spell:25782": [
+   "Bénédiction de puissance supérieure",
+   "Greater Blessing of Might"
+  ],
+  "spell:10442": [
+   "Totem de Force de la Terre",
+   "Strength of Earth Totem"
+  ],
+  "spell:10627": [
+   "Totem de Grâce aérienne",
+   "Grace of Air Totem"
+  ],
+  "spell:10610": [
+   "Totem Furie-des-vents",
+   "Windfury Totem"
+  ],
+  "spell:11551": [
+   "Cri de guerre",
+   "Battle Shout"
+  ],
+  "spell:11597": [
+   "Fracasser armure",
+   "Sunder Armor"
+  ],
+  "spell:11374": [
+   "Don d'Arthas",
+   "Gift of Arthas"
+  ],
+  "spell:440667": [
+   "Justification",
+   "Vindication"
+  ],
+  "item:13510": [
+   "Flacon des Titans",
+   "Flask of the Titans"
+  ],
+  "item:250068": [
+   "Ragoût de tortue savoureux",
+   "Savory Turtle Stew"
+  ],
+  "item:9421": [
+   "Pierre de soins majeure",
+   "Major Healthstone"
+  ],
+  "item:8411": [
+   "Cocktail de jus de poumon",
+   "Lung Juice Cocktail"
+  ],
+  "item:13455": [
+   "Potion de Bouclier de pierre supérieure",
+   "Greater Stoneshield Potion"
+  ],
+  "spell:9910": [
+   "Epines",
+   "Thorns"
+  ],
+  "spell:10293": [
+   "Aura de dévotion",
+   "Devotion Aura"
+  ],
+  "spell:10301": [
+   "Aura de vindicte",
+   "Retribution Aura"
+  ],
+  "spell:7242": [
+   "Protection contre l'Ombre",
+   "Shadow Protection"
+  ],
+  "spell:20346": [
+   "Jugement de lumière",
+   "Judgement of Light"
+  ],
+  "spell:11198": [
+   "Exposer l'armure",
+   "Expose Armor"
+  ],
+  "item:18588": [
+   "Dynamite Ev-Lan II",
+   "Ez-Thro Dynamite II"
+  ],
+  "item:20745": [
+   "Huile de mana mineure",
+   "Minor Mana Oil"
+  ],
+  "item:9206": [
+   "Elixir des géants",
+   "Elixir of Giants"
+  ],
+  "item:250943": [
+   "Potion de frénésie majeure",
+   "Major Frenzy Potion"
+  ],
+  "spell:24932": [
+   "Chef de la meute",
+   "Leader of the Pack"
+  ],
+  "spell:11717": [
+   "Malédiction de témérité",
+   "Curse of Recklessness"
+  ],
+  "spell:9907": [
+   "Lucioles",
+   "Faerie Fire"
+  ],
+  "spell:24977": [
+   "Essaim d'insectes",
+   "Insect Swarm"
+  ],
+  "item:12404": [
+   "Pierre à aiguiser dense",
+   "Dense Sharpening Stone"
+  ],
+  "item:250066": [
+   "Pamplona d’envergure",
+   "Soaring Pamplona"
+  ],
+  "item:13935": [
+   "Pain de saumon",
+   "Baked Salmon"
+  ],
+  "item:20749": [
+   "Huile de sorcier brillante",
+   "Brilliant Wizard Oil"
+  ],
+  "item:21546": [
+   "Elixir de maîtrise du feu supérieure",
+   "Elixir of Greater Firepower"
+  ],
+  "item:250335": [
+   "Élixir de robustesse supérieure",
+   "Elixir of Greater Fortitude"
+  ],
+  "item:13445": [
+   "Elixir de défense excellente",
+   "Elixir of Superior Defense"
+  ],
+  "item:250350": [
+   "Élixir de férocité",
+   "Elixir of Ferocity"
+  ],
+  "spell:20303": [
+   "Jugement du Croisé",
+   "Judgement of the Crusader"
+  ],
+  "spell:11556": [
+   "Cri démoralisant",
+   "Demoralizing Shout"
+  ],
+  "item:284868": [
+   "Sainte grenade d’Alterac",
+   "Holy Hand Grenade of Alterac"
+  ],
+  "item:3824": [
+   "Huile des ténèbres",
+   "Shadow Oil"
+  ],
+  "item:8410": [
+   "R.O.I.D.S.",
+   "R.O.I.D.S."
+  ],
+  "item:18269": [
+   "Grog vert gordok",
+   "Gordok Green Grog"
+  ],
+  "item:3829": [
+   "Huile glaciale",
+   "Frost Oil"
+  ],
+  "item:249869": [
+   "Thé du soleil",
+   "Sunny Tea"
+  ],
+  "item:20748": [
+   "Huile de mana brillante",
+   "Brilliant Mana Oil"
+  ],
+  "item:250351": [
+   "Élixir du grizzly",
+   "Elixir of the Grizzly"
+  ],
+  "item:250328": [
+   "Élixir de ruse",
+   "Elixir of Cunning"
+  ],
+  "item:250338": [
+   "Élixir des sages",
+   "Elixir of Sages"
+  ],
+  "item:250333": [
+   "Élixir des clercs supérieur",
+   "Greater Cleric's Elixir"
+  ],
+  "spell:25890": [
+   "Bénédiction de lumière supérieure",
+   "Greater Blessing of Light"
+  ],
+  "item:13511": [
+   "Flacon de sagesse distillée",
+   "Flask of Distilled Wisdom"
+  ],
+  "item:249870": [
+   "Thé des sages",
+   "Sage's Tea"
+  ],
+  "item:20747": [
+   "Huile de mana inférieure",
+   "Lesser Mana Oil"
+  ],
+  "item:9264": [
+   "Elixir de Puissance de l'ombre",
+   "Elixir of Shadow Power"
+  ],
+  "item:7676": [
+   "Thé de chardon",
+   "Thistle Tea"
+  ],
+  "item:8928": [
+   "Poison instantané VI",
+   "Instant Poison VI"
+  ],
+  "item:8985": [
+   "Poison mortel IV",
+   "Deadly Poison IV"
+  ],
+  "item:250067": [
+   "Hachis de chauve-souris",
+   "Bat Hachee"
+  ],
+  "spell:14325": [
+   "Marque du chasseur",
+   "Hunter's Mark"
+  ],
+  "item:10309": [
+   "Parchemin d'Agilité IV",
+   "Scroll of Agility IV"
+  ],
+  "item:13603": [
+   "Pierre de sort majeure",
+   "Major Spellstone"
+  ],
+  "spell:11708": [
+   "Malédiction de faiblesse",
+   "Curse of Weakness"
+  ],
+  "item:13701": [
+   "Pierre de feu majeure",
+   "Major Firestone"
+  ],
+  "item:20452": [
+   "Boulettes fumées du désert",
+   "Smoked Desert Dumplings"
+  ],
+  "item:5206": [
+   "Racines d'agression",
+   "Bogling Root"
+  ],
+  "item:3241": [
+   "Caillou lourd",
+   "Heavy Weightstone"
+  ],
+  "item:17048": [
+   "Rhum de Rumsey",
+   "Rumsey Rum"
+  ]
+ }
+}

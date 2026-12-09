@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.09",
-  "notes": "Lancement Beta Farsight",
+  "version": "2026.12.09-2",
+  "notes": "Smooth following camera",
   "depot": "https://raw.githubusercontent.com/Aizawow/Farsight/main/"
 }

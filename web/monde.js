@@ -96,6 +96,7 @@ function majFocus() {
 // garder : un zoom (molette, boutons, saisie) garde le suivi du personnage ; un glisser l'arrête
 function utilisateurBouge(garder) {
   if (garder && suiviPerso) { MONDE.vol = null; return; }
+  MONDE.glisse = null;
   if (suivre) { suivre = false; localStorage.setItem("fr_suivre", "0"); $("suivre").classList.remove("actif"); }
   cibleArmee = false;
   if (suiviPerso) poserSuivi(false);
@@ -116,7 +117,52 @@ function posPerso() {
   const x = frais() ? l.x : S.snapshot?.x, y = frais() ? l.y : S.snapshot?.y;
   return pz && x != null && y != null ? { pz, x, y } : null;
 }
-// anime : vol vers le personnage (clic) ; sinon la caméra s'y pose tout de suite (suivi, à chaque relevé)
+// Suivi fluide : les positions arrivent par à-coups (un relevé toutes les ~0,4 s). Entre deux relevés, la caméra
+// et le point du joueur glissent en ligne droite à vitesse constante, sur la durée qui sépare les relevés : le
+// mouvement reste continu, avec un relevé de retard. Un grand saut (téléport, autre zone) est posé d'un coup.
+const GLISSE = { t: 0, ecart: 400 };
+function dureeGlisse(nouveau) {
+  const now = performance.now();
+  if (nouveau) { if (GLISSE.t) GLISSE.ecart = borne(now - GLISSE.t, 120, 1000); GLISSE.t = now; }
+  return GLISSE.ecart;
+}
+function glisserCamera(wx, wy) {
+  const C = MONDE.cam, g = MONDE.glisse;
+  if (g && g.ax === wx && g.ay === wy) return;                     // même relevé : le glissement en cours continue
+  if (!g && C.cx === wx && C.cy === wy) return;
+  const duree = dureeGlisse(true), v = vueMonde();
+  if (!Number.isFinite(C.cx) || Math.hypot(wx - C.cx, wy - C.cy) > Math.max(v.w, v.h) * 0.25) {
+    MONDE.glisse = null; C.cx = wx; C.cy = wy; return;
+  }
+  const moi = (MONDE.glisse = { dx: C.cx, dy: C.cy, ax: wx, ay: wy, t0: performance.now(), duree });
+  const pas = (t) => {
+    if (MONDE.glisse !== moi) return;
+    const k = Math.min(1, Math.max(0, (t - moi.t0) / moi.duree));
+    C.cx = moi.dx + (moi.ax - moi.dx) * k; C.cy = moi.dy + (moi.ay - moi.dy) * k;
+    appliquerCamera();
+    if (k < 1) requestAnimationFrame(pas); else MONDE.glisse = null;
+  };
+  requestAnimationFrame(pas);
+}
+// le point du joueur : même glissement (appelé par poserCouche quand le point a bougé)
+function glisserPoint(pt, x1, y1) {
+  const x0 = +pt.getAttribute("cx"), y0 = +pt.getAttribute("cy");
+  const moi = (pt._glisse = {});
+  if (x0 === x1 && y0 === y1) return;
+  if (!Number.isFinite(x0) || !Number.isFinite(y0) || Math.hypot(x1 - x0, y1 - y0) > 80) {
+    pt.setAttribute("cx", x1); pt.setAttribute("cy", y1); return;
+  }
+  const t0 = performance.now(), duree = GLISSE.ecart;
+  const pas = (t) => {
+    if (pt._glisse !== moi) return;
+    const k = Math.min(1, Math.max(0, (t - t0) / duree));
+    pt.setAttribute("cx", (x0 + (x1 - x0) * k).toFixed(2)); pt.setAttribute("cy", (y0 + (y1 - y0) * k).toFixed(2));
+    if (k < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
+// anime : vol vers le personnage (clic) ; sinon la caméra glisse jusqu'à lui (suivi, à chaque relevé)
 function centrerPerso(anime) {
   const p = posPerso();
   if (!p) return false;
@@ -126,7 +172,7 @@ function centrerPerso(anime) {
     const wx = r.x + p.x / 100 * r.w, wy = r.y + p.y / 100 * r.h, C = MONDE.cam;
     MONDE.dernierJoueur = p.pz;
     if (anime) volerVers(wx, wy, Math.max(C.ppu || 0, ppuZone(p.pz) * 1.15));
-    else if (!MONDE.vol) { C.cx = wx; C.cy = wy; }
+    else if (!MONDE.vol) glisserCamera(wx, wy);
     return true;
   }
   if (VUE.m !== p.pz) { VUE.m = p.pz; VUE.z = Math.max(VUE.z || 1, 2); }
@@ -324,12 +370,31 @@ function poserCouche(svg) {
   const pt = couche.querySelector(".joueur-pt");
   // (la liste d'un amas ouvert ou refermé compte : poserCouche.ecart est l'amas ouvert dans la couche posée)
   if (cle === poserCouche.der && (ECART.cle || null) === (poserCouche.ecart || null) && couche.firstChild && !!pt === !!joueur) {
-    if (pt && joueur) for (const a of ["cx", "cy", "r"]) pt.setAttribute(a, joueur.match(new RegExp(` ${a}="([^"]*)"`))?.[1] ?? pt.getAttribute(a));
+    if (pt && joueur) {
+      const lit = (a) => joueur.match(new RegExp(` ${a}="([^"]*)"`))?.[1];
+      if (lit("r") != null) pt.setAttribute("r", lit("r"));
+      const x1 = +lit("cx"), y1 = +lit("cy");
+      if (Number.isFinite(x1) && Number.isFinite(y1)) {
+        // sans suivi, c'est le point qui mesure l'écart entre deux relevés (en suivi, glisserCamera l'a déjà fait)
+        if (!suiviPerso && (x1 !== pt._x || y1 !== pt._y)) dureeGlisse(true);
+        pt._x = x1; pt._y = y1;
+        glisserPoint(pt, x1, y1);
+      }
+    }
     return false;
   }
   poserCouche.der = cle;
   poserCouche.ecart = ECART.cle;
+  // couche refaite (un marqueur a changé) : le point repart d'où il était, sans sauter
+  const avant = pt && pt.parentNode ? [+pt.getAttribute("cx"), +pt.getAttribute("cy"), pt.parentNode.getAttribute("data-zg")] : null;
   couche.innerHTML = svg;
+  const neuf = couche.querySelector(".joueur-pt");
+  if (neuf && avant && neuf.parentNode?.getAttribute("data-zg") === avant[2]) {
+    const x1 = +neuf.getAttribute("cx"), y1 = +neuf.getAttribute("cy");
+    neuf._x = x1; neuf._y = y1;
+    neuf.setAttribute("cx", avant[0]); neuf.setAttribute("cy", avant[1]);
+    glisserPoint(neuf, x1, y1);
+  }
   return true;
 }
 

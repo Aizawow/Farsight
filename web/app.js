@@ -227,20 +227,39 @@ function suiteDe(id, c) {
   return r;
 }
 
+// versions d'une même quête selon le niveau (même nom, exclusives entre elles : « Conflit sur les îles des
+// Sombrelances » niveaux 39, 49, 59, 60) : une seule est montrée, celle de ton niveau (la plus haute que tu peux
+// prendre ; sans personnage ou sous le niveau de toutes, la plus basse). Celle de ton journal passe avant.
+function jumelles(e) { return (e.excl || []).filter((q) => D.quetes[q] && D.quetes[q].n === e.n); }
+function versionEnTrop(id, e, c, jum) {
+  if (!jum.length) return false;
+  if (jum.some((q) => c.journal.has(q))) return true;
+  const cands = [id, ...jum].filter((q) => applicable(D.quetes[q], c));
+  const req = (q) => D.quetes[q].req || 0;
+  const atteintes = c.pl ? cands.filter((q) => req(q) <= c.pl) : [];
+  const garde = atteintes.length ? atteintes.reduce((a, b) => (req(b) > req(a) ? b : a))
+    : cands.reduce((a, b) => (req(b) < req(a) ? b : a));
+  return garde !== id;
+}
+
 // null = caché par les options ; sinon { coul, statut: ok | journal | bloque | fait, raison, metier }
 function etatQuete(id, e, c) {
   if (!applicable(e, c)) return null;
   const sk = e.skill || (e.skills && e.skills[0]);
   const metier = sk ? sk[0] : null;
   const coul = couleur(e.lv || e.req || c.pl, c.pl);
+  const jum = jumelles(e);
   if (c.s) {
     const fermee = (e.excl && e.excl.some((q) => c.faites.has(q))) || (e.suite && c.faites.has(e.suite));
+    // une autre version de la même quête est déjà faite : c'est elle qui est montrée comme faite
+    if (!c.faites.has(id) && jum.some((q) => c.faites.has(q))) return null;
     if ((!e.rep && c.faites.has(id)) || fermee) {
       if (c.modeFait === "cacher") return null;
       return c.modeFait === "pareil" ? { coul, statut: "ok", metier, fait: true } : { coul, statut: "fait", metier, fait: true };
     }
     if (c.journal.has(id)) return { coul, statut: "journal", metier };
   }
+  if (versionEnTrop(id, e, c, jum)) return null;
   // « Quêtes grises » ne touche que les quêtes à prendre : les déjà faites et celles du journal restent
   if (coul === "gris" && !coche("voirGrises")) return null;
   // « Quêtes à prendre » décoché : seules les quêtes déjà faites restent (si elles sont cochées)

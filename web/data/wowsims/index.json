@@ -9,10 +9,10 @@
    "role": "dps",
    "fichier": "mage_arcane.siml",
    "essai": {
-    "dps": 833.9,
+    "dps": 831.2,
     "hps": 14.8,
     "dtps": 0,
-    "threat": 734.1,
+    "threat": 729.7,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -168,10 +168,10 @@
    "role": "dps",
    "fichier": "mage_feu.siml",
    "essai": {
-    "dps": 950.4,
-    "hps": 13.8,
+    "dps": 947.3,
+    "hps": 13.6,
     "dtps": 0,
-    "threat": 949.0,
+    "threat": 947.2,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -327,10 +327,10 @@
    "role": "dps",
    "fichier": "mage_givrefeu.siml",
    "essai": {
-    "dps": 896.5,
+    "dps": 897.8,
     "hps": 12.5,
     "dtps": 0,
-    "threat": 922.5,
+    "threat": 924.0,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -486,10 +486,10 @@
    "role": "dps",
    "fichier": "mage_givre.siml",
    "essai": {
-    "dps": 884.7,
-    "hps": 12.2,
+    "dps": 883.3,
+    "hps": 12.1,
     "dtps": 0,
-    "threat": 903.9,
+    "threat": 902.7,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -645,10 +645,10 @@
    "role": "dps",
    "fichier": "druide_equilibre.siml",
    "essai": {
-    "dps": 883.2,
+    "dps": 884.7,
     "hps": 0,
     "dtps": 6.6,
-    "threat": 883.4,
+    "threat": 884.9,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -801,10 +801,10 @@
    "role": "dps",
    "fichier": "druide_chat.siml",
    "essai": {
-    "dps": 1002.9,
+    "dps": 1003.8,
     "hps": 0,
-    "dtps": 9.9,
-    "threat": 743.4,
+    "dtps": 10.3,
+    "threat": 744.2,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -1049,10 +1049,10 @@
    "role": "tank",
    "fichier": "druide_ours.siml",
    "essai": {
-    "dps": 573.8,
-    "hps": 87.8,
-    "dtps": 397.1,
-    "threat": 1847.1,
+    "dps": 574.1,
+    "hps": 88.3,
+    "dtps": 396.0,
+    "threat": 1847.4,
     "tmi": 0.6
    },
    "spec": "ClassDruid",
@@ -1320,10 +1320,10 @@
    "role": "dps",
    "fichier": "chasseur_bm.siml",
    "essai": {
-    "dps": 946.5,
+    "dps": 947.6,
     "hps": 0,
-    "dtps": 9.5,
-    "threat": 650.4,
+    "dtps": 9.7,
+    "threat": 651.0,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -1556,10 +1556,10 @@
    "role": "dps",
    "fichier": "chasseur_pre.siml",
    "essai": {
-    "dps": 968.0,
+    "dps": 971.2,
     "hps": 0,
     "dtps": 9.7,
-    "threat": 856.3,
+    "threat": 859.1,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -1794,8 +1794,8 @@
    "essai": {
     "dps": 811.8,
     "hps": 0,
-    "dtps": 10.7,
-    "threat": 834.6,
+    "dtps": 10.9,
+    "threat": 834.7,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -2028,10 +2028,10 @@
    "role": "dps",
    "fichier": "chasseur_survie_tissage.siml",
    "essai": {
-    "dps": 1063.3,
+    "dps": 1063.0,
     "hps": 15.3,
-    "dtps": 13.2,
-    "threat": 1092.7,
+    "dtps": 13.4,
+    "threat": 1092.6,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -2264,10 +2264,10 @@
    "role": "dps",
    "fichier": "chasseur_survie_melee.siml",
    "essai": {
-    "dps": 991.1,
-    "hps": 44.2,
+    "dps": 995.4,
+    "hps": 44.1,
     "dtps": 12.6,
-    "threat": 796.9,
+    "threat": 799.8,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -2501,9 +2501,9 @@
    "fichier": "paladin_sacre.siml",
    "essai": {
     "dps": 0,
-    "hps": 324.0,
+    "hps": 323.4,
     "dtps": 0,
-    "threat": 95.0,
+    "threat": 94.9,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -2581,11 +2581,11 @@
    "role": "tank",
    "fichier": "paladin_prot.siml",
    "essai": {
-    "dps": 528.7,
+    "dps": 528.5,
     "hps": 25.2,
-    "dtps": 775.0,
-    "threat": 1784.4,
-    "tmi": 33.9
+    "dtps": 775.1,
+    "threat": 1781.3,
+    "tmi": 33.6
    },
    "spec": "ClassPaladin",
    "options": [
@@ -2854,10 +2854,10 @@
    "role": "dps",
    "fichier": "paladin_vindicte.siml",
    "essai": {
-    "dps": 966.9,
-    "hps": 26.9,
-    "dtps": 7.6,
-    "threat": 792.9,
+    "dps": 967.9,
+    "hps": 26.8,
+    "dtps": 7.7,
+    "threat": 793.6,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -3118,10 +3118,10 @@
    "role": "dps",
    "fichier": "paladin_vindicte_horion.siml",
    "essai": {
-    "dps": 940.1,
-    "hps": 24.6,
-    "dtps": 8.3,
-    "threat": 773.1,
+    "dps": 936.0,
+    "hps": 24.5,
+    "dtps": 8.0,
+    "threat": 769.6,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -3390,9 +3390,9 @@
    "fichier": "pretre_disc.siml",
    "essai": {
     "dps": 0,
-    "hps": 233.4,
+    "hps": 233.2,
     "dtps": 0,
-    "threat": 127.2,
+    "threat": 127.5,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -3526,9 +3526,9 @@
    "fichier": "pretre_sacre.siml",
    "essai": {
     "dps": 0,
-    "hps": 714.8,
-    "dtps": 8.7,
-    "threat": 370.5,
+    "hps": 714.3,
+    "dtps": 8.9,
+    "threat": 370.3,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -3662,9 +3662,9 @@
    "fichier": "druide_resto.siml",
    "essai": {
     "dps": 0,
-    "hps": 614.8,
-    "dtps": 9.8,
-    "threat": 315.1,
+    "hps": 614.6,
+    "dtps": 9.7,
+    "threat": 315.2,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -3749,9 +3749,9 @@
    "fichier": "chaman_resto.siml",
    "essai": {
     "dps": 0,
-    "hps": 730.1,
-    "dtps": 8.9,
-    "threat": 327.1,
+    "hps": 731.1,
+    "dtps": 8.7,
+    "threat": 327.5,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -3878,9 +3878,9 @@
    "fichier": "chaman_resto_r1.siml",
    "essai": {
     "dps": 0,
-    "hps": 714.4,
-    "dtps": 8.6,
-    "threat": 320.3,
+    "hps": 711.3,
+    "dtps": 8.7,
+    "threat": 318.8,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4006,10 +4006,10 @@
    "role": "dps",
    "fichier": "pretre_ombre.siml",
    "essai": {
-    "dps": 905.8,
-    "hps": 103.2,
-    "dtps": 5.9,
-    "threat": 668.6,
+    "dps": 905.3,
+    "hps": 104.4,
+    "dtps": 5.7,
+    "threat": 668.2,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -4174,10 +4174,10 @@
    "role": "dps",
    "fichier": "voleur.siml",
    "essai": {
-    "dps": 996.6,
+    "dps": 1001.3,
     "hps": 0,
     "dtps": 0,
-    "threat": 707.6,
+    "threat": 710.9,
     "tmi": 0
    },
    "spec": "ClassRogue",
@@ -4361,10 +4361,10 @@
    "role": "dps",
    "fichier": "voleur_attaque.siml",
    "essai": {
-    "dps": 830.2,
+    "dps": 828.7,
     "hps": 0,
     "dtps": 0,
-    "threat": 589.5,
+    "threat": 588.4,
     "tmi": 0
    },
    "spec": "ClassRogue",
@@ -4548,10 +4548,10 @@
    "role": "dps",
    "fichier": "chaman_elem.siml",
    "essai": {
-    "dps": 879.7,
+    "dps": 877.2,
     "hps": 0,
     "dtps": 4.6,
-    "threat": 794.4,
+    "threat": 791.8,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4704,10 +4704,10 @@
    "role": "dps",
    "fichier": "chaman_amelio.siml",
    "essai": {
-    "dps": 1056.4,
+    "dps": 1052.0,
     "hps": 0,
-    "dtps": 8.3,
-    "threat": 770.1,
+    "dtps": 8.4,
+    "threat": 767.0,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4991,7 +4991,7 @@
     "dps": 977.1,
     "hps": 77.5,
     "dtps": 10.1,
-    "threat": 796.9,
+    "threat": 797.0,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5207,10 +5207,10 @@
    "role": "dps",
    "fichier": "demo_demono_feu.siml",
    "essai": {
-    "dps": 956.7,
+    "dps": 957.2,
     "hps": 0.6,
     "dtps": 9.1,
-    "threat": 748.6,
+    "threat": 749.1,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5426,10 +5426,10 @@
    "role": "dps",
    "fichier": "demo_demono_ombre.siml",
    "essai": {
-    "dps": 955.1,
+    "dps": 954.0,
     "hps": 0,
     "dtps": 11.5,
-    "threat": 787.7,
+    "threat": 786.6,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5645,10 +5645,10 @@
    "role": "dps",
    "fichier": "demo_destru.siml",
    "essai": {
-    "dps": 906.5,
+    "dps": 906.2,
     "hps": 0,
     "dtps": 10.7,
-    "threat": 721.2,
+    "threat": 721.0,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5864,10 +5864,10 @@
    "role": "dps",
    "fichier": "demo_sm_ruine.siml",
    "essai": {
-    "dps": 819.7,
-    "hps": 36.0,
+    "dps": 819.9,
+    "hps": 36.1,
     "dtps": 8.9,
-    "threat": 662.0,
+    "threat": 662.1,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -6083,10 +6083,10 @@
    "role": "dps",
    "fichier": "guerrier_armes.siml",
    "essai": {
-    "dps": 917.3,
+    "dps": 914.8,
     "hps": 0,
-    "dtps": 2.8,
-    "threat": 735.3,
+    "dtps": 2.7,
+    "threat": 732.7,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6256,10 +6256,10 @@
    "role": "dps",
    "fichier": "guerrier_fureur.siml",
    "essai": {
-    "dps": 973.2,
+    "dps": 973.7,
     "hps": 0,
     "dtps": 3.1,
-    "threat": 822.3,
+    "threat": 822.7,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6436,10 +6436,10 @@
    "role": "dps",
    "fichier": "guerrier_fureur_2m.siml",
    "essai": {
-    "dps": 967.3,
-    "hps": 12.3,
+    "dps": 970.2,
+    "hps": 12.2,
     "dtps": 3.1,
-    "threat": 803.7,
+    "threat": 806.4,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6609,11 +6609,11 @@
    "role": "tank",
    "fichier": "guerrier_prot.siml",
    "essai": {
-    "dps": 561.2,
-    "hps": 1.1,
-    "dtps": 345.1,
-    "threat": 1833.2,
-    "tmi": 2.1
+    "dps": 559.5,
+    "hps": 1.2,
+    "dtps": 340.1,
+    "threat": 1829.9,
+    "tmi": 2.0
    },
    "spec": "ClassWarrior",
    "options": [

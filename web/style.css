@@ -1159,3 +1159,6 @@ body.vue-fond .fiche-q { display: none; }
 .rare-trajet.elite { stroke: #f2c14e; }
 .rare-pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #d9dde6; vertical-align: middle; }
 .rare-pastille.elite { background: #f2c14e; }
+
+/* recherche dans le journal de quêtes, sous le titre du bloc (même style que les autres champs de recherche) */
+.cherche-jq { margin: 2px 0 6px; }

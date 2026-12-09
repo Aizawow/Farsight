@@ -42,16 +42,45 @@ function objectifsJeu(x) {
     t = t.replace(/\s+slain$/i, "");
     const bas = t.toLowerCase();
     const o = x.ob.find((o) => o.n && bas.startsWith(o.n.toLowerCase())) || (x.ob.length === (x.q.o || []).length ? x.ob[i] : null);
-    const nom = (o && LANGUE === "fr" ? nomObjectifFr(o) : "") || t || (o ? nomObjectifFr(o) : "");
+    // plante ou minerai sans zone (objectifs.json _recolte) : son nom français quand même
+    const rec = !o && LANGUE === "fr" ? (D.obj?._recolte?.[x.q.id] || []).find(([, n]) => bas.startsWith(n.toLowerCase())) : null;
+    const nom = (o && LANGUE === "fr" ? nomObjectifFr(o) : "") || (rec && NOMS_FR.item?.[rec[0]]) || t || (o ? nomObjectifFr(o) : "");
     return { prog, nom, fait: !!j.f, tuer: tuer || o?.t === "tuer", o };
   }).filter(Boolean);
 }
 
+// recherche dans le journal : nom de la quête ou d'un de ses objectifs (monstre, objet), en français et en anglais,
+// sans tenir compte des accents ni des majuscules
+const sansAccent = (s) => (s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function trouveDansJournal(x, cherche) {
+  const textes = [x.e?.n, x.e?.nEn, x.q.t];
+  for (const o of objectifsJeu(x)) textes.push(o.nom, o.o?.n);
+  for (const j of x.q.o || []) textes.push(j?.t);
+  textes.push(QUETES_FR[x.q.id]?.[0]);                      // nom français, quelle que soit la langue de la page
+  for (const [id, n] of D.obj?._recolte?.[x.q.id] || []) textes.push(n, NOMS_FR.item?.[id]);
+  for (const o of x.ob || []) {
+    textes.push(o.n, ...(o.src || []));
+    if (o.id) textes.push(o.g === "item" ? NOMS_FR.item?.[o.id] : PNJ_FR[`${o.g === "obj" ? "obj" : "npc"}:${o.id}`]);
+    (o.si || []).forEach((k) => textes.push(PNJ_FR[k]));
+  }
+  return textes.some((t) => t && sansAccent(t).includes(cherche));
+}
+
 // la liste « Journal de quêtes » (remplace l'ancienne liste « Quêtes en cours »)
 function dessinerEnCours() {
-  const l = enCoursListe(), caches = objCaches(), c = contexte();
-  $("nbEnCours").textContent = l.length ? `(${l.length})` : "";
-  const html = !l.length ? `<div class="vide">${snap() ? L("Aucune quête dans ton journal.", "No quest in your log.") : L("Choisis un personnage pour voir son journal.", "Pick a character to see their quest log.")}</div>`
+  const champ = $("chercheJournal");
+  if (champ && !champ.oninput) champ.oninput = () => dessinerEnCours();
+  if (champ) {
+    champ.placeholder = L("Quête ou objet", "Quest or item");
+    champ.title = L("Chercher une quête du journal par son nom ou celui d'un de ses objectifs (monstre, objet)",
+      "Search your quest log by quest name or by one of its objectives (monster, item)");
+  }
+  const cherche = sansAccent(champ?.value.trim());
+  const tout = enCoursListe(), caches = objCaches(), c = contexte();
+  const l = cherche ? tout.filter((x) => trouveDansJournal(x, cherche)) : tout;
+  $("nbEnCours").textContent = !tout.length ? "" : cherche ? `(${l.length}/${tout.length})` : `(${tout.length})`;
+  const html = cherche && tout.length && !l.length ? `<div class="vide">${L("Aucune quête du journal ne correspond.", "No quest in your log matches.")}</div>`
+    : !l.length ? `<div class="vide">${snap() ? L("Aucune quête dans ton journal.", "No quest in your log.") : L("Choisis un personnage pour voir son journal.", "Pick a character to see their quest log.")}</div>`
     : `<div class="enc-tout petit">${L("Zones sur la carte :", "Areas on the map:")} <a href="#" data-tout="1">${L("toutes", "all")}</a> · <a href="#" data-tout="0">${L("aucune", "none")}</a></div>`
     + l.map((x) => {
       const fin = finie(x.q);

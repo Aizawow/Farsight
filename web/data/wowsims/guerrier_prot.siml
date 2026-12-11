@@ -35,7 +35,7 @@ gear:
   trinket1   adaptive_combat_assistant
   trinket2   royal_seal_of_eldrethalas
   main_hand  ironfoe + weapon_crusader
-  off_hand   the_immovable_object + shield_excellent_stamina
+  off_hand   the_immovable_object + shield_greater_stamina
   ranged     satyrs_bow
 
 consumables:
@@ -85,6 +85,8 @@ encounter:
       swing_speed=2,
       parry_haste,
       can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
 
 sim: iterations 3000
 

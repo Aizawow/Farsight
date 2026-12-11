@@ -18,7 +18,7 @@ gear:
   back       arcanoweave_cloak
   chest      robe_of_the_archmage + mystic_rugged_armor_kit
   wrist      sorcerers_bindings_ilvl65 + bracer_greater_spellpower
-  hands      sorcerers_gauntlets + gloves_frost_power
+  hands      sorcerers_gauntlets + gloves_minor_haste
   waist      belt_of_the_archmage
   legs       sorcerers_leggings_ilvl66 + arcanum_of_focus
   feet       sorcerers_sandals + mystic_rugged_armor_kit
@@ -65,13 +65,15 @@ encounter:
       swing_speed=2,
       parry_haste,
       can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
 
 sim: iterations 3000
 
 prepull:
   ((spell(frostbolt).cast_time + spell(frostbolt).travel_time + spell(ice_barrier).gcd_hasted_duration) * -1) cast item.headmasters_charge
   ((spell(frostbolt).cast_time + spell(frostbolt).travel_time + spell(ice_barrier).gcd_hasted_duration) * -1) cast ice_barrier
-  ((spell(frostbolt).cast_time + spell(frostbolt).travel_time) * -1) cast frostbolt
+  ((spell(frostbolt).cast_time + spell(frostbolt).travel_time) * -1 + 0.05s) cast frostbolt
   (aura(blink).duration * -1) cast blink
 
 priority:

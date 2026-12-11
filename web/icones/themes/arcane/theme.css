@@ -63,8 +63,8 @@ html[data-design="arcane"] {
   --d-esp: .08em;
   --d-esp-onglet: .06em;
   --d-poids: 700;
-  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='#d9caff'/%3E%3C/svg%3E");
-  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='#d9caff'/%3E%3C/svg%3E");
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='%23d9caff'/%3E%3C/svg%3E");
+  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='%23d9caff'/%3E%3C/svg%3E");
   --d-orn-t: 10px;
   --d-orn-p: 9px;
   --d-rayon: 2px;
@@ -118,7 +118,7 @@ html[data-design="arcane"] {
   --d-carte-t: #f4f0ff;
   --d-carte-l: #d2cbea;
   --d-titre-texte: #f4f0ff;
-  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='#211d38' stroke='#c8b6ff' stroke-width='1.1'/%3E%3Ccircle cx='9' cy='9' r='5.4' fill='none' stroke='#6a50c4' stroke-width='.7' stroke-dasharray='1 1.6'/%3E%3Cpath d='M5.7 9.3 8 11.5 12.4 6.7' fill='none' stroke='#e2d6ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='%23211d38' stroke='%23c8b6ff' stroke-width='1.1'/%3E%3Ccircle cx='9' cy='9' r='5.4' fill='none' stroke='%236a50c4' stroke-width='.7' stroke-dasharray='1 1.6'/%3E%3Cpath d='M5.7 9.3 8 11.5 12.4 6.7' fill='none' stroke='%23e2d6ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --d-lien-jointure: round;
   --d-lien-dessous-aff: inline;
   --d-lien-dessous: #3d3768;

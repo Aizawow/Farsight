@@ -118,7 +118,7 @@ html[data-design="sylve"] {
   --d-carte-t: #f3eedf;
   --d-carte-l: #d6cfba;
   --d-titre-texte: #f3eedf;
-  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.3C14.5 3 16.4 8.4 14.6 14.2 9 16.4 3.4 14.6 2.4 9 2.4 5 5.4 2.4 9 1.3z' fill='#3f6a2a' stroke='#a9d98f' stroke-width='1'/%3E%3Cpath d='M5.8 9.4 8.1 11.6 12.3 6.8' fill='none' stroke='#eaf7dc' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.3C14.5 3 16.4 8.4 14.6 14.2 9 16.4 3.4 14.6 2.4 9 2.4 5 5.4 2.4 9 1.3z' fill='%233f6a2a' stroke='%23a9d98f' stroke-width='1'/%3E%3Cpath d='M5.8 9.4 8.1 11.6 12.3 6.8' fill='none' stroke='%23eaf7dc' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --d-lien-jointure: round;
   --d-lien-dessous-aff: inline;
   --d-lien-dessous: #3a2c1c;

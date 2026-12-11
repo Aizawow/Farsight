@@ -1,1 +1,1 @@
-wowsims/forever master 2026-12-09 (2ba0dc8, correctifs du 8 decembre) + PR #1462 (druide Restauration) + PR #1323 (chaman Restauration), compile localement
+﻿wowsims/forever master 2026-12-11 16:54 (0c397ca : objets des raids, jour/nuit, eau, saison, terrain) + PR #1462 (druide Restauration) + PR #1323 (chaman Restauration) + taux mesurés sur Warcraft Logs (Hexcalibur, Wyr'raendor, Yjn'raathma, Soulrip Staff : sim\common\forever\items_farsight_observed.go), compilé localement ; farsight_effets.exe : objets dont wowsims ne simule pas l'effet

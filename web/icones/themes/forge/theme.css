@@ -118,7 +118,7 @@ html[data-design="forge"] {
   --d-carte-t: #f3f1eb;
   --d-carte-l: #d3d0c9;
   --d-titre-texte: #f1efe9;
-  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='#232427' stroke='#b4b7bc' stroke-width='1.2'/%3E%3Cpath d='M5 9.2 7.8 12 13 6.3' fill='none' stroke='#a8d6a0' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%23232427' stroke='%23b4b7bc' stroke-width='1.2'/%3E%3Cpath d='M5 9.2 7.8 12 13 6.3' fill='none' stroke='%23a8d6a0' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
   --d-lien-jointure: miter;
   --d-lien-dessous-aff: inline;
   --d-lien-dessous: #6f7277;

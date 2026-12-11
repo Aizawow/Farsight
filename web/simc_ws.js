@@ -82,6 +82,44 @@ const WS_SPECS = {
   "WARRIOR:2": { st: [2, 39, 0, 1, 14, 17, 19, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28], ps: [0], ref: 0, ratios: { threat: 0.6, tmi: 1.15 }, refTank: 2 },
 };
 // race du jeu (raceId) → race en SIML
+// combat : boss des raids de Forever (type de créature d'après Wowhead, terrain de la zone d'après wowsims), moment de
+// la journée, saison, eau. wowsims compte avec eux les objets « contre les bêtes », « doublé la nuit », « en zone
+// enneigée »… (encounter : mob_type des cibles, area_types, zone_id, time_of_day, season, in_water)
+const WS_TYPES = { beast: ["Bête", "Beast"], dragonkin: ["Draconien", "Dragonkin"], demon: ["Démon", "Demon"],
+  elemental: ["Élémentaire", "Elemental"], giant: ["Géant", "Giant"], humanoid: ["Humanoïde", "Humanoid"],
+  mechanical: ["Machine", "Mechanical"], undead: ["Mort-vivant", "Undead"] };
+const WS_TERRAINS = { forest_grassland: ["forêt et prairie", "forest and grassland"], mountainous: ["montagne", "mountainous"],
+  snowy: ["neige", "snowy"], desert: ["désert", "desert"], swamp: ["marais", "swamp"], wasteland: ["terres désolées", "wasteland"],
+  haunted: ["hanté", "haunted"], cavernous: ["caverne", "cavernous"], volcanic: ["volcanique", "volcanic"],
+  strongholds_cities: ["places fortes et villes", "strongholds and cities"] };
+const WS_MOMENTS = { day: ["Jour", "Day"], night: ["Nuit", "Night"] };
+const WS_SAISONS = { spring: ["Printemps", "Spring"], summer: ["Été", "Summer"], autumn: ["Automne", "Autumn"], winter: ["Hiver", "Winter"] };
+const wsLx = (t) => L(t[0], t[1]);
+function wsBossChoisi(r) {
+  const [raid, i] = (r.wsBoss || "").split("|");
+  const x = WS.obj?.bossRaids?.[raid], b = x?.boss?.[+i];
+  return b ? { raid, zone: x.zone, terrain: x.terrain || [], b } : null;
+}
+// champs du combat dans la carte Réglages
+function wsChampsCombat(r) {
+  const br = WS.obj?.bossRaids || {};
+  const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
+  const bossOpts = Object.entries(br).map(([raid, x]) => `<optgroup label="${esc(lieu(raid))}">`
+    + x.boss.map((b, i) => opt(`${raid}|${i}`, `${pnjFr(b.n)} (${b.type ? wsLx(WS_TYPES[b.type]) : L("type pas connu", "type not known")})`, r.wsBoss === `${raid}|${i}`)).join("")
+    + `</optgroup>`).join("");
+  const bc = wsBossChoisi(r);
+  const terrain = bc ? `<div class="petit sc-plein">${L("Terrain", "Terrain")} (${esc(lieu(bc.raid))}) : ${bc.terrain.map((t) => wsLx(WS_TERRAINS[t] || [t, t])).join(", ") || L("aucun", "none")}`
+    + `${bc.b.type ? "" : L(". Type du boss pas encore connu : celui de la cible de la variante.", ". Boss type not known yet: the variant's target type.")}</div>` : "";
+  return `<label class="sc-plein" title="${L("Le type du boss compte pour les objets « contre les bêtes, les morts-vivants… » ; son raid donne le terrain (forêt, neige, caverne…)",
+    "The boss type counts for items \"against Beasts, Undead…\"; its raid gives the terrain (forest, snow, cave…)")}">${L("Cible", "Target")}</label>`
+    + `<select class="sc-plein" data-sc="wsBoss">${opt("", L("Cible de la variante (sans terrain)", "The variant's target (no terrain)"), !bc)}${bossOpts}</select>${terrain}`
+    + `<label title="${L("Objets « doublé la nuit / le jour ». Pas compté : aucun bonus de moment.", "\"Doubled at Night / during the Day\" items. Not counted: no time bonus.")}">${L("Moment", "Time of day")}</label>`
+    + `<select data-sc="wsMoment">${opt("", L("Pas compté", "Not counted"), !r.wsMoment)}${Object.entries(WS_MOMENTS).map(([k, t]) => opt(k, wsLx(t), r.wsMoment === k)).join("")}</select>`
+    + `<label title="${L("Objets qui changent avec la saison (Bulwark of Lost Seasons…)", "Items that change with the season (Bulwark of Lost Seasons…)")}">${L("Saison", "Season")}</label>`
+    + `<select data-sc="wsSaison">${opt("", L("Pas comptée", "Not counted"), !r.wsSaison)}${Object.entries(WS_SAISONS).map(([k, t]) => opt(k, wsLx(t), r.wsSaison === k)).join("")}</select>`
+    + `<label title="${L("Objets « doublé dans ou sur l'eau »", "\"Doubled while in or on Water\" items")}">${L("Dans l'eau", "In water")}</label>`
+    + `<span><input type="checkbox" data-sc="wsEau"${r.wsEau ? " checked" : ""}></span>`;
+}
 const WS_RACES = { 1: "human", 2: "orc", 3: "dwarf", 4: "night_elf", 5: "undead", 6: "tauren", 7: "gnome", 8: "troll" };
 // équipement par classe (capabilities_auto_gen.ts de wowsims) : armure la plus lourde, armes (2 = aussi à deux mains,
 // 1 = à une main seulement ; 1 hache, 2 dague, 3 poing, 4 masse, 5 tenu en main gauche, 6 arme d'hast, 7 bouclier,
@@ -212,7 +250,9 @@ function wsCandidats(c, r, cls, tous) {
     const srcs = (o.src || []).filter((x) => x.t === "raid" ? scRaidOk(r, x.i)
       : x.t === "quete" ? !faites.has(x.q) && !(x.cl && !(x.cl & bit)) && cote(x) && (x.raid ? scRaidOk(r, x.raid) : r.src.quete)
         : x.t === "donjon" ? r.src.donjon && scDonjonOk(r, x.i)
-          : x.t === "monde" ? !!r.src.monde : r.src[x.t] && cote(x));
+          : x.t === "monde" ? !!r.src.monde
+            // fabriqué avec des matériaux de raid (Malleable Essence of Nature...) : seulement avec l'option
+            : x.t === "metier" ? r.src.metier && (!x.mr || !!r.src.matRaid) : r.src[x.t] && cote(x));
     if (!srcs.length) continue;
     const id = +ids, ob = wsObjet(id);
     for (const slot of tous ? (WS_SLOTS_TYPE[o.t] || (o.t === 13 ? [16] : [])) : wsSlots(o, cls)) (parSlot[slot] ??= []).push({ id, o: ob, srcs });
@@ -314,6 +354,18 @@ function wsComposer(ctx, ens, bonus) {
     const poser = (re, ligne) => { const j = enc.l.findIndex((l) => re.test(l)); if (j >= 0) enc.l[j] = ligne; else enc.l.splice(1, 0, ligne); };
     poser(/^ {2}duration_variation /, `  duration_variation ${ctx.variation}`);
     poser(/^ {2}execute_proportion_20 /, `  execute_proportion_20 ${(ctx.exec / 100).toFixed(2)}`);
+    // combat : type du boss sur chaque cible, terrain et zone de son raid, moment, saison, eau
+    const retirer = (re) => { for (let j = enc.l.length - 1; j >= 0; j--) if (re.test(enc.l[j])) enc.l.splice(j, 1); };
+    if (ctx.boss?.b.type) enc.l = enc.l.map((l) => l.replace(/mob_type=\w+/, `mob_type=${ctx.boss.b.type}`));
+    retirer(/^ {2}(area_types|zone_id|time_of_day|season|in_water)\b/);
+    const fin = enc.l.length && !enc.l[enc.l.length - 1].trim() ? enc.l.length - 1 : enc.l.length;
+    const ajout = [];
+    if (ctx.boss?.terrain.length) ajout.push(`  area_types ${ctx.boss.terrain.join(", ")}`);
+    if (ctx.boss) ajout.push(`  zone_id ${ctx.boss.zone}`);
+    if (ctx.moment) ajout.push(`  time_of_day ${ctx.moment}`);
+    if (ctx.saison) ajout.push(`  season ${ctx.saison}`);
+    if (ctx.eau) ajout.push("  in_water");
+    enc.l.splice(fin, 0, ...ajout);
     // plusieurs cibles : la cible de la variante écrite une fois par cible (une ligne targets(...) par cible)
     const t0 = enc.l.findIndex((l) => /^ {2}targets\(/.test(l));
     if (t0 >= 0 && ctx.cibles > 1) {
@@ -403,7 +455,10 @@ async function wsCalculer(c, r, progres = () => {}) {
   if ((s.level || 60) < 60) notes.push(L(`Simulé au niveau 60 (wowsims ne simule que le niveau 60), ton personnage est niveau ${s.level}.`, `Simulated at level 60 (wowsims only sims level 60), your character is level ${s.level}.`));
   const ctx = { cls, spec, v, role: v.role, base: await wsTexte(v.cle), talents: tal?.txt || null, race, N: scIterations(r),
     duree: Math.max(20, +r.duree || 180), variation: Math.max(0, wsNb(r.wsVar, 5)), exec: Math.min(100, Math.max(0, wsNb(r.wsExec, 20))),
-    cibles: Math.min(10, Math.max(1, +r.wsCibles || 1)), reaction: Math.max(0, wsNb(r.wsReact, 100)), soins: r.wsSoins === "tank" ? "tank_healing" : "raid_healing", off: wsOff(r), cache: new Map(), nSims: 0 };
+    cibles: Math.min(10, Math.max(1, +r.wsCibles || 1)), reaction: Math.max(0, wsNb(r.wsReact, 100)), soins: r.wsSoins === "tank" ? "tank_healing" : "raid_healing", off: wsOff(r), cache: new Map(), nSims: 0,
+    boss: wsBossChoisi(r), moment: WS_MOMENTS[r.wsMoment] ? r.wsMoment : "", saison: WS_SAISONS[r.wsSaison] ? r.wsSaison : "", eau: !!r.wsEau };
+  if (ctx.boss) notes.push(L(`Cible : ${pnjFr(ctx.boss.b.n)} (${ctx.boss.b.type ? wsLx(WS_TYPES[ctx.boss.b.type]) : "type pas connu"}), terrain de ${lieu(ctx.boss.raid)}.`,
+    `Target: ${ctx.boss.b.n} (${ctx.boss.b.type ? wsLx(WS_TYPES[ctx.boss.b.type]) : "type not known"}), terrain of ${ctx.boss.raid}.`));
 
   // ton équipement : seulement ce que wowsims connaît
   const depart = {}, ignores = [];
@@ -544,6 +599,9 @@ async function wsCalculer(c, r, progres = () => {}) {
     if (!o) return null;
     const autre = WS_AUTRE[slot];
     if (autre && wsMemePiece(ens[autre]?.id, id)) return null;   // jamais deux fois la même pièce (anneaux, bijoux, armes)
+    // « Unique-Equipped: <catégorie> (1) » (limitCategory du jeu) : une seule pièce de la catégorie portée à la fois,
+    // comme les pièces de tier fabriquées (Artisan's Tier) ; sans la 2e pièce, pas de bonus d'ensemble
+    if (o.lc && SC_SLOTS.some((sl) => +sl !== +slot && ens[sl]?.id && wsInfo(ens[sl].id)?.lc === o.lc)) return null;
     const n = { ...ens };
     const garde = e ?? (ens[slot]?.e && wsEnchVa(WS.ench.get(ens[slot].e), o, cls) ? ens[slot].e : 0);
     n[slot] = { id, e: garde };
@@ -683,6 +741,9 @@ async function wsCalculer(c, r, progres = () => {}) {
   const errMain = (m) => m ? 1.96 * (m.et || 0) / Math.sqrt(m.n || ctx.N) : 0;
   const d0 = { dps: tank ? S0 : wsMoy(r0[mesure]), err: tank ? 0 : errMain(r0[mesure]), m: r0, S: S0 };
   const dOpt = { dps: tank ? bestS : wsMoy(rB[mesure]), m: rB, S: bestS, gain: { g: (bestS - S0) / echelle } };
+  // le meilleur ensemble simulé une fois de plus avec le détail de chaque sort : la part de ses invocations
+  // (squelette, dragonnet…) et de ses effets d'objets se voit à côté de celle de ton équipement
+  try { const rBd = (await wsLot([wsComposer(ctx, bestEns)], true))[0]; if (!rBd.erreur) { dOpt.actions = rBd.actions; ctx.nSims += 1; } } catch { /* sans détail */ }
   const dNu = { dps: tank ? Snu : wsMoy(res(tNu)?.[mesure]), m: res(tNu), S: Snu };
   return { ws: true, v, role: ctx.role, unite, echelle, enUnite, d0, dOpt, dNu, apport, depart, ens: bestEns, parEmpl, notes,
     essayer, essayerErr: () => undefined, essayerDetail: (id) => (gainsSim.get(id) || []).length > 1 ? gainsSim.get(id).map(([sl, g]) => [sl, g, undefined]) : [],
@@ -703,11 +764,11 @@ function wsNomAction(a) {
   return a.fam ? `${a.fam} : ${n}` : n;
 }
 // part de chaque sort dans la mesure du rôle (dégâts, soins, menace), les sorts de même nom ensemble
-function wsParts(res) {
+function wsParts(res, actions = res.d0.m.actions) {
   const champ = res.role === "soin" ? "soin" : res.role === "tank" && res.ratios.threat ? "menace" : "deg";
   const par = new Map();
   let total = 0;
-  for (const a of res.d0.m.actions || []) {
+  for (const a of actions || []) {
     const v = a[champ] || 0;
     if (v <= 0) continue;
     const n = wsNomAction(a);
@@ -751,6 +812,11 @@ function wsCarteResultat(res, r) {
   }
   const parts = wsParts(res);
   h += scBloc(parts.champ === "soin" ? L("Part des soins", "Healing share") : parts.champ === "menace" ? L("Part de la menace", "Threat share") : L("Part des dégâts", "Damage share"), "", parts.top);
+  if (dO.actions) {
+    const pB = wsParts(res, dO.actions);
+    h += scBloc(pB.champ === "soin" ? L("Part des soins, meilleur ensemble", "Healing share, best set") : pB.champ === "menace" ? L("Part de la menace, meilleur ensemble", "Threat share, best set") : L("Part des dégâts, meilleur ensemble", "Damage share, best set"),
+      L("Avec ses invocations (nom de la créature devant ses attaques)\net les effets de ses objets.", "With its summons (creature name before its attacks)\nand its item effects."), pB.top);
+  }
   // valeur des stats : EP de wowsims, rapportée à la stat de référence de la spécialisation
   const poids = res.poids.filter((w) => Math.abs(w.v) > 1e-9).sort((a, b) => b.v - a.v);
   if (poids.length) h += scBloc(L("Valeur des stats", "Stat values"),

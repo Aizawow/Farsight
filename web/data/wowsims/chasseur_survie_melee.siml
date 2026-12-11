@@ -34,7 +34,7 @@ gear:
   ranged     satyrs_bow + sniper_scope
 
 consumables:
-  flask flask_of_natural_aggression
+  flask flask_of_natural_precision
   food swiftstrike_steak
   conjured demonic_rune
   explosive ez_thro_dynamite_ii
@@ -77,6 +77,8 @@ encounter:
       swing_speed=2,
       parry_haste,
       can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
 
 sim: iterations 3000
 

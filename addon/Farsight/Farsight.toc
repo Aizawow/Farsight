@@ -3,7 +3,7 @@
 ## Notes: Character reader for Farsight, rare alerts, quest item bar, FS Cible macro, gear glow. Options: /fs
 ## Notes-frFR: Relevé du personnage pour Farsight, alertes de rares, barre d'objets de quête, macro FS Cible, halo d'équipement. Options : /fs
 ## Author: Donovan
-## Version: 0.3.3
+## Version: 0.3.4
 ## SavedVariables: FarsightDB
 ## SavedVariablesPerCharacter: FarsightCharDB
 ## IconTexture: Interface\AddOns\Farsight\Media\logo
@@ -19,10 +19,12 @@ Data\QuestMobs.lua
 Data\Training.lua
 Data\Rares.lua
 Data\BossLoot.lua
+Data\DungeonQuests.lua
 Equip.lua
 Spells.lua
 Rares.lua
 BossAlert.lua
+DungeonAnnounce.lua
 QuestButtons.lua
 Companion.lua
 Tooltip.lua

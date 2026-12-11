@@ -27,7 +27,7 @@ gear:
   trinket1   draconic_infused_emblem
   trinket2   eye_of_the_beast
   main_hand  sageblade + weapon_revelation
-  off_hand   therazanes_touch + off_hand_superior_intellect
+  off_hand   therazanes_touch + off_hand_wisdom
   ranged     bonecreeper_stylus
 
 consumables:
@@ -66,6 +66,8 @@ encounter:
       swing_speed=2,
       parry_haste,
       can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
 
 sim: iterations 3000
 

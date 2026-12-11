@@ -22,13 +22,21 @@ const SC_REP = LX(["Haï", "Hostile", "Inamical", "Neutre", "Amical", "Honoré",
 const SC_DEFAUT = { duree: 180, incant: 85, armure: true, gemmes: true, potion: 13444, evoc: true, innervate: false, coc: true, ib: true, bouclier: 100, iter: 1000,
   src: { donjon: true, quete: true, rep: true, metier: true, vendeur: true, monde: false }, phase: "prebis", raids: {},
   buffs: { 23028: true }, debuffs: {}, conso: {}, hors: {}, lootDonjon: "", lootClasse: true, wsOff: {}, wsSoins: "raid",
-  wsVar: 5, wsExec: 20, wsCibles: 1, wsReact: 100 };
+  wsVar: 5, wsExec: 20, wsCibles: 1, wsReact: 100, wsBoss: "", wsMoment: "", wsSaison: "", wsEau: false };
 // phases du contenu : les raids dont le butin compte pour le meilleur ensemble (noms des raids comme dans les données ;
 // Hyjal Summit et Barrow Deeps d'après les hauts faits du jeu, leur butin arrive avec leur ouverture)
 const SC_PHASES = [
   { id: "prebis", get n() { return L("Pré-BiS (sans raid)", "Pre-BiS (no raid)"); }, raids: [] },
-  { id: "t1", get n() { return `T1 (Onyxia, ${lieu("Hyjal Summit")}, ${lieu("Barrow Deeps")})`; }, raids: ["Onyxia's Lair", "Hyjal Summit", "Barrow Deeps"] },
+  { id: "t1", get n() { return `T1 (Onyxia, ${lieu("Hyjal Summit")}, ${lieu("Barrow Deeps")})`; }, raids: ["Onyxia's Lair", "Hyjal Summit", "Barrow Deeps", "Forever raids"] },
 ];
+// « Forever raids » : objets des nouveaux raids dont Wowhead ne donne pas encore le boss (sets de tier...)
+const scNomRaid = (n) => n === "Forever raids" ? L("Raids de Forever (source pas encore connue)", "Forever raids (source not known yet)") : lieu(n);
+// raids qui ont du butin dans les données (moteur Farsight ou wowsims)
+function scRaidsAvecButin() {
+  const s = new Set(SC.donnees.raids);
+  for (const o of Object.values(WS.obj?.objets || {})) for (const x of o.src || []) if (x.t === "raid") s.add(x.i);
+  return s;
+}
 function scPhase(r) { return SC_PHASES.find((p) => p.id === r.phase) || SC_PHASES[0]; }
 // raid compté : dans la phase choisie et pas décoché
 function scRaidOk(r, i) { return scPhase(r).raids.includes(i) && r.raids[i] !== false; }
@@ -597,7 +605,8 @@ const SC_METIERS_FR = { Alchemy: "Alchimie", Blacksmithing: "Forge", Cooking: "C
   Leatherworking: "Travail du cuir", Mining: "Minage", Skinning: "Dépeçage", Tailoring: "Couture" };
 function scSourceTexte(x, s) {
   const pct = (p) => p ? ` ${(p / 100).toLocaleString(LOCALE, { maximumFractionDigits: p < 100 ? 2 : 1 })} %` : "";
-  if (x.t === "donjon" || x.t === "raid" || x.t === "monde") return `${esc(lieu(x.i))}${L(" : ", ", ")}${esc(pnjFr(x.m || ""))}${pct(x.p)}`;
+  if (x.t === "donjon" || x.t === "raid" || x.t === "monde") return `${esc(scNomRaid(x.i))}${x.m ? L(" : ", ", ") + esc(pnjFr(x.m)) : ""}${pct(x.p)}`
+    + (x.tk ? L(" (token, à échanger chez Loren Ravenlock, mont Hyjal)", " (token, redeemed at Loren Ravenlock, Mount Hyjal)") : "");
   if (x.t === "quete") {
     let t = `${L("Quête", "Quest")} « ${esc((LANGUE === "fr" && QUETES_FR[x.q]?.[0]) || x.n)} »${x.raid ? ` (${esc(lieu(x.raid))})` : ""}`;
     if (x.rq) {
@@ -607,7 +616,8 @@ function scSourceTexte(x, s) {
     }
     return t;
   }
-  if (x.t === "metier") return `${esc(L(SC_METIERS_FR[x.met] || x.met, x.met))} ${x.rang || ""}`;
+  if (x.t === "metier") return `${esc(L(SC_METIERS_FR[x.met] || x.met, x.met))} ${x.rang || ""}`
+    + (x.mr ? L(` (matériaux de raid : ${esc(x.mr.join(", "))}, hôtel des ventes)`, ` (raid materials: ${esc(x.mr.join(", "))}, auction house)`) : "");
   if (x.t === "vendeur") return `${L("Vendeur", "Vendor")}${x.pnj?.length ? " " + x.pnj.map((n) => esc(pnjFr(n))).join(", ") : ""}`;
   if (x.t === "porte") return L("Déjà sur toi", "Already yours");
   if (x.t === "rep") {
@@ -1212,10 +1222,11 @@ function dessinerSimcVue() {
   const actifs = (n) => n ? `${n} ${L(n > 1 ? "actifs" : "actif", "on")}` : "";
   // phase : quel meilleur ensemble calculer ; ses raids en interrupteurs (un raid sans butin dans les données le dit)
   const phase = scPhase(r);
-  const raids = `<div class="sc-champs"><label class="sc-plein">${L("Meilleur ensemble pour", "Best set for")}</label><select class="sc-plein" data-sc="phase">`
+  const avecButin = scRaidsAvecButin();
+  const raids =`<div class="sc-champs"><label class="sc-plein">${L("Meilleur ensemble pour", "Best set for")}</label><select class="sc-plein" data-sc="phase">`
     + SC_PHASES.map((p) => `<option value="${p.id}"${p === phase ? " selected" : ""}>${esc(p.n)}</option>`).join("") + `</select></div>`
-    + (phase.raids.map((n) => bascule("raid:" + n, r.raids[n] !== false, "", esc(lieu(n)),
-      SC.donnees.raids.includes(n) ? "" : L("butin pas encore dans les données", "loot not in the data yet"))).join("")
+    + (phase.raids.map((n) => bascule("raid:" + n, r.raids[n] !== false, "", esc(scNomRaid(n)),
+      avecButin.has(n) ? "" : L("butin pas encore dans les données", "loot not in the data yet"))).join("")
       || `<span class="petit">${L("Aucun butin de raid dans cette phase.", "No raid loot in this phase.")}</span>`);
   const coulClasse = (c) => `<span style="color:${SC_COULEURS_CLASSES[c] || "inherit"}">${esc(c)}</span>`;
   const plus = (t) => `<span class="sc-plus">${t}</span>`;
@@ -1253,6 +1264,7 @@ function dessinerSimcVue() {
     + `<label title="${L("Part du combat où la cible a moins de 20 % de vie (Execute, Hammer of Wrath…)", "Share of the fight with the target under 20% health (Execute, Hammer of Wrath…)")}">${L("Phase d'exécution", "Execute phase")}</label><span><input type="number" data-sc="wsExec" min="0" max="100" step="5" value="${r.wsExec}"> %</span>`
     + `<label title="${L("Les rotations de la variante changent à partir de 2 cibles (sorts de zone)", "The variant's rotations change from 2 targets (area spells)")}">${L("Nombre de cibles", "Number of targets")}</label><span><input type="number" data-sc="wsCibles" min="1" max="10" step="1" value="${r.wsCibles}"></span>`
     + `<label title="${L("Délai avant de réagir à un effet (proc, fin d'incantation)", "Delay before reacting to an effect (proc, end of cast)")}">${L("Temps de réaction", "Reaction time")}</label><span><input type="number" data-sc="wsReact" min="0" max="1000" step="50" value="${r.wsReact}"> ms</span>`
+    + wsChampsCombat(r)
     + (spec?.role === "soin" ? `<label class="sc-plein">${L("Soins à faire", "Healing to do")}</label><select class="sc-plein" data-sc="wsSoins">`
       + `<option value="raid"${r.wsSoins !== "tank" ? " selected" : ""}>${L("Soins de raid (9 cibles)", "Raid healing (9 targets)")}</option>`
       + `<option value="tank"${r.wsSoins === "tank" ? " selected" : ""}>${L("Soins du tank (1 cible)", "Tank healing (1 target)")}</option></select>` : "")
@@ -1276,6 +1288,9 @@ function dessinerSimcVue() {
       + bascule("hors:_bas", !r.hors._bas, "", L("Donjons de plus bas niveau", "Lower level dungeons")) + `</div>` : "")
     + bascule("src:quete", r.src.quete, "", L("Quêtes pas encore faites", "Quests not done yet"))
     + bascule("src:rep", r.src.rep, "", L("Réputation", "Reputation")) + bascule("src:metier", r.src.metier, "", L("Métiers", "Professions"))
+    + (wsOn && r.src.metier ? `<div class="sc-sous-liste">${bascule("src:matRaid", !!r.src.matRaid, "", L("Avec matériaux de raid", "With raid materials"),
+      L("objets fabriqués avec des composants de raid achetés à l'hôtel des ventes (Malleable Essence of Nature, Scale of Onyxia)",
+        "items crafted with raid reagents bought at the auction house (Malleable Essence of Nature, Scale of Onyxia)"))}</div>` : "")
     + bascule("src:vendeur", r.src.vendeur, "", L("Vendeurs", "Vendors"))
     + (wsOn ? bascule("src:monde", !!r.src.monde, "", L("Butin du monde", "World drops"), L("objets lâchés au hasard hors des donjons", "random drops outside dungeons")) : "")
     + `<div class="sc-mini">Raids</div>${raids}</div>`);
@@ -1325,9 +1340,12 @@ function dessinerSimcVue() {
     return sp ? `<a class="sc-lien sc-ench" href="${lienWowhead("spell", sp)}" target="_blank" rel="noopener" title="${esc(srcE(id))}">${n}</a>` : `<span title="${esc(srcE(id))}">${n}</span>`; };
   const horsDps = `<span class="sc-nul" title="${L("Ne change pas les dégâts : la simulation ne compte que les dégâts sur le boss (résistances, Endurance, stats de mêlée n'y entrent pas).",
     "Does not change damage: the simulation only counts damage on the boss (resistances, Stamina, melee stats are not part of it).")}">${L("hors DPS", "no DPS")}</span>`;
+  // effet de l'objet (utilisation, équipement, chance au toucher) que wowsims ne simule pas : dit, pas deviné
+  const fxNon = (id) => wsInfo(id)?.fxn ? ` <span class="sc-nul" title="${L("wowsims ne simule pas encore l'effet de cet objet (souvent un taux de déclenchement que le jeu ne donne pas) : seules ses stats comptent.",
+    "wowsims does not simulate this item's effect yet (often a proc rate the game does not give): only its stats count.")}">${L("effet pas simulé", "effect not simulated")}</span>` : "";
   const ouObtenir = (id, srcs) => {
-    const l = srcs || scObjet(id)?.src || [];
-    return l.length ? `<span class="sc-src">${l.slice(0, 2).map((x) => scSourceTexte(x, s)).join(" · ")}${l.length > 2 ? " …" : ""}</span>` : "";
+    const l = srcs || (scObjet(id)?.src?.length ? scObjet(id).src : wsInfo(id)?.src) || [];
+    return (l.length ? `<span class="sc-src">${l.slice(0, 2).map((x) => scSourceTexte(x, s)).join(" · ")}${l.length > 2 ? " …" : ""}</span>` : "") + fxNon(id);
   };
   // gain joué par le moteur, avec sa marge d'erreur à 95 % (mêmes combats que ton équipement)
   // en pourcentage de tes dégâts actuels (le up que donne la pièce à cet endroit) ; l'équivalent en dps au survol
@@ -1412,9 +1430,9 @@ function dessinerSimcVue() {
     + (!res ? `<span class="petit">${L("Lance la simulation pour voir le gain de chaque objet.", "Run the simulation to see the gain of each item.")}</span>` : "") + `</div>`
     + `<div class="sc-filtres"><button class="sc-filtre${filtres.size ? "" : " on"}" data-empl="">${L("Tous", "All")}</button>`
     + emplsDispo.map((e) => `<button class="sc-filtre${filtres.has(e) ? " on" : ""}" data-empl="${esc(e)}">${esc(e)}</button>`).join("") + `</div>`
-    + `<table class="sc-table"><thead><tr>${th("n", L("Objet", "Item"))}${th("e", L("Emplacement", "Slot"))}${th("il", L("Niveau", "Level"), "num")}`
+    + `<table class="sc-table${res ? " avec-gain" : ""}"><thead><tr>${th("n", L("Objet", "Item"))}${th("e", L("Emplacement", "Slot"))}${th("il", L("Niveau", "Level"), "num")}`
     + `${th("src", L("Source", "Source"))}${th("g", L("Gain", "Gain"), "num")}</tr></thead><tbody>`
-    + lignes.map((x) => `<tr><td><span class="sc-ligne">${icone(x.id, 22)}${lienO(x.id)}${possede(x.id)}</span></td><td>${esc(x.empl)}</td><td class="num">${x.o.il || ""}</td>`
+    + lignes.map((x) => `<tr><td><span class="sc-ligne">${icone(x.id, 22)}${lienO(x.id)}${possede(x.id)}${fxNon(x.id)}</span></td><td>${esc(x.empl)}</td><td class="num">${x.o.il || ""}</td>`
       + `<td class="sc-tab-src" title="${esc(x.srcs.map((y) => scSourceTexte(y, s).replace(/<[^>]+>/g, "")).join(" · "))}">${esc(x.src)}${x.srcs.length > 1 ? ` <span class="petit">+${x.srcs.length - 1}</span>` : ""}</td>`
       + `<td class="num">${gainT(x)}</td></tr>`).join("")
     + `</tbody></table>`, "sc-tableau", `${lignes.length}`);
@@ -1586,7 +1604,7 @@ function dessinerSimcVue() {
   el.querySelectorAll("[data-sc]").forEach((i) => i.onchange = () => {
     const n = scReglages();
     const k = i.dataset.sc;
-    const v = i.type === "checkbox" ? i.checked : k === "lootDonjon" || k === "phase" || k === "wsSoins" ? i.value : i.tagName === "SELECT" ? +i.value : Math.max(+i.min || 0, +i.value || 0);
+    const v = i.type === "checkbox" ? i.checked : k === "lootDonjon" || k === "phase" || k === "wsSoins" || k === "wsBoss" || k === "wsMoment" || k === "wsSaison" ? i.value : i.tagName === "SELECT" ? +i.value : Math.max(+i.min || 0, +i.value || 0);
     const [grp, id] = k.split(":");
     if (id === undefined) n[k] = v;
     else if (grp === "raid") n.raids[id] = v;

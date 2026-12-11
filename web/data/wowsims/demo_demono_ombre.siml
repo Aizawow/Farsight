@@ -17,7 +17,7 @@ gear:
   head       spellweavers_turban + arcanum_of_focus
   neck       nacreous_shell_necklace + necklace_spell_power
   shoulder   burial_shawl
-  back       arcanoweave_cloak + cloak_subtlety
+  back       arcanoweave_cloak
   chest      robe_of_the_void + mystic_rugged_armor_kit
   wrist      sublime_wristguards + bracer_greater_spellpower
   hands      gloves_of_spell_mastery + mystic_rugged_armor_kit

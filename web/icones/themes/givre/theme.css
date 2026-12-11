@@ -63,8 +63,8 @@ html[data-design="givre"] {
   --d-esp: .12em;
   --d-esp-onglet: .1em;
   --d-poids: 600;
-  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='#21384b' stroke='#cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='#cfeaff'/%3E%3C/svg%3E");
-  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='#21384b' stroke='#cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='#cfeaff'/%3E%3C/svg%3E");
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='%2321384b' stroke='%23cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='%23cfeaff'/%3E%3C/svg%3E");
+  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='%2321384b' stroke='%23cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='%23cfeaff'/%3E%3C/svg%3E");
   --d-orn-t: 10px;
   --d-orn-p: 9px;
   --d-rayon: 0px;
@@ -118,7 +118,7 @@ html[data-design="givre"] {
   --d-carte-t: #f0f8ff;
   --d-carte-l: #cad9e6;
   --d-titre-texte: #eef8ff;
-  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.2 15.8 5.1v7.8L9 16.8 2.2 12.9V5.1z' fill='#17293a' stroke='#cfeaff' stroke-width='1.1'/%3E%3Cpath d='M5.6 9.3 8 11.6 12.5 6.6' fill='none' stroke='#cfeaff' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.2 15.8 5.1v7.8L9 16.8 2.2 12.9V5.1z' fill='%2317293a' stroke='%23cfeaff' stroke-width='1.1'/%3E%3Cpath d='M5.6 9.3 8 11.6 12.5 6.6' fill='none' stroke='%23cfeaff' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E");
   --d-lien-jointure: miter;
   --d-lien-dessous-aff: none;
   --d-lien-dessous: none;

@@ -63,7 +63,7 @@ html[data-design="grimoire"] {
   --d-esp: .01em;
   --d-esp-onglet: .02em;
   --d-poids: 700;
-  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5z' fill='#8a6a40'/%3E%3C/svg%3E");
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5z' fill='%238a6a40'/%3E%3C/svg%3E");
   --d-orn-actif: none;
   --d-orn-t: 10px;
   --d-orn-p: 9px;
@@ -118,7 +118,7 @@ html[data-design="grimoire"] {
   --d-carte-t: #2b2116;
   --d-carte-l: #3e3222;
   --d-titre-texte: #3a2a18;
-  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='#9b2f22'/%3E%3Ccircle cx='9' cy='9' r='5.6' fill='none' stroke='#c75a48' stroke-width='.8'/%3E%3Cpath d='M5.6 9.2 8 11.6 12.6 6.6' fill='none' stroke='#fff3e6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='%239b2f22'/%3E%3Ccircle cx='9' cy='9' r='5.6' fill='none' stroke='%23c75a48' stroke-width='.8'/%3E%3Cpath d='M5.6 9.2 8 11.6 12.6 6.6' fill='none' stroke='%23fff3e6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --d-lien-jointure: round;
   --d-lien-dessous-aff: none;
   --d-lien-dessous: none;
@@ -153,5 +153,7 @@ html[data-design="grimoire"][data-pack][data-theme] .at-conseil { color: #6a5520
 html[data-design="grimoire"][data-pack][data-theme] .at-sous li.fait { color: #2f6b33; }
 html[data-design="grimoire"][data-pack][data-theme] .at-req { background: #ebd8c8; border-color: #b6695b; color: #5a1a10; }
 html[data-design="grimoire"][data-pack][data-theme] :is(.at-wh, .at-c a[data-at]) { color: #7a3f12; }
+/* jaune de difficulté (#ffff00 du jeu) : illisible sur fond clair, ocre foncé pour les textes (pas les pastilles de la carte) */
+html[data-design="grimoire"][data-pack][data-theme] .jaune:not(:where(.pt, svg *)), html[data-design="grimoire"][data-pack][data-theme] :is(.etape.courante b, .fq-etape.cur) { color: #9a6e00; }
 
-html[data-design="grimoire"] { --d-epingle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='5.4' r='4' fill='#a8362a' stroke='#5e1a12' stroke-width='.9'/%3E%3Ccircle cx='4.8' cy='4.2' r='1.2' fill='#e89a8a'/%3E%3C/svg%3E"); }
+html[data-design="grimoire"] { --d-epingle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='5.4' r='4' fill='%23a8362a' stroke='%235e1a12' stroke-width='.9'/%3E%3Ccircle cx='4.8' cy='4.2' r='1.2' fill='%23e89a8a'/%3E%3C/svg%3E"); }

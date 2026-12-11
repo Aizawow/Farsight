@@ -24,7 +24,7 @@ gear:
   back       arcanoweave_cloak + cloak_agility
   chest      soulforge_chestguards + chest_major_stamina
   wrist      soulforge_wristguards + bracer_superior_deflection
-  hands      soulforge_handguards + gloves_superior_agility
+  hands      soulforge_handguards + gloves_greater_agility
   waist      soulforge_waistguard
   legs       soulforge_legguards + lesser_arcane_amalgamation_1503
   feet       furbolg_berserkers_boots + boots_greater_stamina
@@ -86,6 +86,8 @@ encounter:
       swing_speed=2,
       parry_haste,
       can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
 
 sim: iterations 3000
 

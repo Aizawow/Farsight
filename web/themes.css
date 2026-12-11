@@ -775,12 +775,6 @@ html[data-pack][data-theme] .sc-table tbody tr:nth-child(even):not(:hover) {
   background: color-mix(in srgb, var(--fs-panneau) 52%, var(--fs-bloc));
 }
 
-/* Le rouge de difficulté garde sa valeur sur les libellés hors du SVG. */
-html[data-pack][data-theme] :is(#liste, #enCours, .fiche-q, .bulle, .dj-liste, .dj-panneau, .at-liste, .at-vue)
-  .rouge:not(:where(.pt, svg *)) {
-  background-color: var(--fs-fond-difficulte);
-}
-
 html[data-pack][data-theme] #enCours.journal {
   color: var(--fs-texte);
 }

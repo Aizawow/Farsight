@@ -25,7 +25,7 @@ local function Son() if ns.db.raresSon ~= false then PlaySound(SON, "SFX") end e
 local function Dire(msg) if ns.db.raresChat ~= false then ns.Print(msg) end end
 
 local function NpcID(guid)
-  if not guid then return nil end
+  if not guid or ns.Secret(guid) then return nil end
   local kind, _, _, _, _, id = strsplit("-", guid)
   if kind ~= "Creature" then return nil end
   return tonumber(id)
@@ -70,6 +70,7 @@ end
 local function Regarder(unit)
   if not Actif() or not UnitExists(unit) or UnitIsPlayer(unit) or UnitIsDead(unit) then return end
   local id, nom = NpcID(UnitGUID(unit)), UnitName(unit)
+  if ns.Secret(nom) then nom = nil end
   if rares[id or 0] or rares[nom or ""] then Signaler(id, nom) end
 end
 
@@ -78,7 +79,8 @@ local function Vignette(guid)
   local ok, info = pcall(C_VignetteInfo.GetVignetteInfo, guid)
   if not ok or not info then return end
   local id = NpcID(info.objectGUID)
-  if rares[id or 0] or rares[info.name or ""] then Signaler(id, info.name) end
+  local nom = not ns.Secret(info.name) and info.name or nil
+  if rares[id or 0] or rares[nom or ""] then Signaler(id, nom) end
 end
 
 -- en passant près de son coin

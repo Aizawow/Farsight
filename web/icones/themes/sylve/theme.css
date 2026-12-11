@@ -1,0 +1,143 @@
+/* Farsight, thème Sylve : bois sculpté et mousse : plaquettes aux coins arrondis, feuille pour une étape faite, liens en racines.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="sylve"] {
+  color-scheme: dark;
+  --fs-fond: #12160f;
+  --fs-fond-haut: #1b1f19;
+  --fs-panneau: #181d14;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #282d24;
+  --fs-barre-bas: #11140e;
+  --fs-bloc: #20261a;
+  --fs-survol: #2d3328;
+  --fs-selection: #42402a;
+  --fs-bordure: #4a4430;
+  --fs-bordure-forte: #777364;
+  --fs-separateur: #363425;
+  --fs-accent: #c9a86a;
+  --fs-accent-clair: #ecd9ae;
+  --fs-texte: #ece6d6;
+  --fs-secondaire: #c9c0a8;
+  --fs-attenue: #9e957c;
+  --fs-lien: #d7bd84;
+  --fs-succes: #a9d98f;
+  --fs-succes-fond: #273121;
+  --fs-succes-bord: #658155;
+  --fs-danger: #e9a08a;
+  --fs-danger-fond: #302920;
+  --fs-danger-bord: #886253;
+  --fs-bouton: #292f23;
+  --fs-bouton-survol: #363c31;
+  --fs-bouton-actif: #4d7333;
+  --fs-bouton-inactif: #161a12;
+  --fs-principal-haut: #6f9a4c;
+  --fs-principal-bas: #4d7333;
+  --fs-principal-survol: #9ab882;
+  --fs-encre: #f4f8ea;
+  --fs-champ: #0e120c;
+  --fs-piste: #0e120c;
+  --fs-poignee: #6f9a4c;
+  --fs-inter-off: #1d2217;
+  --fs-inter-on: #5b8a3c;
+  --fs-inter-poignee-off: #9e957c;
+  --fs-defilement-rail: #10140e;
+  --fs-defilement-poignee: #65604f;
+  --fs-bulle: #1f241b;
+  --fs-badge: #20261a;
+  --fs-badge-info: #263639;
+  --fs-badge-magique: #373142;
+  --fs-halo: rgb(201 168 106 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(18 22 15 / 82%);
+  --pk-dose-panneau: 32%;
+  --pk-dose-bloc: 18%;
+  --pk-dose-lecture: 56%;
+  --at-trait-forme: courbe;
+  --d-police: "Book Antiqua", "Palatino Linotype", serif;
+  --d-etirement: normal;
+  --d-casse: none;
+  --d-esp: .02em;
+  --d-esp-onglet: .03em;
+  --d-poids: 700;
+  --d-orn: radial-gradient(circle at 42% 38%, #c9a676 0 1px, #8a6a43 2px, #4a3720 2.9px, #1a130b 3.4px, transparent 3.9px);
+  --d-orn-actif: radial-gradient(circle at 42% 38%, #c9a676 0 1px, #8a6a43 2px, #4a3720 2.9px, #1a130b 3.4px, transparent 3.9px);
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 4px;
+  --d-rayon-fen: 6px;
+  --d-fen-bord: #5a4a30;
+  --d-fen-ombre: inset 0 0 0 1px #0d0b07, inset 0 0 0 2px rgb(236 217 174 / 5%), 0 3px 12px rgb(0 0 0 / 55%);
+  --d-plaque: linear-gradient(180deg, #4d3c27 0%, #3c2e1e 55%, #312619 100%);
+  --d-plaque-survol: linear-gradient(180deg, #5b4730 0%, #473725 55%, #3a2d1e 100%);
+  --d-plaque-bord: #6b5537;
+  --d-plaque-bord-survol: #97794e;
+  --d-plaque-texte: #f1e6cc;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(236 217 174 / 12%), inset 0 -1px 0 rgb(0 0 0 / 50%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 70%);
+  --d-enfonce: #2a2016;
+  --d-actif: linear-gradient(180deg, #7aa655 0%, #5b8a3c 55%, #476e2e 100%);
+  --d-actif-bord: #a9d98f;
+  --d-actif-texte: #f6faec;
+  --d-actif-ombre-texte: 0 1px 0 rgb(0 0 0 / 45%);
+  --d-actif-ombre: inset 0 1px 0 rgb(255 255 255 / 22%), 0 1px 3px rgb(0 0 0 / 60%);
+  --d-bascule-on: linear-gradient(180deg, #7aa655, #4d7333);
+  --d-bascule-on-bord: #a9d98f;
+  --d-bascule-on-texte: #f6faec;
+  --d-champ-bord: #5a4a30;
+  --d-chevron: #d7bd84;
+  --d-inter-fond: #0e100b;
+  --d-inter-bord: #5a4a30;
+  --d-inter-on: linear-gradient(180deg, #6f9a4c, #4d7333);
+  --d-inter-on-bord: #a9d98f;
+  --d-inter-poignee: linear-gradient(180deg, #a08a66, #735f42);
+  --d-inter-poignee-on: linear-gradient(180deg, #f4ead2, #d6c49c);
+  --d-inter-poignee-bord: #1a130b;
+  --d-inter-rayon: 8px;
+  --d-bloc-bord: #3d3a28;
+  --d-selection-barre: #a9d98f;
+  --d-carte-pad: 10px 15px 9px;
+  --d-carte-e1: 2px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #a07e50 0%, #74593a 50%, #4c3a23 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #c49c66, #8c6c45 50%, #5e482c);
+  --d-carte-bord-journal: linear-gradient(180deg, #e9d79a, #b99d55 50%, #7f6a35);
+  --d-carte-bord-choisi: linear-gradient(180deg, #d8f0b8, #a9d98f 50%, #6f9a4c);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffd27a, #e0a030 50%, #a26d12);
+  --d-carte-fente: #0e0c08;
+  --d-carte-plaque: #262d1d;
+  --d-carte-plaque-fait: #1d2317;
+  --d-carte-lustre: 5%;
+  --d-carte-ombre: 22%;
+  --d-carte-deco: none;
+  --d-carte-h: #c2b48e;
+  --d-carte-t: #f3eedf;
+  --d-carte-l: #d6cfba;
+  --d-titre-texte: #f3eedf;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.3C14.5 3 16.4 8.4 14.6 14.2 9 16.4 3.4 14.6 2.4 9 2.4 5 5.4 2.4 9 1.3z' fill='#3f6a2a' stroke='#a9d98f' stroke-width='1'/%3E%3Cpath d='M5.8 9.4 8.1 11.6 12.3 6.8' fill='none' stroke='#eaf7dc' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-lien-jointure: round;
+  --d-lien-dessous-aff: inline;
+  --d-lien-dessous: #3a2c1c;
+  --d-lien-dessous-l: 5.5;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: round;
+  --d-lien-dessous-fait: #3e4a26;
+  --d-lien: #8a6c44;
+  --d-lien-l: 2.4;
+  --d-lien-tirets: none;
+  --d-lien-decal: 0;
+  --d-lien-bout: round;
+  --d-lien-fait: #9fc97a;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="sylve"][data-pack][data-theme] .at-c { clip-path: inset(0 round 9px 9px 9px 9px); }
+html[data-design="sylve"][data-pack][data-theme] .at-c::before { clip-path: inset(0 round 7px 7px 7px 7px); }
+html[data-design="sylve"][data-pack][data-theme] .at-c::after { clip-path: inset(0 round 6px 6px 6px 6px); }
+html[data-design="sylve"][data-pack][data-theme] .at-titre { clip-path: inset(0 round 8px 8px 8px 8px); }
+html[data-design="sylve"][data-pack][data-theme] .at-titre::before { clip-path: inset(0 round 6px 6px 6px 6px); }
+html[data-design="sylve"][data-pack][data-theme] .at-titre::after { clip-path: inset(0 round 5px 5px 5px 5px); }

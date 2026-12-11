@@ -22,6 +22,11 @@ const lieu = (n) => (LANGUE === "fr" && LIEUX_FR[n]) || n;
 const HTML_EN = {
   "compagnon": "companion",
   "Personnage": "Character",
+  "Thème": "Theme",
+  "Uni": "Plain",
+  "Pierre volcanique": "Volcanic stone",
+  "Cuir brun": "Brown leather",
+  "Parchemin fumé": "Smoked parchment", "Givre": "Frost", "Sylve": "Grove", "Grimoire": "Grimoire", "Forge": "Forge", "Titan": "Titan", "Druide": "Druid", "Paladin": "Paladin", "Démoniste": "Warlock", "Chaman": "Shaman",
   "Suivre ma position": "Follow my position",
   "La carte suit la zone où tu es": "The map follows the zone you're in",
   "Lecture du jeu": "Game reading",

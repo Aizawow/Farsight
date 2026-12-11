@@ -1,0 +1,157 @@
+/* Farsight, thème Grimoire : thème clair : parchemin, encre brune, fiches épinglées, sceau de cire pour une étape faite.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="grimoire"] {
+  color-scheme: light;
+  --fs-fond: #e4d9c0;
+  --fs-fond-haut: #dbd0b8;
+  --fs-panneau: #eee5d0;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #ddd5c1;
+  --fs-barre-bas: #e6dcc5;
+  --fs-bloc: #f6efdf;
+  --fs-survol: #e7e1d2;
+  --fs-selection: #e0cfb9;
+  --fs-bordure: #b9a57f;
+  --fs-bordure-forte: #8b7c5f;
+  --fs-separateur: #cebf9f;
+  --fs-accent: #8a4f22;
+  --fs-accent-clair: #5e3112;
+  --fs-texte: #2b2116;
+  --fs-secondaire: #4d3f2e;
+  --fs-attenue: #74644d;
+  --fs-lien: #7a3f12;
+  --fs-succes: #2f6b33;
+  --fs-succes-fond: #cbcaac;
+  --fs-succes-bord: #809c72;
+  --fs-danger: #9b2f22;
+  --fs-danger-fond: #dac1aa;
+  --fs-danger-bord: #bc7c69;
+  --fs-bouton: #ece5d6;
+  --fs-bouton-survol: #ddd7c9;
+  --fs-bouton-actif: #5e3618;
+  --fs-bouton-inactif: #f0e8d5;
+  --fs-principal-haut: #7a4a24;
+  --fs-principal-bas: #5e3618;
+  --fs-principal-survol: #a28066;
+  --fs-encre: #f8efdc;
+  --fs-champ: #e9e1cd;
+  --fs-piste: #e9e1cd;
+  --fs-poignee: #7a4a24;
+  --fs-inter-off: #f7f1e2;
+  --fs-inter-on: #8a5a2b;
+  --fs-inter-poignee-off: #74644d;
+  --fs-defilement-rail: #e7ddc6;
+  --fs-defilement-poignee: #9d8c6c;
+  --fs-bulle: #e7deca;
+  --fs-badge: #f6efdf;
+  --fs-badge-info: #cdd3d2;
+  --fs-badge-magique: #decedc;
+  --fs-halo: rgb(138 79 34 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 25%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 30%);
+  --fs-voile-modal: rgb(228 217 192 / 82%);
+  --pk-dose-panneau: 40%;
+  --pk-dose-bloc: 30%;
+  --pk-dose-lecture: 72%;
+  --at-trait-forme: courbe;
+  --d-police: "Adobe Garamond Pro", Garamond, Georgia, serif;
+  --d-etirement: normal;
+  --d-casse: none;
+  --d-esp: .01em;
+  --d-esp-onglet: .02em;
+  --d-poids: 700;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5z' fill='#8a6a40'/%3E%3C/svg%3E");
+  --d-orn-actif: none;
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #a88f62;
+  --d-fen-ombre: inset 0 0 0 1px #f8f1e2, inset 0 0 0 2px #cdbb94, 0 2px 8px rgb(60 40 10 / 22%);
+  --d-plaque: linear-gradient(180deg, #f7f0df 0%, #ece1c6 100%);
+  --d-plaque-survol: linear-gradient(180deg, #fbf6ea 0%, #f1e7cf 100%);
+  --d-plaque-bord: #a88f62;
+  --d-plaque-bord-survol: #7d6640;
+  --d-plaque-texte: #3a2a18;
+  --d-plaque-ombre-texte: 0 1px 0 rgb(255 255 255 / 60%);
+  --d-relief: inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 -1px 0 rgb(120 90 40 / 18%);
+  --d-creux: inset 0 1px 2px rgb(90 60 20 / 30%);
+  --d-enfonce: #e2d5b6;
+  --d-actif: linear-gradient(180deg, #84522a 0%, #643a1a 100%);
+  --d-actif-bord: #4a2a10;
+  --d-actif-texte: #fbf2de;
+  --d-actif-ombre-texte: 0 1px 0 rgb(0 0 0 / 35%);
+  --d-actif-ombre: inset 0 1px 0 rgb(255 255 255 / 18%), 0 1px 2px rgb(60 30 10 / 35%);
+  --d-bascule-on: linear-gradient(180deg, #84522a, #643a1a);
+  --d-bascule-on-bord: #4a2a10;
+  --d-bascule-on-texte: #fbf2de;
+  --d-champ-bord: #b29c72;
+  --d-chevron: #7a4a24;
+  --d-inter-fond: #e2d6bc;
+  --d-inter-bord: #b29c72;
+  --d-inter-on: linear-gradient(180deg, #8f5a2c, #6b3f1c);
+  --d-inter-on-bord: #4a2a10;
+  --d-inter-poignee: linear-gradient(180deg, #fffaf0, #e9dcc0);
+  --d-inter-poignee-on: linear-gradient(180deg, #fffaf0, #efe2c6);
+  --d-inter-poignee-bord: #8f7347;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #cbb892;
+  --d-selection-barre: #8a4f22;
+  --d-carte-pad: 13px 14px 9px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: #8f7347;
+  --d-carte-bord-survol: #5e4426;
+  --d-carte-bord-journal: #b0742c;
+  --d-carte-bord-choisi: #7a3f12;
+  --d-carte-bord-ici: #c0561e;
+  --d-carte-fente: #faf4e6;
+  --d-carte-plaque: #f0e6cf;
+  --d-carte-plaque-fait: #e6dcc3;
+  --d-carte-lustre: 30%;
+  --d-carte-ombre: 4%;
+  --d-carte-deco: var(--d-epingle) center 1px / 11px 11px no-repeat;
+  --d-carte-h: #7a6646;
+  --d-carte-t: #2b2116;
+  --d-carte-l: #3e3222;
+  --d-titre-texte: #3a2a18;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='#9b2f22'/%3E%3Ccircle cx='9' cy='9' r='5.6' fill='none' stroke='#c75a48' stroke-width='.8'/%3E%3Cpath d='M5.6 9.2 8 11.6 12.6 6.6' fill='none' stroke='#fff3e6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-lien-jointure: round;
+  --d-lien-dessous-aff: none;
+  --d-lien-dessous: none;
+  --d-lien-dessous-l: 0;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: none;
+  --d-lien: #7d5e3a;
+  --d-lien-l: 1.4;
+  --d-lien-tirets: 5 3;
+  --d-lien-decal: 0;
+  --d-lien-bout: round;
+  --d-lien-fait: #2f6b33;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="grimoire"][data-pack][data-theme] .at-c { clip-path: inset(0 round 0px 0px 0px 0px); }
+html[data-design="grimoire"][data-pack][data-theme] .at-c::before { clip-path: inset(0 round 0px 0px 0px 0px); }
+html[data-design="grimoire"][data-pack][data-theme] .at-c::after { clip-path: inset(0 round 0px 0px 0px 0px); }
+html[data-design="grimoire"][data-pack][data-theme] .at-titre { clip-path: inset(0 round 0px 0px 0px 0px); }
+html[data-design="grimoire"][data-pack][data-theme] .at-titre::before { clip-path: inset(0 round 0px 0px 0px 0px); }
+html[data-design="grimoire"][data-pack][data-theme] .at-titre::after { clip-path: inset(0 round 0px 0px 0px 0px); }
+
+/* thème clair : textes des cartes et du détail écrits en couleurs claires dans style.css, foncés ici */
+html[data-design="grimoire"][data-pack][data-theme] .at-ou.dedans, html[data-design="grimoire"][data-pack][data-theme] .at-req b { color: #9b2f22; }
+html[data-design="grimoire"][data-pack][data-theme] .at-ou.dehors, html[data-design="grimoire"][data-pack][data-theme] .at-pnj { color: #3a5566; }
+html[data-design="grimoire"][data-pack][data-theme] .at-pnj.foc { color: #9a5a00; }
+html[data-design="grimoire"][data-pack][data-theme] .at-jr { color: #8a6a10; }
+html[data-design="grimoire"][data-pack][data-theme] :is(.at-src, .at-objs, .at-zn, .at-ou2) { color: #4d3f2e; }
+html[data-design="grimoire"][data-pack][data-theme] .at-obj { color: #2b2116; }
+html[data-design="grimoire"][data-pack][data-theme] .at-conseil { color: #6a5520; }
+html[data-design="grimoire"][data-pack][data-theme] .at-sous li.fait { color: #2f6b33; }
+html[data-design="grimoire"][data-pack][data-theme] .at-req { background: #ebd8c8; border-color: #b6695b; color: #5a1a10; }
+html[data-design="grimoire"][data-pack][data-theme] :is(.at-wh, .at-c a[data-at]) { color: #7a3f12; }
+
+html[data-design="grimoire"] { --d-epingle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='5.4' r='4' fill='#a8362a' stroke='#5e1a12' stroke-width='.9'/%3E%3Ccircle cx='4.8' cy='4.2' r='1.2' fill='#e89a8a'/%3E%3C/svg%3E"); }

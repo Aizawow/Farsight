@@ -2,6 +2,10 @@
 local ADDON, ns = ...
 ns.name = ADDON
 ns.version = "0.1.0"
+-- valeur « secrète » (le jeu les cache en combat et en donjon) : on ne peut ni la comparer ni l'écrire
+function ns.Secret(v)
+  return issecretvalue ~= nil and issecretvalue(v) or false
+end
 
 ---------------------------------------------------------------------------
 -- Événements du jeu et événements internes

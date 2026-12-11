@@ -565,7 +565,11 @@ local function EnJson(compte)
 end
 -- sacs portés, sac de composants compris (Forever en a un : NUM_TOTAL_EQUIPPED_BAG_SLOTS)
 local function Sacs()
-  return EnJson(Compter(0, NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4))
+  local compte = Compter(0, NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4)
+  -- trousseau de clés (Scarlet Key, clé des égouts de Dalaran...) : l'onglet Attune de la page s'en sert
+  local trousseau = (Enum and Enum.BagIndex and Enum.BagIndex.Keyring) or KEYRING_CONTAINER or -2
+  pcall(Compter, trousseau, trousseau, compte)
+  return EnJson(compte)
 end
 -- banque : lue quand elle est ouverte, gardée d'une fois sur l'autre (onglets de banque de Forever, sinon
 -- l'ancienne banque et ses sacs)
@@ -696,7 +700,7 @@ end
 local function StatsSorts()
   local out = {}
   local function mettre(cle, v)
-    if type(v) == "number" and v == v and v > -1e9 and v < 1e9 then
+    if type(v) == "number" and not ns.Secret(v) and v == v and v > -1e9 and v < 1e9 then
       out[#out + 1] = string.format('"%s":%.4f', cle, v)
     end
   end
@@ -777,7 +781,7 @@ local function StatsSorts()
     for i = 1, 60 do
       local a = Lire(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
       if type(a) ~= "table" then break end
-      if type(a.spellId) == "number" then auras[#auras + 1] = tostring(a.spellId) end
+      if type(a.spellId) == "number" and not ns.Secret(a.spellId) then auras[#auras + 1] = tostring(a.spellId) end
     end
   end
   out[#out + 1] = '"auras":[' .. table.concat(auras, ",") .. "]"

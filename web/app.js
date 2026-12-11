@@ -800,7 +800,7 @@ const RAISON_SANS = {
   absente: ["quête propre à Forever, ses objectifs ne sont placés ni par Questie ni par ForeverDB", "Forever-only quest, its objectives are placed by neither Questie nor ForeverDB"],
   instance: ["objectifs dans un donjon ou un raid : voir l'onglet Donjons", "objectives inside a dungeon or raid: see the Dungeons tab"],
   inconnu: ["ni Questie ni ForeverDB ne disent où sont ses objectifs", "neither Questie nor ForeverDB says where its objectives are"],
-  recolte: ["plantes ou minerais : à récolter (Herboristerie, Minage) ou à acheter à l'hôtel des ventes", "herbs or ores: gather them (Herbalism, Mining) or buy them at the auction house"] };
+  recolte: ["plantes, minerais, tissus ou cuirs : à récolter (Herboristerie, Minage, Dépeçage), sur une foule de monstres, ou à l'hôtel des ventes", "herbs, ores, cloth or leather: gather them (Herbalism, Mining, Skinning), from many monsters, or at the auction house"] };
 // la liste « Journal de quêtes » : dessinerEnCours() dans journal.js
 
 // ------------------------------------------------------------------ cartes repliables (flèche des titres)

@@ -85,8 +85,11 @@ function pointsReels(arbres) {
 
 // ------------------------------------------------------------------ dessin
 let derniereVue = "";
+let ongletBulle = "";
 function dessinerVue(force, corpsSeul) {
-  const v = (T.arbres || vue === "donjons" || vue === "simc") ? vue : "carte";
+  const v = (T.arbres || vue === "donjons" || vue === "simc" || vue === "attune") ? vue : "carte";
+  // changement d'onglet : la fiche ouverte (boss, quête...) se ferme, même figée
+  if (v !== ongletBulle) { ongletBulle = v; desepingler(); $("bulle").hidden = true; }
   const carte = v === "carte" || v === "donjons";
   document.querySelectorAll("#vues button").forEach((b) => b.classList.toggle("actif", b.dataset.v === v));
   document.body.classList.toggle("mode-donjons", v === "donjons");
@@ -98,11 +101,14 @@ function dessinerVue(force, corpsSeul) {
   $("legende").hidden = v !== "carte";
   $("titreCarte").hidden = !carte;
   $("etages").hidden = !carte || !$("etages").innerHTML;
-  $("vueTalents").hidden = carte || v === "simc";
+  $("vueTalents").hidden = carte || v === "simc" || v === "attune";
+  $("atListe").hidden = $("atVue").hidden = v !== "attune";
+  document.body.classList.toggle("mode-attune", v === "attune");
   $("vueSimc").hidden = v !== "simc";
   if (v === "simc") { derniereVue = ""; if (typeof dessinerSimcVue === "function") dessinerSimcVue(); }
   $("djListe").hidden = $("djPanneau").hidden = v !== "donjons";
   if (v === "donjons" && typeof dessinerDonjonsVue === "function") dessinerDonjonsVue();
+  if (v === "attune") { derniereVue = ""; if (typeof dessinerAttuneVue === "function") dessinerAttuneVue(); return; }
   if (carte || v === "simc") { if (carte) derniereVue = ""; return; }
   const s = snap();
   // la page se redessine à chaque lecture de l'écran : les arbres seulement s'ils ont changé
@@ -147,6 +153,11 @@ const LEG_CATS = [
 // textes français du client (base\legacy_fr.py) ; l'anglais vient du relevé de l'addon et de hauts_faits.json
 const nomCatLeg = (id, fr, en) => LANGUE === "fr" ? T.legFr?.cats?.[id] || fr : en;
 const nomDefi = (a) => (LANGUE === "fr" && T.legFr?.defis?.[a.id]?.n) || a.n;
+// icône du haut fait (icones/defis/<fdid>.png, base\exporter_icones_defis.py) ; coche verte par-dessus quand il est fait
+const icDefi = (a) => {
+  const ic = T.legFr?.defis?.[a.id]?.ic;
+  return `<span class="leg-ic${ic ? " img" : ""}">${ic ? `<img src="icones/defis/${ic}.png" alt="" loading="lazy">` : a.f ? "" : "★"}${a.f ? `<i class="leg-ic-ok">✔</i>` : ""}</span>`;
+};
 const descDefi = (a) => (LANGUE === "fr" && T.legFr?.defis?.[a.id]?.d) || T.hf?.[a.id]?.desc || "";
 const LEG_CAT_IDS = new Set(LEG_CATS.flatMap((c) => c.sous.map((x) => x[0])));
 // récompenses du compte, à réclamer auprès d'Innkeeper Wiley à Ratchet (Blizzard, Warcraft Tavern)
@@ -227,7 +238,7 @@ function htmlDefis() {
     const crit = a.c?.length > 1 ? a.c : [];
     const nOk = crit.filter((x) => x[1]).length;
     const manque = crit.filter((x) => !x[1]).map((x) => x[0]);
-    return `<div class="leg-defi${a.f ? " fait" : ""}" data-txt="${esc((nomDefi(a) + " " + a.n + " " + desc).toLowerCase())}"><span class="leg-ic">${a.f ? "✔" : "★"}</span>`
+    return `<div class="leg-defi${a.f ? " fait" : ""}" data-txt="${esc((nomDefi(a) + " " + a.n + " " + desc).toLowerCase())}">${icDefi(a)}`
       + `<div class="leg-defi-t"><b>${esc(nomDefi(a))}</b><span class="petit">${esc(desc)}</span>`
       + (crit.length ? `<span class="petit leg-crit"${manque.length ? ` title="${esc(L("Reste : ", "Left: ") + manque.join(", "))}"` : ""}>${nOk} / ${crit.length}${!a.f && manque.length ? ` · ${L("reste", "left")} ${esc(manque.slice(0, 4).join(", "))}${manque.length > 4 ? " …" : ""}` : ""}</span>` : "")
       + `</div><span class="leg-pt">1</span></div>`;

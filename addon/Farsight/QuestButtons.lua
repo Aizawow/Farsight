@@ -177,7 +177,8 @@ local function Cibles()
         if n and not vus[n] and not ObjectifRempli(objs, cle) then vus[n] = true noms[#noms + 1] = n end
       end
       for _, n in ipairs(ns.db and ns.db.learnedMobs and ns.db.learnedMobs[q] or {}) do
-        if not vus[n] then vus[n] = true noms[#noms + 1] = n end
+        -- un nom lu en combat peut être secret : il ne peut pas servir de clé, on le saute
+        if not (issecretvalue and issecretvalue(n)) and not vus[n] then vus[n] = true noms[#noms + 1] = n end
       end
     end
   end

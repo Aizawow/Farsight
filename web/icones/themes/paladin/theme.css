@@ -1,0 +1,155 @@
+/* Farsight, thème Paladin : thème clair : ivoire, or et rose paladin, cartes aux coins entaillés, bouclier rose pour une étape faite, liens d'or droits.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="paladin"] {
+  color-scheme: light;
+  --fs-fond: #e9e3d5;
+  --fs-fond-haut: #e0dacc;
+  --fs-panneau: #f3eee2;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #e2ddd2;
+  --fs-barre-bas: #ebe5d8;
+  --fs-bloc: #faf7ef;
+  --fs-survol: #ebe8e1;
+  --fs-selection: #efd7da;
+  --fs-bordure: #c4ad74;
+  --fs-bordure-forte: #938257;
+  --fs-separateur: #d7c7a0;
+  --fs-accent: #c25588;
+  --fs-accent-clair: #8f2f60;
+  --fs-texte: #2a241a;
+  --fs-secondaire: #4e4535;
+  --fs-attenue: #776b55;
+  --fs-lien: #a83d72;
+  --fs-succes: #2f6b33;
+  --fs-succes-fond: #cfd2be;
+  --fs-succes-bord: #83a17c;
+  --fs-danger: #9b2f22;
+  --fs-danger-fond: #decabc;
+  --fs-danger-bord: #be8073;
+  --fs-bouton: #f0ede5;
+  --fs-bouton-survol: #e1ded7;
+  --fs-bouton-actif: #d9679a;
+  --fs-bouton-inactif: #f4f0e5;
+  --fs-principal-haut: #f6a8c9;
+  --fs-principal-bas: #d9679a;
+  --fs-principal-survol: #f9c2d9;
+  --fs-encre: #3a0d22;
+  --fs-champ: #ede9dd;
+  --fs-piste: #ede9dd;
+  --fs-poignee: #f6a8c9;
+  --fs-inter-off: #faf8f1;
+  --fs-inter-on: #d9679a;
+  --fs-inter-poignee-off: #776b55;
+  --fs-defilement-rail: #ebe6d9;
+  --fs-defilement-poignee: #a79363;
+  --fs-bulle: #ece7db;
+  --fs-badge: #faf7ef;
+  --fs-badge-info: #d0d9df;
+  --fs-badge-magique: #e1d4e8;
+  --fs-halo: rgb(194 85 136 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 25%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 30%);
+  --fs-voile-modal: rgb(233 227 213 / 82%);
+  --pk-dose-panneau: 40%;
+  --pk-dose-bloc: 30%;
+  --pk-dose-lecture: 72%;
+  --at-trait-forme: droit;
+  --d-police: "Felix Titling", "Trajan Pro", Georgia, serif;
+  --d-etirement: normal;
+  --d-casse: uppercase;
+  --d-esp: .08em;
+  --d-esp-onglet: .06em;
+  --d-poids: 700;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M4 1h2v3h3v2H6v3H4V6H1V4h3z' fill='#c59a35' stroke='#7a5a12' stroke-width='.6'/%3E%3C/svg%3E");
+  --d-orn-actif: none;
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #b89a52;
+  --d-fen-ombre: inset 0 0 0 1px #fffaf0, inset 0 0 0 2px #e2cf9c, 0 2px 8px rgb(80 60 10 / 20%);
+  --d-plaque: linear-gradient(180deg, #fffcf4 0%, #f1e7cc 100%);
+  --d-plaque-survol: linear-gradient(180deg, #ffffff 0%, #f6edd6 100%);
+  --d-plaque-bord: #c1a35a;
+  --d-plaque-bord-survol: #8a6a1e;
+  --d-plaque-texte: #3a2e14;
+  --d-plaque-ombre-texte: 0 1px 0 #fff;
+  --d-relief: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(140 110 40 / 18%);
+  --d-creux: inset 0 1px 2px rgb(110 80 20 / 28%);
+  --d-enfonce: #ece0c0;
+  --d-actif: linear-gradient(180deg, #f8b8d3 0%, #ec8ab5 55%, #d46a9b 100%);
+  --d-actif-bord: #9a3a68;
+  --d-actif-texte: #3a0d22;
+  --d-actif-ombre-texte: 0 1px 0 rgb(255 255 255 / 45%);
+  --d-actif-ombre: inset 0 1px 0 #ffe6f1, 0 1px 2px rgb(110 30 70 / 35%);
+  --d-bascule-on: linear-gradient(180deg, #ec8ab5, #d46a9b);
+  --d-bascule-on-bord: #9a3a68;
+  --d-bascule-on-texte: #3a0d22;
+  --d-champ-bord: #c4ad74;
+  --d-chevron: #a83d72;
+  --d-inter-fond: #e8dfc8;
+  --d-inter-bord: #c4ad74;
+  --d-inter-on: linear-gradient(180deg, #ec8ab5, #d46a9b);
+  --d-inter-on-bord: #9a3a68;
+  --d-inter-poignee: linear-gradient(180deg, #ffffff, #e9e0c8);
+  --d-inter-poignee-on: linear-gradient(180deg, #ffffff, #fbe6ef);
+  --d-inter-poignee-bord: #9a7628;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #dccb9e;
+  --d-selection-barre: #d9679a;
+  --d-carte-pad: 10px 15px 9px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #ecd383 0%, #c9a245 50%, #9a7628 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #f7e2a0, #d9b45a 50%, #ad8830);
+  --d-carte-bord-journal: linear-gradient(180deg, #8fb0d0, #5a7fa6 50%, #3a5a7d);
+  --d-carte-bord-choisi: linear-gradient(180deg, #f39ac0, #c25588 50%, #8f2f60);
+  --d-carte-bord-ici: linear-gradient(180deg, #f0a060, #d0702a 50%, #9a4a12);
+  --d-carte-fente: #fdf9ef;
+  --d-carte-plaque: #f4eddb;
+  --d-carte-plaque-fait: #ebe4d2;
+  --d-carte-lustre: 40%;
+  --d-carte-ombre: 4%;
+  --d-carte-deco: none;
+  --d-carte-h: #8a7a55;
+  --d-carte-t: #2a241a;
+  --d-carte-l: #3e3626;
+  --d-titre-texte: #3a2e14;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.2 15.6 3.6V9c0 3.6-2.8 6.3-6.6 7.8C5.2 15.3 2.4 12.6 2.4 9V3.6z' fill='#f2a3c6' stroke='#a8842c' stroke-width='1.2'/%3E%3Cpath d='M5.8 9 8.1 11.3 12.3 6.6' fill='none' stroke='#5a1838' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-lien-jointure: miter;
+  --d-lien-dessous-aff: none;
+  --d-lien-dessous: none;
+  --d-lien-dessous-l: 0;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: none;
+  --d-lien: #c9a245;
+  --d-lien-l: 1.8;
+  --d-lien-tirets: none;
+  --d-lien-decal: 0;
+  --d-lien-bout: butt;
+  --d-lien-fait: #2f6b33;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="paladin"][data-pack][data-theme] .at-c { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+html[data-design="paladin"][data-pack][data-theme] .at-c::before { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+html[data-design="paladin"][data-pack][data-theme] .at-c::after { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+html[data-design="paladin"][data-pack][data-theme] .at-titre { clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+html[data-design="paladin"][data-pack][data-theme] .at-titre::before { clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+html[data-design="paladin"][data-pack][data-theme] .at-titre::after { clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+
+/* thème clair : textes des cartes et du détail écrits en couleurs claires dans style.css, foncés ici */
+html[data-design="paladin"][data-pack][data-theme] .at-ou.dedans, html[data-design="paladin"][data-pack][data-theme] .at-req b { color: #9b2f22; }
+html[data-design="paladin"][data-pack][data-theme] .at-ou.dehors, html[data-design="paladin"][data-pack][data-theme] .at-pnj { color: #485583; }
+html[data-design="paladin"][data-pack][data-theme] .at-pnj.foc { color: #9a5a00; }
+html[data-design="paladin"][data-pack][data-theme] .at-jr { color: #8a6a10; }
+html[data-design="paladin"][data-pack][data-theme] :is(.at-src, .at-objs, .at-zn, .at-ou2) { color: #4e4535; }
+html[data-design="paladin"][data-pack][data-theme] .at-obj { color: #2a241a; }
+html[data-design="paladin"][data-pack][data-theme] .at-conseil { color: #6a5520; }
+html[data-design="paladin"][data-pack][data-theme] .at-sous li.fait { color: #2f6b33; }
+html[data-design="paladin"][data-pack][data-theme] .at-req { background: #efdfd6; border-color: #b86b60; color: #5a1a10; }
+html[data-design="paladin"][data-pack][data-theme] :is(.at-wh, .at-c a[data-at]) { color: #a83d72; }

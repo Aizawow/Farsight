@@ -2,7 +2,9 @@
 -- sur l'écran (place gardée dans ns.db.iconePos). Se cache avec la case « Icône Farsight » des options.
 local _, ns = ...
 
-local b = CreateFrame("Button", "FarsightIcone", UIParent)
+-- attachée à la mini-carte (même si on la déplace ailleurs) : les addons qui regroupent les boutons de la
+-- mini-carte (OneForAll...) ne cherchent que parmi ses enfants
+local b = CreateFrame("Button", "FarsightIcone", Minimap or UIParent)
 b:SetSize(32, 32)
 b:SetFrameStrata("MEDIUM")
 b:SetFrameLevel(8)

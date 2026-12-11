@@ -1,0 +1,1549 @@
+/* Farsight. Charger cette feuille après style.css.
+   Les trois textures utilisent --tex, déclaré dans style.css pour chaque thème. */
+
+html[data-theme="pierre"] {
+  --fs-fond: #101316;
+  --fs-fond-haut: #252a2d;
+  --fs-panneau: #252b2f;
+  --fs-voile-haut: rgb(39 49 55 / 74%);
+  --fs-voile-bas: rgb(26 33 37 / 69%);
+  --fs-barre-haut: rgb(42 50 55 / 87%);
+  --fs-barre-bas: rgb(20 25 29 / 92%);
+  --fs-bloc: #191f23;
+  --fs-survol: #293237;
+  --fs-selection: #353125;
+  --fs-bordure: #4a565d;
+  --fs-bordure-forte: #8f9ca3;
+  --fs-separateur: #414b50;
+  --fs-accent: #ead09a;
+  --fs-accent-clair: #fff0cb;
+  --fs-texte: #f5f2e9;
+  --fs-secondaire: #d5dad9;
+  --fs-attenue: #c2ccd0;
+  --fs-lien: #a8d7f0;
+  --fs-succes: #b0e8c4;
+  --fs-succes-fond: #1c322a;
+  --fs-succes-bord: #79ad93;
+  --fs-danger: #ffc1b5;
+  --fs-danger-fond: #4d2826;
+  --fs-danger-bord: #cf8d81;
+  --fs-bouton: #273138;
+  --fs-bouton-survol: #323e45;
+  --fs-bouton-actif: #20282d;
+  --fs-bouton-inactif: #1b2227;
+  --fs-principal-haut: #f3dfb2;
+  --fs-principal-bas: #bc985e;
+  --fs-principal-survol: #fff0cc;
+  --fs-encre: #201910;
+  --fs-champ: #151b1f;
+  --fs-piste: #11171b;
+  --fs-poignee: #c7a670;
+  --fs-inter-off: #3f4a51;
+  --fs-inter-on: #886b3f;
+  --fs-inter-poignee-off: #a9b5b9;
+  --fs-defilement-rail: #141a1e;
+  --fs-defilement-poignee: #74878e;
+  --fs-bulle: #151b1f;
+  --fs-badge: #141a1e;
+  --fs-badge-info: #20333e;
+  --fs-badge-magique: #262735;
+  --fs-halo: rgb(234 208 154 / 28%);
+  --fs-ombre: 0 2px 8px rgb(3 6 8 / 42%);
+  --fs-ombre-flottante: 0 8px 26px rgb(3 6 8 / 72%);
+  --fs-voile-modal: rgb(8 12 15 / 84%);
+  --fs-icone-chevron: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23ead09a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 1 4 4 4-4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-fleche: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23ead09a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 5 4-4 4 4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-loupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23ead09a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%276.5%27 cy=%276.5%27 r=%274.6%27 stroke-width=%271.8%27/%3E%3Cpath d=%27m10 10 4.2 4.2%27 stroke-width=%272%27/%3E%3C/svg%3E");
+  --fs-icone-croix: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23ead09a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m3 3 10 10M13 3 3 13%27 stroke-width=%272.2%27/%3E%3C/svg%3E");
+}
+
+html[data-theme="cuir"] {
+  --fs-fond: #18100e;
+  --fs-fond-haut: #38231c;
+  --fs-panneau: #39261e;
+  --fs-voile-haut: rgb(66 39 28 / 54%);
+  --fs-voile-bas: rgb(41 25 21 / 43%);
+  --fs-barre-haut: rgb(66 39 30 / 81%);
+  --fs-barre-bas: rgb(34 21 17 / 90%);
+  --fs-bloc: #291c17;
+  --fs-survol: #3d2a22;
+  --fs-selection: #432a20;
+  --fs-bordure: #6d4b3b;
+  --fs-bordure-forte: #b58b75;
+  --fs-separateur: #563b30;
+  --fs-accent: #f2ba94;
+  --fs-accent-clair: #ffdec4;
+  --fs-texte: #fff0e5;
+  --fs-secondaire: #ebd0bf;
+  --fs-attenue: #d5b9ab;
+  --fs-lien: #b6dbec;
+  --fs-succes: #bee6ac;
+  --fs-succes-fond: #283525;
+  --fs-succes-bord: #8eac7b;
+  --fs-danger: #ffbead;
+  --fs-danger-fond: #572b25;
+  --fs-danger-bord: #cf897a;
+  --fs-bouton: #3b271f;
+  --fs-bouton-survol: #4e3429;
+  --fs-bouton-actif: #30211b;
+  --fs-bouton-inactif: #281c18;
+  --fs-principal-haut: #ffd1af;
+  --fs-principal-bas: #ca865f;
+  --fs-principal-survol: #ffe2cc;
+  --fs-encre: #25160e;
+  --fs-champ: #211713;
+  --fs-piste: #1c120f;
+  --fs-poignee: #d69572;
+  --fs-inter-off: #4d3a31;
+  --fs-inter-on: #9c6249;
+  --fs-inter-poignee-off: #b49889;
+  --fs-defilement-rail: #1e1512;
+  --fs-defilement-poignee: #a5745c;
+  --fs-bulle: #241916;
+  --fs-badge: #241915;
+  --fs-badge-info: #27343a;
+  --fs-badge-magique: #342431;
+  --fs-halo: rgb(242 186 148 / 29%);
+  --fs-ombre: 0 2px 8px rgb(13 5 3 / 47%);
+  --fs-ombre-flottante: 0 8px 26px rgb(13 5 3 / 73%);
+  --fs-voile-modal: rgb(17 8 6 / 85%);
+  --fs-icone-chevron: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23f2ba94%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 1 4 4 4-4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-fleche: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23f2ba94%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 5 4-4 4 4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-loupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23f2ba94%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%276.5%27 cy=%276.5%27 r=%274.6%27 stroke-width=%271.8%27/%3E%3Cpath d=%27m10 10 4.2 4.2%27 stroke-width=%272%27/%3E%3C/svg%3E");
+  --fs-icone-croix: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23f2ba94%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m3 3 10 10M13 3 3 13%27 stroke-width=%272.2%27/%3E%3C/svg%3E");
+}
+
+html[data-theme="parchemin"] {
+  --fs-fond: #1d1813;
+  --fs-fond-haut: #3d3224;
+  --fs-panneau: #352b1f;
+  --fs-voile-haut: rgb(59 46 32 / 58%);
+  --fs-voile-bas: rgb(44 34 24 / 50%);
+  --fs-barre-haut: rgb(61 48 32 / 84%);
+  --fs-barre-bas: rgb(37 28 20 / 88%);
+  --fs-bloc: #2b241c;
+  --fs-survol: #382d21;
+  --fs-selection: #3e3120;
+  --fs-bordure: #715f46;
+  --fs-bordure-forte: #b49c78;
+  --fs-separateur: #61503a;
+  --fs-accent: #ffe4ab;
+  --fs-accent-clair: #fff3d4;
+  --fs-texte: #fff5e3;
+  --fs-secondaire: #ebdcc2;
+  --fs-attenue: #d8c8ad;
+  --fs-lien: #c1dce7;
+  --fs-succes: #cee8ae;
+  --fs-succes-fond: #293422;
+  --fs-succes-bord: #95aa73;
+  --fs-danger: #ffc4af;
+  --fs-danger-fond: #562e23;
+  --fs-danger-bord: #d09379;
+  --fs-bouton: #3f3326;
+  --fs-bouton-survol: #463827;
+  --fs-bouton-actif: #33291e;
+  --fs-bouton-inactif: #2d251c;
+  --fs-principal-haut: #fff1cd;
+  --fs-principal-bas: #dbac70;
+  --fs-principal-survol: #fff6e2;
+  --fs-encre: #271b11;
+  --fs-champ: #251e17;
+  --fs-piste: #201912;
+  --fs-poignee: #e1bc81;
+  --fs-inter-off: #514438;
+  --fs-inter-on: #957749;
+  --fs-inter-poignee-off: #c2af93;
+  --fs-defilement-rail: #211a14;
+  --fs-defilement-poignee: #a99069;
+  --fs-bulle: #271f18;
+  --fs-badge: #271f17;
+  --fs-badge-info: #2c3639;
+  --fs-badge-magique: #382a35;
+  --fs-halo: rgb(255 228 171 / 30%);
+  --fs-ombre: 0 2px 8px rgb(16 9 5 / 43%);
+  --fs-ombre-flottante: 0 8px 26px rgb(16 9 5 / 73%);
+  --fs-voile-modal: rgb(21 14 9 / 84%);
+  --fs-icone-chevron: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23ffe4ab%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 1 4 4 4-4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-fleche: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23ffe4ab%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 5 4-4 4 4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-loupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23ffe4ab%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%276.5%27 cy=%276.5%27 r=%274.6%27 stroke-width=%271.8%27/%3E%3Cpath d=%27m10 10 4.2 4.2%27 stroke-width=%272%27/%3E%3C/svg%3E");
+  --fs-icone-croix: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23ffe4ab%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m3 3 10 10M13 3 3 13%27 stroke-width=%272.2%27/%3E%3C/svg%3E");
+}
+
+/* Surfaces et éclairage communs. La spécificité du préfixe rejoint celle des fonds dans style.css. */
+html[data-pack][data-theme] {
+  color-scheme: dark;
+  --fs-carte-texte: var(--texte);
+  --fs-carte-or: var(--or);
+  --fs-carte-gris: var(--gris);
+  --fs-fond-app: radial-gradient(ellipse at 42% 0%, var(--fs-fond-haut), var(--fs-fond) 74%);
+  --fs-fond-vue: linear-gradient(180deg, transparent, color-mix(in srgb, var(--fs-fond) 36%, transparent));
+  --fs-grain: linear-gradient(175deg, var(--fs-voile-haut), var(--fs-voile-bas)),
+    var(--tex) 0 0 / 512px repeat, var(--fs-panneau);
+  --fs-grain-barre: linear-gradient(180deg, var(--fs-barre-haut), var(--fs-barre-bas)),
+    var(--tex) 0 50% / 384px repeat, var(--fs-fond);
+  --fs-reflet: color-mix(in srgb, var(--fs-accent-clair) 9%, transparent);
+  --fs-ombre-biseau: inset 0 1px 0 var(--fs-reflet);
+  --fs-ombre-creuse: inset 0 1px 4px color-mix(in srgb, var(--fs-fond) 58%, black);
+  --fs-ombre-panneau: var(--fs-ombre-biseau), var(--fs-ombre);
+  --fs-incrustation: inset 0 0 0 1px var(--fs-bordure-forte);
+  --fs-fond-bulle: linear-gradient(175deg, color-mix(in srgb, var(--fs-bulle) 85%, var(--fs-panneau)), var(--fs-bulle));
+  --fs-fond-principal: linear-gradient(180deg, var(--fs-principal-haut), var(--fs-principal-bas));
+  --fs-fond-principal-survol: linear-gradient(180deg, var(--fs-principal-survol), var(--fs-principal-bas));
+  --fs-fond-principal-actif: linear-gradient(180deg, var(--fs-principal-bas), var(--fs-principal-haut));
+  --fs-bord-principal: color-mix(in srgb, var(--fs-principal-bas) 68%, var(--fs-accent-clair));
+  --fs-champ-fond: linear-gradient(180deg, var(--fs-champ), color-mix(in srgb, var(--fs-champ) 79%, var(--fs-panneau)));
+  --fs-bord-champ: color-mix(in srgb, var(--fs-bordure-forte) 84%, var(--fs-champ));
+  --fs-ligne-active: color-mix(in srgb, var(--fs-survol) 48%, var(--fs-selection));
+  --fs-danger-survol: color-mix(in srgb, var(--fs-danger-fond) 88%, var(--fs-danger));
+  --fs-succes-survol: color-mix(in srgb, var(--fs-succes-fond) 89%, var(--fs-succes));
+  --fs-fond-difficulte: #130f0f;
+}
+
+html[data-pack][data-theme] body,
+html[data-pack][data-theme] body.vue-fond {
+  --fond: var(--fs-fond);
+  --panneau: var(--fs-panneau);
+  --texte: var(--fs-texte);
+  --gris: var(--fs-attenue);
+  --or: var(--fs-accent);
+  background: var(--fs-fond-app);
+  color: var(--fs-texte);
+}
+
+html[data-pack][data-theme] :is(.vue-talents, .vue-simc, .at-arbre) {
+  background: var(--fs-fond-vue);
+}
+
+/* Valeurs d'origine pour les couches et les libellés vectoriels de la carte. */
+html[data-pack][data-theme] #carteSvg {
+  --texte: var(--fs-carte-texte);
+  --or: var(--fs-carte-or);
+  --gris: var(--fs-carte-gris);
+  color: var(--texte);
+}
+
+html[data-pack][data-theme] .barre {
+  background: var(--fs-grain-barre);
+  border-bottom-color: var(--fs-bordure);
+  box-shadow: var(--fs-ombre);
+}
+
+html[data-pack][data-theme] .barre :is(.petit, .version-app):not(.lien) {
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] .statut {
+  background: var(--fs-badge);
+  color: var(--fs-secondaire);
+  box-shadow: inset 0 0 0 1px var(--fs-bordure);
+}
+
+html[data-pack][data-theme] .statut.ok {
+  background: var(--fs-succes-fond);
+  color: var(--fs-succes);
+  box-shadow: inset 0 0 0 1px var(--fs-succes-bord);
+}
+
+html[data-pack][data-theme] .statut.perdu {
+  background: var(--fs-danger-fond);
+  color: var(--fs-danger);
+  box-shadow: inset 0 0 0 1px var(--fs-danger-bord);
+}
+
+html[data-pack][data-theme] .statut.attente {
+  background: var(--fs-selection);
+  color: var(--fs-accent-clair);
+  box-shadow: var(--fs-incrustation);
+}
+
+/* Boutons, onglets et filtres */
+html[data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql)) {
+  --fs-bouton-surface: var(--fs-bouton);
+  background: linear-gradient(180deg, var(--fs-reflet), transparent), var(--fs-bouton-surface);
+  border-color: var(--fs-bordure);
+  color: var(--fs-texte);
+  box-shadow: var(--fs-ombre-biseau);
+}
+
+html[data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql, :disabled, [aria-disabled="true"])):hover {
+  --fs-bouton-surface: var(--fs-bouton-survol);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql, :disabled, [aria-disabled="true"])):active {
+  --fs-bouton-surface: var(--fs-bouton-actif);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] :is(.langue, .onglets, .vuesmet, .leg-onglets, .choix-mode) {
+  border-color: var(--fs-bordure);
+}
+
+html[data-pack][data-theme] .langue button {
+  background: var(--fs-bouton-surface);
+  color: var(--fs-secondaire);
+  box-shadow: none;
+}
+
+html[data-pack][data-theme] #vues button.actif:not(:disabled),
+html[data-pack][data-theme] :is(.vuesmet, .choix-mode) button.actif:not(:disabled),
+html[data-pack][data-theme] .etage.actif:not(:disabled),
+html[data-pack][data-theme] :is(#suivre, #dossierOk, .sc-lancer, .maj-dispo):not(:disabled, [aria-disabled="true"]) {
+  background: var(--fs-fond-principal);
+  color: var(--fs-encre);
+  border-color: var(--fs-bord-principal);
+  box-shadow: var(--fs-ombre-biseau), var(--fs-ombre);
+  text-shadow: none;
+}
+
+html[data-pack][data-theme] #vues button.actif:not(:disabled):hover,
+html[data-pack][data-theme] :is(.vuesmet, .choix-mode) button.actif:not(:disabled):hover,
+html[data-pack][data-theme] .etage.actif:not(:disabled):hover,
+html[data-pack][data-theme] :is(#suivre, #dossierOk, .sc-lancer, .maj-dispo):not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--fs-fond-principal-survol);
+  border-color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] #vues button.actif:not(:disabled):active,
+html[data-pack][data-theme] :is(.vuesmet, .choix-mode) button.actif:not(:disabled):active,
+html[data-pack][data-theme] .etage.actif:not(:disabled):active,
+html[data-pack][data-theme] :is(#suivre, #dossierOk, .sc-lancer, .maj-dispo):not(:disabled, [aria-disabled="true"]):active {
+  background: var(--fs-fond-principal-actif);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] :is(.onglets, .leg-onglets, .langue) button.actif:not(:disabled),
+html[data-pack][data-theme] .sc-filtre.on:not(:disabled) {
+  background: var(--fs-selection);
+  border-color: var(--fs-bordure-forte);
+  color: var(--fs-accent-clair);
+  box-shadow: var(--fs-incrustation);
+}
+
+html[data-pack][data-theme] :is(.onglets, .leg-onglets, .langue) button.actif:not(:disabled):hover,
+html[data-pack][data-theme] .sc-filtre.on:not(:disabled):hover {
+  background: var(--fs-ligne-active);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] :is(.onglets, .leg-onglets, .langue) button.actif:not(:disabled):active,
+html[data-pack][data-theme] .sc-filtre.on:not(:disabled):active {
+  background: var(--fs-bouton-actif);
+}
+
+html[data-pack][data-theme] :is(#suivre, .dj-suivre, .bascule).actif:not(:disabled) {
+  background: var(--fs-succes-fond);
+  border-color: var(--fs-succes-bord);
+  color: var(--fs-succes);
+  box-shadow: var(--fs-ombre-biseau);
+}
+
+html[data-pack][data-theme] :is(#suivre, .dj-suivre, .bascule).actif:not(:disabled):hover {
+  background: var(--fs-succes-survol);
+}
+
+html[data-pack][data-theme] :is(#suivre, .dj-suivre, .bascule).actif:not(:disabled):active {
+  background: var(--fs-succes-fond);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] :is(.at-zoom-x, .mon-build .mb-suppr.sur):not(:disabled) {
+  background: var(--fs-danger-fond);
+  border-color: var(--fs-danger-bord);
+  color: var(--fs-danger);
+}
+
+html[data-pack][data-theme] :is(.at-zoom-x, .mon-build .mb-suppr.sur):not(:disabled):hover {
+  background: var(--fs-danger-survol);
+  border-color: var(--fs-danger);
+}
+
+html[data-pack][data-theme] :is(.at-zoom-x, .mon-build .mb-suppr.sur):not(:disabled):active {
+  background: var(--fs-danger-fond);
+}
+
+html[data-pack][data-theme] :is(button, .sc-filtre, .etage):is(:disabled, [aria-disabled="true"]) {
+  --fs-bouton-surface: var(--fs-bouton-inactif);
+  background: var(--fs-bouton-inactif);
+  border-color: var(--fs-bordure);
+  color: var(--fs-attenue);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Les libellés inactifs ont leur propre couleur, sans atténuation cumulée. */
+html[data-pack][data-theme] :is(.maj-dispo, .mes-builds .sauver-build):disabled {
+  opacity: 1;
+}
+
+html[data-pack][data-theme] :is(button, a, summary, select, input, .talent, .sc-filtre, .etage):focus-visible {
+  outline: 2px solid var(--fs-accent-clair);
+  outline-offset: 2px;
+}
+
+html[data-pack][data-theme] :is(.langue, .num-fleches) button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Champs et contrôles natifs. Les tailles et placements des icônes suivent style.css. */
+html[data-pack][data-theme] :is(select, input:is([type="text"], [type="number"], [type="search"])),
+html[data-pack][data-theme] .zoomctl #zoomVal {
+  background: var(--fs-champ-fond);
+  color: var(--fs-texte);
+  border-color: var(--fs-bord-champ);
+  box-shadow: var(--fs-ombre-creuse);
+  caret-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] select {
+  background: var(--fs-icone-chevron) right 8px center / 10px 6px no-repeat, var(--fs-champ-fond);
+}
+
+html[data-pack][data-theme] select.dj-choix {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] select option {
+  background: var(--fs-champ);
+  color: var(--fs-texte);
+}
+
+html[data-pack][data-theme] select option:disabled {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] input[type="search"] {
+  background: var(--fs-icone-loupe) 9px center / 14px 14px no-repeat, var(--fs-champ-fond);
+}
+
+html[data-pack][data-theme] input[type="search"]::-webkit-search-cancel-button {
+  background-image: var(--fs-icone-croix);
+}
+
+html[data-pack][data-theme] input:is([type="text"], [type="number"], [type="search"])::placeholder {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] :is(select, input:is([type="text"], [type="number"], [type="search"])):not(:disabled):hover,
+html[data-pack][data-theme] .zoomctl #zoomVal:hover {
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(select, input:is([type="text"], [type="number"], [type="search"])):focus,
+html[data-pack][data-theme] .zoomctl #zoomVal:focus {
+  border-color: var(--fs-accent);
+  box-shadow: var(--fs-ombre-creuse), 0 0 0 2px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .zoomctl #zoomVal:focus-visible {
+  outline: 2px solid var(--fs-accent-clair);
+  outline-offset: 2px;
+}
+
+html[data-pack][data-theme] :is(select, input:is([type="text"], [type="number"], [type="search"])):disabled {
+  color: var(--fs-attenue);
+  border-color: var(--fs-bordure);
+  box-shadow: none;
+}
+
+html[data-pack][data-theme] select:disabled {
+  background: var(--fs-icone-chevron) right 8px center / 10px 6px no-repeat, var(--fs-bouton-inactif);
+}
+
+html[data-pack][data-theme] input:is([type="text"], [type="number"]):disabled {
+  background: var(--fs-bouton-inactif);
+}
+
+html[data-pack][data-theme] input[type="search"]:disabled {
+  background: var(--fs-icone-loupe) 9px center / 14px 14px no-repeat, var(--fs-bouton-inactif);
+}
+
+html[data-pack][data-theme] .num-fleches,
+html[data-pack][data-theme] .num-fleches button + button {
+  border-color: var(--fs-separateur);
+}
+
+html[data-pack][data-theme] .num-fleches button {
+  background: var(--fs-icone-fleche) center / 8px 5px no-repeat, var(--fs-bouton-surface);
+  box-shadow: none;
+}
+
+html[data-pack][data-theme] .num-fleches button:active {
+  background-color: var(--fs-bouton-actif);
+}
+
+html[data-pack][data-theme] .num-fleches button:is(:disabled, [aria-disabled="true"]) {
+  background: var(--fs-icone-fleche) center / 8px 5px no-repeat, var(--fs-bouton-inactif);
+}
+
+html[data-pack][data-theme] input[type="checkbox"]:not(.case input):not(.sc-bascule input) {
+  accent-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] :is(.case input[type="checkbox"], .sc-bascule input + i) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fs-inter-off) 69%, var(--fs-fond)), var(--fs-inter-off));
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--fs-bordure-forte), var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] :is(.case input[type="checkbox"]:checked, .sc-bascule input:checked + i) {
+  background: linear-gradient(180deg, var(--fs-inter-on), color-mix(in srgb, var(--fs-inter-on) 74%, var(--fs-poignee)));
+  box-shadow: inset 0 0 0 1px var(--fs-poignee), var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] :is(.case input[type="checkbox"], .sc-bascule input + i)::after {
+  background: radial-gradient(circle at 38% 30%, var(--fs-texte), var(--fs-inter-poignee-off) 49%, var(--fs-inter-off));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--fs-fond), var(--fs-ombre);
+}
+
+html[data-pack][data-theme] :is(.case input[type="checkbox"]:checked, .sc-bascule input:checked + i)::after {
+  background: radial-gradient(circle at 38% 30%, var(--fs-accent-clair), var(--fs-poignee) 49%, var(--fs-inter-on));
+}
+
+html[data-pack][data-theme] :is(.case input[type="checkbox"]:focus-visible, .sc-bascule input:focus-visible + i) {
+  outline: 2px solid var(--fs-accent-clair);
+  outline-offset: 2px;
+}
+
+html[data-pack][data-theme] input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--fs-inter-on), var(--fs-accent)) 0 0 / var(--pct, 50%) 100% no-repeat, var(--fs-piste);
+  border-color: var(--fs-bordure);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] input[type="range"]::-webkit-slider-thumb {
+  background: radial-gradient(circle at 38% 28%, var(--fs-accent-clair), var(--fs-poignee) 48%, var(--fs-inter-on));
+  border-color: var(--fs-fond);
+  box-shadow: var(--fs-ombre);
+}
+
+html[data-pack][data-theme] input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--fs-accent-clair), 0 0 6px var(--fs-halo);
+}
+
+/* Barres de défilement Chromium, avec les dimensions déjà définies par Farsight. */
+html[data-pack][data-theme]::-webkit-scrollbar-track,
+html[data-pack][data-theme] ::-webkit-scrollbar-track {
+  background: var(--fs-defilement-rail);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme]::-webkit-scrollbar-thumb,
+html[data-pack][data-theme] ::-webkit-scrollbar-thumb {
+  --fs-grip: color-mix(in srgb, var(--fs-accent-clair) 75%, transparent);
+  --fs-metal-defilement: color-mix(in srgb, var(--fs-defilement-poignee) 75%, var(--fs-accent-clair));
+  background: repeating-linear-gradient(0deg, var(--fs-grip) 0 1px, transparent 1px 3px) center / 6px 7px no-repeat,
+    linear-gradient(90deg, var(--fs-defilement-poignee), var(--fs-metal-defilement), var(--fs-defilement-poignee));
+  border-color: var(--fs-defilement-rail);
+  box-shadow: var(--fs-ombre-biseau);
+}
+
+html[data-pack][data-theme]::-webkit-scrollbar-thumb:horizontal,
+html[data-pack][data-theme] ::-webkit-scrollbar-thumb:horizontal {
+  background: repeating-linear-gradient(90deg, var(--fs-grip) 0 1px, transparent 1px 3px) center / 7px 6px no-repeat,
+    linear-gradient(180deg, var(--fs-defilement-poignee), var(--fs-metal-defilement), var(--fs-defilement-poignee));
+}
+
+html[data-pack][data-theme]::-webkit-scrollbar-thumb:hover,
+html[data-pack][data-theme] ::-webkit-scrollbar-thumb:hover {
+  box-shadow: var(--fs-incrustation);
+}
+
+html[data-pack][data-theme]::-webkit-scrollbar-thumb:active,
+html[data-pack][data-theme] ::-webkit-scrollbar-thumb:active {
+  box-shadow: inset 0 0 0 1px var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme]::-webkit-scrollbar-corner,
+html[data-pack][data-theme] ::-webkit-scrollbar-corner {
+  background: var(--fs-defilement-rail);
+}
+
+/* Panneaux, titres et niveaux de lecture */
+html[data-pack][data-theme] :is(.carteau, .dj-liste, .dj-panneau, .at-liste, .at-vue, .tal-presets, .mes-builds, .talents-bas, .leg-fen, .sc-fiche, .sc-carte) {
+  background: var(--fs-grain);
+  border-color: var(--fs-bordure);
+  box-shadow: var(--fs-ombre-panneau);
+}
+
+html[data-pack][data-theme] .leg-fen {
+  border-color: var(--fs-bordure-forte);
+  box-shadow: inset 0 0 0 1px var(--fs-fond), var(--fs-ombre);
+}
+
+html[data-pack][data-theme] :is(.dj-tete, .at-tete) {
+  background: var(--fs-grain);
+  border-bottom-color: var(--fs-separateur);
+}
+
+html[data-pack][data-theme] .arbre {
+  background-color: var(--fs-panneau);
+  border-color: var(--fs-bordure);
+}
+
+html[data-pack][data-theme] .leg-fen .arbre {
+  box-shadow: inset 0 0 0 2000px rgb(0 0 0 / 35%), var(--fs-ombre-biseau);
+}
+
+html[data-pack][data-theme] .leg-fen :is(.tal-presets, .mes-builds, .talents-bas, .carteau),
+html[data-pack][data-theme] :is(.at-detail, .at-c, .boss-b, .leg-carte, .leg-defi, .sc-totaux, .sc-bloc-l span, .fd-info, .sc-acc) {
+  background: var(--fs-bloc);
+  border-color: var(--fs-bordure);
+  box-shadow: var(--fs-ombre-biseau);
+}
+
+html[data-pack][data-theme] :is(.boss-t, .sect-t, .at-cat-t, .at-af, .leg-cat, .dj-l, .at-l) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-pack][data-theme] :is(h3, h4, .sc-h, .sc-mini, .sc-bloc-t, .sc-tot-t i, .sc-tot-t b, .dj-nom, .at-titre, .leg-tete h2,
+  .tal-presets .sous-titre, .mes-builds .sous-titre, .groupe > .sous-titre.pli, .at-cat-t, .fq-h, .fd-info b, .at-d-s > b):not(:where(
+  .nom-perso, .djcl-n, .gris, .vert, .jaune, .orange, .rouge, .q0, .q1, .q2, .q3, .q4, .q5, .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .sc-h {
+  background-image: linear-gradient(90deg, transparent, var(--fs-bordure-forte), transparent);
+}
+
+html[data-pack][data-theme] .sc-carte.sc-volet:not([open]) > summary.sc-h {
+  background-image: none;
+}
+
+html[data-pack][data-theme] .pli::after,
+html[data-pack][data-theme] .sc-volet > summary::after {
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .sc-acc summary::after {
+  background: var(--fs-icone-chevron) center / 10px 6px no-repeat;
+}
+
+html[data-pack][data-theme] .fq-chevron {
+  background-image: var(--fs-icone-chevron);
+}
+
+html[data-pack][data-theme] :is(.leg-tete, .dj-sous, .djq-t, .djcl, .groupe, .resume, .rec, .meth-et, .etapes, .etape, .ligne-at,
+  .fq-tete, .fq-h, .fq-pied, .sc-porte, .sc-dj, .sc-sous-liste, .sc-totaux .sc-tot:nth-child(even) > span:first-child,
+  .sc-table :is(th, td), .bulle .suite, .at-af),
+html[data-pack][data-theme] #liste .q,
+html[data-pack][data-theme] .vue-talents .etape {
+  border-color: var(--fs-separateur);
+}
+
+html[data-pack][data-theme] .leg-sep {
+  background-color: var(--fs-separateur);
+}
+
+html[data-pack][data-theme] .meth-et.encours {
+  background: var(--fs-selection);
+  border-left-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] :is(.groupe > .sous-titre, .sec-pli > summary.sec, .sect-t, .boss-t, .sc-acc summary, .sc-dj > summary, .fq-tete-pli):hover {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] :is(.sc-src, .sc-resume, .sc-info, .sc-ens-det, .sc-details, .sc-err, .sc-alt, .sc-bascule small,
+  .sc-niv small, .sc-puce-t small, .sc-tab-src, .sc-tot i, .sc-tot-note, .leg-n, .leg-jalon, .leg-crit, .jq-quoi,
+  .fq-l, .fq-h .petit, .at-l2, .at-d-h, .at-carte-l, .at-c-h, .at-leg, .ch-etape):not(:where(
+  .nom-perso, .djcl-n, .gris, .vert, .jaune, .orange, .rouge, .journal, .fait, .q0, .q1, .q2, .q3, .q4, .q5,
+  .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] :is(.leg-stats, .leg-note, .leg-gros-blason span, .sc-iter, .sc-spec-ligne label, .sc-apport,
+  .sc-g2 > span > small, .sc-bloc-l small, .sc-tot > span:first-child, .sc-note-moteur, .sc-m-err,
+  .fq-info, .jq-obj, .at-desc, .at-djl, .at-src, .at-c-l, .at-ou2, .at-zn, .at-objs, .at-note, .at-af-l):not(:where(
+  .nom-perso, .djcl-n, .gris, .vert, .jaune, .orange, .rouge, .journal, .fait, .fini, .enc-sans, .sc-plus,
+  .q0, .q1, .q2, .q3, .q4, .q5, .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] :is(.sc-vue, .sc-acc summary, .sc-tot b, .sc-parts b, .sc-bloc-l b, .sc-dj > summary,
+  .sc-lien:not([class*="qual"]), .fq-texte, .fq-info b, .jq-prog, .at-detail, .at-obj, .at-detail .at-objs,
+  .at-af, .at-zoom-barre, .leg-perso):not(:where(
+  .nom-perso, .djcl-n, .gris, .vert, .jaune, .orange, .rouge, .journal, .fait, .sc-ench,
+  .q0, .q1, .q2, .q3, .q4, .q5, .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-texte);
+}
+
+html[data-pack][data-theme] :is(.at-conseil, .at-ici, .at-part, .djq-d .sans, .djq-d .note.conseil b, .enc-sans, .leg-reste,
+  .mes-builds .mb-message, .resume .attention, .talents-bas .hors, .sc-note-moteur b, .sc-tot-t i, .sc-tot-t b,
+  .sc-boss .sc-mini, .sc-dj[open] > summary) {
+  color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] :is(.lien, .wh, .wh-fleche, .bulle .suite a, .fq-pnj, .at-wh, .at-c a[data-at], .at-d-t a, .at-pnj):not(:where(
+  .nom-perso, .gris, .vert, .jaune, .orange, .rouge, .journal, .fait, .q0, .q1, .q2, .q3, .q4, .q5,
+  .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-lien);
+}
+
+html[data-pack][data-theme] .at-pnj.foc {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] :is(.bulle .wh-fleche, .fq-pnj, .at-pnj, .at-wh, .lien):hover {
+  text-decoration-color: var(--fs-accent);
+}
+
+/* Listes, cartes intérieures et sélections */
+html[data-pack][data-theme] :is(.rec:hover, .etape:hover, .qd:hover, .objet:hover, .djq:hover, .dj-l:hover, .at-l:hover, .at-af:hover,
+  .leg-cat:hover, .boss-t:hover, .sc-liste .sc-ligne:hover, .sc-table tbody tr:hover, .fq-etape:hover,
+  .rendre-panneau .rp-tete:hover, .rendre-panneau .rp-etape[data-z]:hover, .jq:hover, .sc-bascule.enc:hover),
+html[data-pack][data-theme] #liste .q:hover {
+  background-color: var(--fs-survol);
+}
+
+html[data-pack][data-theme] :is(.at-c:hover, .leg-defi:hover, .boss-b:hover) {
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(.at-c:hover, .leg-defi:hover) {
+  background: var(--fs-survol);
+}
+
+html[data-pack][data-theme] :is(.jq.vise, .rec.vise, .sc-bascule.enc.vise, .sc-ligne.porte, .dj-l.actif, .at-l.actif, .leg-cat.actif, .leg-defi.fait,
+  .mon-build.actif .mb-charger, .tal-presets .preset.actif, .rendre-panneau .rp-arrets > li.ouvert),
+html[data-pack][data-theme] #liste .q.vise {
+  background: var(--fs-selection);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(.leg-fen .tal-presets .preset.actif, .leg-fen .mon-build.actif .mb-charger) {
+  background: var(--fs-selection);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .leg-carte.ok {
+  background: var(--fs-selection);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .leg-carte:not(.ok) {
+  --gris: var(--fs-secondaire);
+  background: var(--fs-fond);
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] :is(.dj-l.actif, .at-l.actif, .leg-cat.actif, .tal-presets .preset.actif, .mon-build.actif .mb-charger):hover {
+  background: var(--fs-ligne-active);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .tal-presets .preset {
+  --fs-bouton-surface: var(--fs-bloc);
+}
+
+html[data-pack][data-theme] .tal-presets .preset:hover {
+  --fs-bouton-surface: var(--fs-survol);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(.tal-presets .preset, .mon-build .mb-charger) b {
+  color: inherit;
+}
+
+html[data-pack][data-theme] :is(.djq-d .note.conseil, .at-tip, .dj-af, .sc-ligne.porte) {
+  background-color: var(--fs-selection);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(.dj-af.ici, .fq-etape.ici) {
+  border-color: var(--fs-accent);
+  outline-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .fq-etape:not(:where(.cur, .fait, .gris, .vert, .jaune, .orange, .rouge)) {
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] .sc-table th {
+  background: var(--fs-bloc);
+  color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .sc-table th:is(:hover, .tri) {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .sc-table tbody tr:nth-child(even):not(:hover) {
+  background: color-mix(in srgb, var(--fs-panneau) 52%, var(--fs-bloc));
+}
+
+/* Le rouge de difficulté garde sa valeur sur les libellés hors du SVG. */
+html[data-pack][data-theme] :is(#liste, #enCours, .fiche-q, .bulle, .dj-liste, .dj-panneau, .at-liste, .at-vue)
+  .rouge:not(:where(.pt, svg *)) {
+  background-color: var(--fs-fond-difficulte);
+}
+
+html[data-pack][data-theme] #enCours.journal {
+  color: var(--fs-texte);
+}
+
+html[data-pack][data-theme] :is(.at-c.autre, .qd.fait, .qd.bloque, .djq.faite .nom, .jq.finie .jq-nom,
+  .etape.faite, .meth-et.fait, .talent .ordre.apres, .sc-ens .deja) {
+  opacity: 1;
+}
+
+html[data-pack][data-theme] :is(.qd.fait .nom, .qd.bloque .nom, .djq.faite .nom, .at-c.autre .at-c-t,
+  .etape.faite, .meth-et.fait, .talent .ordre.apres):not(:where(.gris, .vert, .jaune, .orange, .rouge, .q0, .q1, .q2, .q3, .q4, .q5,
+  .qual0, .qual1, .qual2, .qual3, .qual4, .qual5)) {
+  color: var(--fs-attenue);
+}
+
+/* Pastilles et états. Les indicateurs repris de la carte gardent leurs propres couleurs. */
+html[data-pack][data-theme] :is(.legende > span, .tag.bientot, .tag.venir, .tag.met, .tag.afaire, .sc-puce, .sc-niv, .sc-role) {
+  background: var(--fs-badge);
+}
+
+html[data-pack][data-theme] .legende > span {
+  color: var(--fs-secondaire);
+  box-shadow: inset 0 0 0 1px var(--fs-bordure);
+}
+
+html[data-pack][data-theme] .tag.bientot {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] :is(.tag.venir, .tag.met, .tag.afaire) {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] :is(.tag.nouv, .puce:not(:where(.ici, .dehors)), .talent .ordre) {
+  background: var(--fs-badge-info);
+  color: var(--fs-lien);
+}
+
+html[data-pack][data-theme] .puce:not(:where(.ici, .dehors)):hover {
+  background: var(--fs-survol);
+}
+
+html[data-pack][data-theme] :is(.tag.hv, .puce.dehors, .at-invoque) {
+  background: var(--fs-badge-magique);
+}
+
+html[data-pack][data-theme] :is(.tag.ici, .tag.marchand, .tag.at-djf, .sc-gain, .leg-defi.fait .leg-ic:not(.img)) {
+  background: var(--fs-succes-fond);
+  color: var(--fs-succes);
+}
+
+html[data-pack][data-theme] :is(.sc-gain, .sc-nul.sc-moins) small.sc-err {
+  color: inherit;
+}
+
+html[data-pack][data-theme] .sc-gain {
+  box-shadow: inset 0 0 0 1px var(--fs-succes-bord);
+}
+
+html[data-pack][data-theme] :is(.sc-vert, .sc-plus, .sc-bascule small .sc-plus, .sc-reco, .leg-ok, .leg-coche, .dj-tete .suit,
+  .qd .obj.fini, .jq-obj.fini, .at-sous li.fait) {
+  color: var(--fs-succes);
+}
+
+html[data-pack][data-theme] :is(.sc-moins, .sc-alerte) {
+  color: var(--fs-danger);
+}
+
+html[data-pack][data-theme] .sc-nul:not(.sc-moins) {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] :is(.sc-nul.sc-moins, .at-req) {
+  background: var(--fs-danger-fond);
+  color: var(--fs-danger);
+  border-color: var(--fs-danger-bord);
+}
+
+html[data-pack][data-theme] .sc-nul.sc-moins {
+  box-shadow: inset 0 0 0 1px var(--fs-danger-bord);
+}
+
+html[data-pack][data-theme] .at-req b {
+  color: var(--fs-danger);
+}
+
+html[data-pack][data-theme] :is(.leg-ic, .leg-losange, .at-rn, .fq-etape:not(.cur) .fq-n) {
+  background: var(--fs-badge);
+  border-color: var(--fs-bordure-forte);
+  color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .leg-ic.img {
+  background: var(--fs-piste);
+}
+
+html[data-pack][data-theme] :is(.leg-blason, .leg-gros-blason, .leg-pt) {
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--fs-inter-on) 80%, var(--fs-fond)), var(--fs-fond));
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] :is(.leg-piste, .barre-p, .sc-barre) {
+  background: var(--fs-piste);
+  border-color: var(--fs-bordure);
+  box-shadow: var(--fs-ombre-creuse);
+}
+
+html[data-pack][data-theme] .leg-jalon::before {
+  background: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .leg-jalon.ok {
+  color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .leg-piste > i {
+  background: var(--fs-fond-principal);
+}
+
+html[data-pack][data-theme] .barre-p i {
+  background: var(--fs-lien);
+}
+
+html[data-pack][data-theme] .qd .obj.fini .barre-p i {
+  background: var(--fs-succes-bord);
+}
+
+html[data-pack][data-theme] .sc-barre i {
+  /* style.css marque déjà le dégradé de cette jauge comme prioritaire. */
+  background: linear-gradient(90deg, var(--fs-succes-fond), var(--fs-succes-bord)) !important;
+}
+
+html[data-pack][data-theme] .talent {
+  background-color: var(--fs-piste);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .talent.ouvert {
+  border-color: var(--fs-succes-bord);
+}
+
+html[data-pack][data-theme] .talent:is(.partiel, .plein) {
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .talent.prochain {
+  border-color: var(--fs-succes);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--fs-succes) 50%, transparent);
+}
+
+html[data-pack][data-theme] .fleche {
+  background-color: var(--fs-bord-principal);
+}
+
+html[data-pack][data-theme] .talent .rang {
+  background: var(--fs-badge);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .talent:is(.partiel, .plein) .rang {
+  color: var(--fs-accent-clair);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .talent.ferme .rang {
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] .talent .ordre {
+  border-color: var(--fs-lien);
+}
+
+html[data-pack][data-theme] .sc-puce:not(:is(.violet, .orange, .vert, .bleu)) {
+  --c: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .sc-puce {
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] .sc-case:not(.qual)::after {
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .sc-slot.choisi .sc-case:not(.qual)::after {
+  border-color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .sc-slot.choisi .sc-case::after {
+  box-shadow: var(--fs-ombre-creuse), 0 0 8px 2px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .sc-fiche > .sc-modele::after {
+  background: linear-gradient(180deg, transparent, var(--fs-panneau));
+}
+
+html[data-pack][data-theme] .sc-entete {
+  background: linear-gradient(90deg, transparent, var(--fs-bulle) 30% 70%, transparent);
+}
+
+html[data-pack][data-theme] .sc-titre {
+  color: var(--fs-texte);
+}
+
+html[data-pack][data-theme] :is(.sc-sous, .sc-slot:hover .sc-lib, .sc-slot.choisi .sc-lib) {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .sc-lib {
+  color: var(--fs-secondaire);
+  background: var(--fs-bulle);
+}
+
+html[data-pack][data-theme] .sc-dps b {
+  color: var(--fs-lien);
+}
+
+html[data-pack][data-theme] .sc-lancer.calcul::after {
+  background: color-mix(in srgb, var(--fs-accent-clair) 14%, transparent);
+}
+
+/* Parcours Accès */
+html[data-pack][data-theme] :is(.at-rang, .at-sous)::before {
+  border-left-color: var(--fs-separateur);
+}
+
+html[data-pack][data-theme] .at-traits path {
+  stroke: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .at-traits path.fait {
+  stroke: var(--fs-succes-bord);
+}
+
+html[data-pack][data-theme] .at-c:not(:where(.fait, .journal, .k-niveau, .k-or, .k-fin, .k-att, .k-objet, .k-tuer)) {
+  border-left-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .at-c.journal {
+  border-left-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .at-c:is(.k-niveau, .k-or, .k-fin, .k-att) {
+  border-left-color: color-mix(in srgb, var(--fs-lien) 75%, var(--fs-bloc));
+}
+
+html[data-pack][data-theme] .at-c:is(.k-objet, .k-tuer) {
+  border-left-color: var(--fs-danger-bord);
+}
+
+html[data-pack][data-theme] .at-c.fait {
+  background: var(--fs-succes-fond);
+  border-color: var(--fs-succes-bord);
+  border-left-color: var(--q-vert);
+}
+
+html[data-pack][data-theme] .at-c.fait:hover {
+  background: var(--fs-succes-survol);
+}
+
+html[data-pack][data-theme] .at-c.ici {
+  border-color: var(--fs-accent);
+  box-shadow: 0 0 0 1px var(--fs-accent), 0 0 12px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .at-c.choisi {
+  outline-color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .at-sous li:not(:where(.fait, .r-g, .r-o, .r-r))::before {
+  background: var(--fs-bloc);
+  border-color: var(--fs-bordure-forte);
+}
+
+html[data-pack][data-theme] .at-carte {
+  border-color: var(--fs-bordure);
+}
+
+html[data-pack][data-theme] .at-agr {
+  background: var(--fs-bulle);
+  color: var(--fs-texte);
+  box-shadow: var(--fs-incrustation);
+}
+
+/* Info-bulles Farsight, fenêtres et outils au-dessus des cartes */
+html[data-pack][data-theme] :is(.bulle, .fiche-q, .rendre-panneau, .fd-boite, .sc-m-err, .mes-builds .mb-message:not(:empty)),
+html[data-pack][data-theme] #djRappel {
+  background: var(--fs-fond-bulle);
+  border-color: var(--fs-bordure-forte);
+  color: var(--fs-texte);
+  box-shadow: var(--fs-ombre-flottante);
+}
+
+html[data-pack][data-theme] .bulle.epinglee {
+  border-color: var(--fs-accent);
+  box-shadow: var(--fs-ombre-flottante), 0 0 0 1px var(--fs-halo);
+}
+
+html[data-pack][data-theme] :is(.bulle .qui, .rendre-panneau .rp-titre, .dj-rap-t, .at-zoom-barre b, .mes-builds .mb-message:not(:empty)) {
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .sc-m-err {
+  color: var(--fs-secondaire);
+}
+
+html[data-pack][data-theme] :is(.at-zoom, .fen-dossier) {
+  background: var(--fs-voile-modal);
+}
+
+html[data-pack][data-theme] .at-zoom-barre {
+  background: var(--fs-fond-bulle);
+  box-shadow: var(--fs-ombre-flottante);
+}
+
+html[data-pack][data-theme] :is(.zoomctl, .rendre-btn) {
+  background: var(--fs-fond-bulle);
+  color: var(--fs-texte);
+  border-color: var(--fs-bordure-forte);
+  box-shadow: var(--fs-ombre);
+}
+
+html[data-pack][data-theme] .rendre-btn.actif {
+  border-color: var(--fs-accent);
+  color: var(--fs-accent-clair);
+}
+
+html[data-pack][data-theme] .rendre-btn:not(:disabled):hover {
+  background: var(--fs-bouton-survol);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] .rendre-btn:not(:disabled):active {
+  background: var(--fs-bouton-actif);
+}
+
+html[data-pack][data-theme] .rendre-btn.vide {
+  opacity: 1;
+  color: var(--fs-attenue);
+}
+
+html[data-pack][data-theme] .zoomctl .cible-btn.suivi {
+  background: var(--fs-selection);
+  color: var(--fs-accent-clair);
+  box-shadow: 0 0 0 1px var(--fs-accent), 0 0 7px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .zoomctl .cible-btn.suivi:hover {
+  background: var(--fs-ligne-active);
+}
+
+html[data-pack][data-theme] .zoomctl .cible-btn.suivi:active {
+  background: var(--fs-bouton-actif);
+}
+
+html[data-pack][data-theme] :is(.fq-wh, .deplier, .sc-pli-dj) {
+  background: var(--fs-bouton);
+  color: var(--fs-accent-clair);
+  border-color: var(--fs-bordure);
+}
+
+html[data-pack][data-theme] :is(.fq-wh, .deplier, .sc-pli-dj):hover {
+  background: var(--fs-bouton-survol);
+  border-color: var(--fs-accent);
+}
+
+html[data-pack][data-theme] :is(.fq-wh, .deplier, .sc-pli-dj):active {
+  background: var(--fs-bouton-actif);
+}
+
+html[data-pack][data-theme] :is(.rendre-panneau .rp-du, .rendre-panneau .rp-etapes-vide, .rendre-panneau .rp-sans, .rendre-panneau .rp-note) {
+  color: var(--fs-secondaire);
+}
+
+/* Chargement */
+html[data-pack][data-theme] .chargement {
+  background: radial-gradient(ellipse at 50% 42%, var(--fs-fond-haut), var(--fs-fond) 68%, var(--fs-piste));
+}
+
+html[data-pack][data-theme] .ch-nom {
+  color: var(--fs-accent-clair);
+  text-shadow: 0 2px 6px var(--fs-fond);
+}
+
+html[data-pack][data-theme] .ch-barre {
+  background: var(--fs-piste);
+  border-color: var(--fs-bordure-forte);
+  box-shadow: var(--fs-ombre-creuse), 0 0 14px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .ch-plein {
+  background: var(--fs-fond-principal);
+  box-shadow: 0 0 8px var(--fs-halo);
+}
+
+html[data-pack][data-theme] .ch-plein::after {
+  background-image: linear-gradient(90deg, transparent, var(--fs-halo), transparent);
+}
+
+/* icônes par défaut des packs (un tokens.css peut les remplacer) : spécificité nulle */
+:where(html[data-pack]) {
+  --fs-icone-chevron: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23d8dee6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 1 4 4 4-4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-fleche: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 6%27 fill=%27none%27 stroke=%27%23d8dee6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m1 5 4-4 4 4%27 stroke-width=%271.6%27/%3E%3C/svg%3E");
+  --fs-icone-loupe: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23d8dee6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%276.5%27 cy=%276.5%27 r=%274.6%27 stroke-width=%271.8%27/%3E%3Cpath d=%27m10 10 4.2 4.2%27 stroke-width=%272%27/%3E%3C/svg%3E");
+  --fs-icone-croix: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23d8dee6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m3 3 10 10M13 3 3 13%27 stroke-width=%272.2%27/%3E%3C/svg%3E");
+}
+
+/* ================================================================ thèmes « design » : base commune
+   Chaque thème = icones/themes/<id>/theme.css (couleurs --fs-* + formes dessinées en CSS/SVG, chargé par theme.js
+   après ce fichier) + fond.jpg, panneau.jpg, bloc.jpg. Ici : seulement les matières et les voiles de lecture,
+   communs à tous les thèmes. Règle : formes droites et propres en CSS, jamais d'image pour une forme. */
+
+html[data-design] {
+  --pk-voile-panneau: color-mix(in srgb, var(--fs-panneau) var(--pk-dose-panneau, 15%), transparent);
+  --pk-voile-lecture: color-mix(in srgb, var(--fs-panneau) var(--pk-dose-lecture, 62%), transparent);
+  --pk-voile-bloc: color-mix(in srgb, var(--fs-bloc) var(--pk-dose-bloc, 20%), transparent);
+  --pk-panneau: linear-gradient(var(--pk-voile-panneau), var(--pk-voile-panneau)), var(--img-panneau) 0 0 / 768px repeat, var(--fs-panneau);
+  --pk-lecture: linear-gradient(var(--pk-voile-lecture), var(--pk-voile-lecture)), var(--img-panneau) 0 0 / 768px repeat, var(--fs-panneau);
+  --pk-bloc: linear-gradient(var(--pk-voile-bloc), var(--pk-voile-bloc)), var(--img-bloc) 0 0 / 768px repeat, var(--fs-bloc);
+}
+
+/* fond de l'app : l'image du thème (emblème) derrière tous les onglets */
+html[data-design][data-pack][data-theme] body,
+html[data-design][data-pack][data-theme] body.vue-fond {
+  background: var(--img-fond) center / cover no-repeat fixed, var(--fs-fond);
+}
+html[data-design][data-pack][data-theme] :is(.vue-talents, .vue-simc) { background: transparent; }
+
+/* matières : fenêtres, zones de lecture (texture presque effacée derrière le texte), blocs */
+html[data-design][data-pack][data-theme] :is(.carteau, .dj-liste, .dj-panneau, .at-liste, .at-vue, .tal-presets, .mes-builds,
+  .talents-bas, .leg-fen, .sc-fiche, .sc-carte, .dj-tete, .at-tete) {
+  background: var(--pk-panneau);
+}
+html[data-design][data-pack][data-theme] :is(.carteau, .talents-bas, .leg-fen, .at-detail, .dj-panneau, .fiche-q, .rendre-panneau) {
+  background: var(--pk-lecture);
+}
+html[data-design][data-pack][data-theme] :is(.leg-fen .tal-presets, .leg-fen .mes-builds, .leg-fen .carteau, .boss-b, .leg-carte, .leg-defi,
+  .tal-presets .preset, .mon-build .mb-charger, .jq, .sc-totaux, .bulle, #djRappel, .fd-boite) {
+  background: var(--pk-bloc);
+}
+
+/* lignes alternées (tableaux, listes) : un voile sur la même matière, jamais une ligne texturée suivie d'une ligne unie */
+html[data-design][data-pack][data-theme] .sc-table tbody tr:nth-child(odd):not(:hover) { background: transparent; }
+html[data-design][data-pack][data-theme] .sc-table tbody tr:nth-child(even):not(:hover) { background: rgb(255 255 255 / 4.5%); }
+
+/* ================================================================ thèmes « design » : moteur des formes
+   Toutes les règles de forme communes, réglées par les variables --d-* que chaque icones/themes/<id>/theme.css définit
+   (police, ornements, plaques, boutons, interrupteurs, cartes d'étapes, liens). Le theme.css du thème ajoute seulement
+   la découpe de ses cartes d'étapes (clip-path ou masque, calculés pour chaque couche) et ses détails propres.
+   Les fichiers theme.css sont produits par D:\Claude Projects\WoW Forever\themes_design\generer.py. */
+
+/* ---------------------------------------------------------------- barre du haut */
+html[data-design][data-pack][data-theme] .barre { border-bottom: 1px solid var(--d-fen-bord); box-shadow: 0 1px 0 rgb(0 0 0 / 50%), 0 4px 10px rgb(0 0 0 / 30%); }
+html[data-design][data-pack][data-theme] .statut { border-radius: var(--d-rayon); }
+
+/* ---------------------------------------------------------------- fenêtres : matière, filet, ornement aux 4 coins */
+html[data-design][data-pack][data-theme] :is(.carteau, .dj-liste, .dj-panneau, .at-liste, .at-vue, .tal-presets,
+  .mes-builds, .talents-bas, .leg-fen, .sc-fiche, .sc-carte) {
+  --d-fond-fenetre: var(--pk-panneau);
+  border: 1px solid var(--d-fen-bord);
+  border-radius: var(--d-rayon-fen);
+  box-shadow: var(--d-fen-ombre);
+  background:
+    var(--d-orn) left 4px top 4px / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-orn) right 4px top 4px / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-orn) left 4px bottom 4px / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-orn) right 4px bottom 4px / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-fond-fenetre);
+}
+html[data-design][data-pack][data-theme] :is(.carteau, .talents-bas, .leg-fen, .dj-panneau) { --d-fond-fenetre: var(--pk-lecture); }
+html[data-design][data-pack][data-theme] .arbre { border-radius: var(--d-rayon-fen); border-color: var(--d-fen-bord); }
+html[data-design][data-pack][data-theme] :is(.dj-tete, .at-tete) { border-radius: var(--d-rayon-fen); }
+
+/* ---------------------------------------------------------------- titres : plaque du thème */
+html[data-design][data-pack][data-theme] :is(h3.pli, .carteau > h3, .tal-presets h3, .mes-builds h3, .sc-h, .djq-t, .dj-sous) {
+  font-family: var(--d-police);
+  font-stretch: var(--d-etirement);
+  font-weight: var(--d-poids);
+  text-transform: var(--d-casse);
+  letter-spacing: var(--d-esp);
+  color: var(--d-plaque-texte);
+  text-shadow: var(--d-plaque-ombre-texte);
+  background:
+    var(--d-orn) left 5px center / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-orn) right 5px center / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-plaque);
+  border: 1px solid var(--d-plaque-bord);
+  border-radius: var(--d-rayon);
+  box-shadow: var(--d-relief), 0 1px 2px rgb(0 0 0 / 35%);
+  padding: 5px 22px;
+  /* plaque en retrait des coins de la fenêtre : ses ornements ne touchent pas ceux de la fenêtre */
+  margin: 2px 10px 8px;
+}
+/* plaques repliables : la flèche reste à l'intérieur, entre le texte et l'ornement de droite */
+html[data-design][data-pack][data-theme] :is(h3.pli, .sc-volet > summary.sc-h) { padding-right: 40px; }
+html[data-design][data-pack][data-theme] :is(h3.pli, .sc-volet > summary.sc-h)::after { right: 22px; border-color: var(--d-chevron); }
+html[data-design][data-pack][data-theme] .sc-volet > summary.sc-h::after { right: 14px; }
+/* volets Simulation Craft : un seul ornement (le chevron occupe la droite) */
+html[data-design][data-pack][data-theme] .sc-volet > summary.sc-h {
+  background: var(--d-orn) left 5px center / var(--d-orn-t) var(--d-orn-t) no-repeat, var(--d-plaque);
+  padding-right: 32px;
+}
+html[data-design][data-pack][data-theme] :is(.at-titre, .dj-nom, .leg-tete h2, .leg-titre, .sc-lancer, #suivre) {
+  font-family: var(--d-police);
+  font-stretch: var(--d-etirement);
+  text-transform: var(--d-casse);
+  letter-spacing: var(--d-esp);
+}
+
+/* ---------------------------------------------------------------- boutons */
+html[data-design][data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql, .at-l, .dj-l, .leg-cat,
+  .at-cat-t, .at-af, .preset, .mb-charger, .deplier, .talent, .sc-slot, .boss-t, .fq-cote, .lien, .at-c)) {
+  border: 1px solid var(--d-plaque-bord);
+  border-radius: var(--d-rayon);
+  background: var(--d-plaque);
+  box-shadow: var(--d-relief);
+  color: var(--d-plaque-texte);
+  text-shadow: var(--d-plaque-ombre-texte);
+}
+html[data-design][data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql, .at-l, .dj-l, .leg-cat,
+  .at-cat-t, .at-af, .preset, .mb-charger, .deplier, .talent, .sc-slot, .boss-t, .fq-cote, .lien, .at-c, :disabled)):hover {
+  background: var(--d-plaque-survol);
+  border-color: var(--d-plaque-bord-survol);
+}
+html[data-design][data-pack][data-theme] :is(button, .sc-filtre, .etage):not(:where(.at-pnj, .at-ql, .at-l, .dj-l, .leg-cat,
+  .at-cat-t, .at-af, .preset, .mb-charger, .deplier, .talent, .sc-slot, .boss-t, .fq-cote, .lien, .at-c, :disabled)):active {
+  background: var(--d-enfonce);
+  box-shadow: var(--d-creux);
+}
+
+/* onglets : plaque avec un ornement à chaque bout */
+html[data-design][data-pack][data-theme] :is(#vues button, .onglets button, .leg-onglets button) {
+  font-family: var(--d-police);
+  font-stretch: var(--d-etirement);
+  font-weight: var(--d-poids);
+  text-transform: var(--d-casse);
+  letter-spacing: var(--d-esp-onglet);
+  padding-left: 16px;
+  padding-right: 16px;
+  background:
+    var(--d-orn) left 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-orn) right 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-plaque);
+}
+html[data-design][data-pack][data-theme] :is(#vues button, .onglets button, .leg-onglets button):not(:disabled):hover {
+  background:
+    var(--d-orn) left 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-orn) right 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-plaque-survol);
+}
+
+/* éléments sélectionnés et boutons principaux (ornements seulement sur les onglets et les grands boutons) */
+html[data-design][data-pack][data-theme] :is(#vues button.actif, .onglets button.actif, .leg-onglets button.actif,
+  .langue button.actif, .vuesmet button.actif, .choix-mode button.actif, .sc-filtre.on, .etage.actif,
+  #suivre, #dossierOk, .sc-lancer, .maj-dispo):not(:disabled, [aria-disabled="true"]),
+html[data-design][data-pack][data-theme] :is(#vues button.actif, .onglets button.actif, .leg-onglets button.actif,
+  .langue button.actif, .vuesmet button.actif, .choix-mode button.actif, .sc-filtre.on, .etage.actif,
+  #suivre, #dossierOk, .sc-lancer, .maj-dispo):not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--d-actif);
+  border-color: var(--d-actif-bord);
+  color: var(--d-actif-texte);
+  text-shadow: var(--d-actif-ombre-texte);
+  box-shadow: var(--d-actif-ombre);
+}
+html[data-design][data-pack][data-theme] :is(#vues button.actif, .onglets button.actif, .leg-onglets button.actif,
+  #suivre, #dossierOk, .sc-lancer):not(:disabled, [aria-disabled="true"]),
+html[data-design][data-pack][data-theme] :is(#vues button.actif, .onglets button.actif, .leg-onglets button.actif,
+  #suivre, #dossierOk, .sc-lancer):not(:disabled, [aria-disabled="true"]):hover {
+  padding-left: 16px;
+  padding-right: 16px;
+  background:
+    var(--d-orn-actif) left 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-orn-actif) right 3px center / var(--d-orn-p) var(--d-orn-p) no-repeat,
+    var(--d-actif);
+}
+html[data-design][data-pack][data-theme] :is(#suivre, .dj-suivre, .bascule).actif:not(:disabled),
+html[data-design][data-pack][data-theme] :is(#suivre, .dj-suivre, .bascule).actif:not(:disabled):hover {
+  background: var(--d-bascule-on);
+  border-color: var(--d-bascule-on-bord);
+  color: var(--d-bascule-on-texte);
+  text-shadow: none;
+}
+html[data-design][data-pack][data-theme] :is(.sc-lancer, #suivre) { font-weight: 700; }
+
+/* ---------------------------------------------------------------- champs */
+html[data-design][data-pack][data-theme] :is(select, input:is([type="text"], [type="number"], [type="search"])),
+html[data-design][data-pack][data-theme] .zoomctl #zoomVal {
+  border: 1px solid var(--d-champ-bord);
+  border-radius: var(--d-rayon);
+  box-shadow: var(--d-creux);
+}
+html[data-design][data-pack][data-theme] :is(.num-fleches, .num-fleches button) { border-radius: var(--d-rayon); }
+
+/* ---------------------------------------------------------------- interrupteurs */
+html[data-design][data-pack][data-theme] :is(.case input[type="checkbox"], .sc-bascule input + i) {
+  box-sizing: border-box;
+  width: 36px;
+  height: 16px;
+  border: 1px solid var(--d-inter-bord);
+  border-radius: var(--d-inter-rayon);
+  background: var(--d-inter-fond);
+  box-shadow: var(--d-creux);
+}
+html[data-design][data-pack][data-theme] :is(.case input[type="checkbox"]:checked, .sc-bascule input:checked + i) {
+  background: var(--d-inter-on);
+  border-color: var(--d-inter-on-bord);
+}
+html[data-design][data-pack][data-theme] :is(.case input[type="checkbox"], .sc-bascule input + i)::after {
+  box-sizing: border-box;
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--d-inter-poignee-bord);
+  border-radius: var(--d-inter-rayon);
+  background: var(--d-inter-poignee);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 50%);
+  filter: none;
+}
+html[data-design][data-pack][data-theme] :is(.case input[type="checkbox"]:checked, .sc-bascule input:checked + i)::after {
+  left: 21px;
+  background: var(--d-inter-poignee-on);
+}
+
+/* ---------------------------------------------------------------- curseurs */
+html[data-design][data-pack][data-theme] input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border: 1px solid var(--d-champ-bord);
+  border-radius: var(--d-inter-rayon);
+  background: var(--d-inter-fond);
+  box-shadow: var(--d-creux);
+}
+html[data-design][data-pack][data-theme] input[type="range"]::-webkit-slider-thumb {
+  width: 10px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1px solid var(--d-inter-poignee-bord);
+  border-radius: var(--d-rayon);
+  background: var(--d-inter-poignee-on);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+}
+html[data-design][data-pack][data-theme] ::-webkit-scrollbar-thumb,
+html[data-design][data-pack][data-theme]::-webkit-scrollbar-thumb { border-radius: var(--d-rayon); }
+
+/* ---------------------------------------------------------------- blocs, lignes de liste, pastilles */
+html[data-design][data-pack][data-theme] :is(.jq, .boss-b, .leg-carte, .leg-defi, .tal-presets .preset, .mon-build .mb-charger,
+  .sc-totaux, .at-detail, .fd-info, .sc-acc, .bulle, #djRappel, .fd-boite, .badge, .tag,
+  .statut, .etage, .puce, .sc-filtre, .sc-niv, .sc-puce, .sc-role, .legende > span, .at-l, .dj-l, .leg-cat, .at-af) {
+  border-radius: var(--d-rayon);
+}
+html[data-design][data-pack][data-theme] :is(.jq, .boss-b, .leg-carte, .leg-defi, .tal-presets .preset, .mon-build .mb-charger) {
+  border: 1px solid var(--d-bloc-bord);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+html[data-design][data-pack][data-theme] :is(.at-l.actif, .dj-l.actif, .leg-cat.actif, .tal-presets .preset.actif, .jq.vise) {
+  box-shadow: inset 3px 0 0 var(--d-selection-barre);
+}
+html[data-design][data-pack][data-theme] :is(.talent, .talent img, .talent .rang, .arbre-tete, .sc-slot) { border-radius: var(--d-rayon); }
+
+/* ---------------------------------------------------------------- Accès : cartes d'étapes en 3 couches
+   bord (la carte), fente (::before), plaque (::after) ; la découpe de chaque couche est dans le theme.css du thème */
+html[data-design][data-pack][data-theme] .at-c {
+  --d-carte-bord-courant: var(--d-carte-bord);
+  --d-carte-plaque-courante: var(--d-carte-plaque);
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0;
+  padding: var(--d-carte-pad);
+  background: var(--d-carte-bord-courant) !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+html[data-design][data-pack][data-theme] .at-c::before,
+html[data-design][data-pack][data-theme] .at-c::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-design][data-pack][data-theme] .at-c::before { inset: var(--d-carte-e1); background: var(--d-carte-fente); }
+html[data-design][data-pack][data-theme] .at-c::after {
+  inset: var(--d-carte-e2);
+  background:
+    var(--d-carte-deco),
+    linear-gradient(180deg, rgb(255 255 255 / var(--d-carte-lustre)), rgb(0 0 0 / var(--d-carte-ombre))),
+    var(--img-bloc) 0 0 / 512px repeat,
+    var(--d-carte-plaque-courante);
+}
+html[data-design][data-pack][data-theme] .at-c:hover { --d-carte-bord-courant: var(--d-carte-bord-survol); }
+html[data-design][data-pack][data-theme] .at-c.journal { --d-carte-bord-courant: var(--d-carte-bord-journal); }
+html[data-design][data-pack][data-theme] .at-c.choisi { --d-carte-bord-courant: var(--d-carte-bord-choisi); }
+html[data-design][data-pack][data-theme] .at-c.ici { --d-carte-bord-courant: var(--d-carte-bord-ici); }
+html[data-design][data-pack][data-theme] .at-c.fait { --d-carte-plaque-courante: var(--d-carte-plaque-fait); }
+html[data-design][data-pack][data-theme] .at-c-h {
+  font-family: var(--d-police);
+  font-stretch: var(--d-etirement);
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--d-carte-h);
+  align-items: flex-start;
+}
+html[data-design][data-pack][data-theme] .at-c-t { color: var(--d-carte-t); font-weight: 700; }
+html[data-design][data-pack][data-theme] .at-c-l { color: var(--d-carte-l); }
+/* étape faite : la marque du thème à la place de la coche */
+html[data-design][data-pack][data-theme] .at-c .at-ok {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: -4px -8px -6px 6px;
+  font-size: 0;
+  color: transparent;
+  background: var(--d-coche) center / contain no-repeat;
+}
+html[data-design][data-pack][data-theme] .at-l .at-coche {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+  top: .2em;
+  color: transparent;
+  background: var(--d-coche) center / contain no-repeat;
+}
+/* liens entre étapes : un tracé de dessous (facultatif) et un tracé de dessus */
+html[data-design][data-pack][data-theme] .at-traits path { fill: none; stroke-linejoin: var(--d-lien-jointure); }
+html[data-design][data-pack][data-theme] .at-traits path.dessous {
+  display: var(--d-lien-dessous-aff);
+  stroke: var(--d-lien-dessous);
+  stroke-width: var(--d-lien-dessous-l);
+  stroke-dasharray: var(--d-lien-dessous-tirets);
+  stroke-linecap: var(--d-lien-dessous-bout);
+}
+html[data-design][data-pack][data-theme] .at-traits path.dessous.fait { stroke: var(--d-lien-dessous-fait); }
+html[data-design][data-pack][data-theme] .at-traits path:not(.dessous) {
+  stroke: var(--d-lien);
+  stroke-width: var(--d-lien-l);
+  stroke-dasharray: var(--d-lien-tirets);
+  stroke-dashoffset: var(--d-lien-decal);
+  stroke-linecap: var(--d-lien-bout);
+}
+html[data-design][data-pack][data-theme] .at-traits path.fait:not(.dessous) { stroke: var(--d-lien-fait); }
+
+/* nom du donjon : grande plaque, mêmes 3 couches que les cartes */
+html[data-design][data-pack][data-theme] .at-titre {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 5px 30px 4px;
+  margin-bottom: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--d-titre-texte);
+  text-shadow: var(--d-plaque-ombre-texte);
+  background: var(--d-carte-bord);
+}
+html[data-design][data-pack][data-theme] .at-titre::before,
+html[data-design][data-pack][data-theme] .at-titre::after { content: ""; position: absolute; z-index: -1; }
+html[data-design][data-pack][data-theme] .at-titre::before { inset: var(--d-carte-e1); background: var(--d-carte-fente); }
+html[data-design][data-pack][data-theme] .at-titre::after {
+  inset: var(--d-carte-e2);
+  background:
+    var(--d-orn) left 6px center / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    var(--d-orn) right 6px center / var(--d-orn-t) var(--d-orn-t) no-repeat,
+    linear-gradient(180deg, rgb(255 255 255 / var(--d-carte-lustre)), rgb(0 0 0 / var(--d-carte-ombre))),
+    var(--img-bloc) 0 0 / 512px repeat,
+    var(--d-carte-plaque);
+}

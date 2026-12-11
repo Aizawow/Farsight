@@ -1,0 +1,143 @@
+/* Farsight, thème Forge : fer noir riveté, angles droits, plaques d'acier, titres Bahnschrift condensé en capitales.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="forge"] {
+  color-scheme: dark;
+  --fs-fond: #111214;
+  --fs-fond-haut: #1b1b1d;
+  --fs-panneau: #18191b;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #28292b;
+  --fs-barre-bas: #101112;
+  --fs-bloc: #212225;
+  --fs-survol: #2e2f32;
+  --fs-selection: #433e35;
+  --fs-bordure: #3e4045;
+  --fs-bordure-forte: #6d7076;
+  --fs-separateur: #2f3034;
+  --fs-accent: #c9ad74;
+  --fs-accent-clair: #e6d3a6;
+  --fs-texte: #ecebe7;
+  --fs-secondaire: #c6c4be;
+  --fs-attenue: #a3a19b;
+  --fs-lien: #d9bf86;
+  --fs-succes: #a8d6a0;
+  --fs-succes-fond: #262d28;
+  --fs-succes-bord: #647e61;
+  --fs-danger: #eba494;
+  --fs-danger-fond: #302626;
+  --fs-danger-bord: #89625a;
+  --fs-bouton: #2a2b2e;
+  --fs-bouton-survol: #37383b;
+  --fs-bouton-actif: #b9bbbf;
+  --fs-bouton-inactif: #161618;
+  --fs-principal-haut: #e1e2e4;
+  --fs-principal-bas: #a2a5aa;
+  --fs-principal-survol: #eaebec;
+  --fs-encre: #141415;
+  --fs-champ: #0e0e10;
+  --fs-piste: #0e0e10;
+  --fs-poignee: #e1e2e4;
+  --fs-inter-off: #1e1f21;
+  --fs-inter-on: #8a744a;
+  --fs-inter-poignee-off: #a3a19b;
+  --fs-defilement-rail: #0f1012;
+  --fs-defilement-poignee: #5b5d61;
+  --fs-bulle: #1f2022;
+  --fs-badge: #212225;
+  --fs-badge-info: #263341;
+  --fs-badge-magique: #382e4b;
+  --fs-halo: rgb(201 173 116 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(17 18 20 / 82%);
+  --pk-dose-panneau: 32%;
+  --pk-dose-bloc: 15%;
+  --pk-dose-lecture: 55%;
+  --at-trait-forme: droit;
+  --d-police: Bahnschrift, "Arial Narrow", sans-serif;
+  --d-etirement: 75%;
+  --d-casse: uppercase;
+  --d-esp: .07em;
+  --d-esp-onglet: .06em;
+  --d-poids: 600;
+  --d-orn: radial-gradient(circle at 45% 40%, #d3d5d8 0 0.8px, #8b8e93 1.5px, #45474b 2.2px, #0b0b0c 2.8px, transparent 3.3px);
+  --d-orn-actif: radial-gradient(circle at 45% 40%, #d3d5d8 0 0.8px, #8b8e93 1.5px, #45474b 2.2px, #0b0b0c 2.8px, transparent 3.3px);
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #4d5055;
+  --d-fen-ombre: inset 0 0 0 1px #0a0a0b, inset 0 0 0 2px rgb(255 255 255 / 4%), 0 3px 12px rgb(0 0 0 / 55%);
+  --d-plaque: linear-gradient(180deg, #3b3d41 0%, #2b2c30 52%, #232427 100%);
+  --d-plaque-survol: linear-gradient(180deg, #4a4c51 0%, #36383c 52%, #2c2e31 100%);
+  --d-plaque-bord: #575a5f;
+  --d-plaque-bord-survol: #73767c;
+  --d-plaque-texte: #ebe8e1;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 -1px 0 rgb(0 0 0 / 55%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 75%);
+  --d-enfonce: #202124;
+  --d-actif: linear-gradient(180deg, #ecedee 0%, #c3c5c9 48%, #a5a8ad 100%);
+  --d-actif-bord: #d9dbde;
+  --d-actif-texte: #141415;
+  --d-actif-ombre-texte: 0 1px 0 rgb(255 255 255 / 45%);
+  --d-actif-ombre: inset 0 1px 0 #fff, 0 1px 3px rgb(0 0 0 / 70%);
+  --d-bascule-on: linear-gradient(180deg, #8f7a4f, #6c5a36);
+  --d-bascule-on-bord: #c9ad74;
+  --d-bascule-on-texte: #fff7e6;
+  --d-champ-bord: #4b4e53;
+  --d-chevron: #c9ad74;
+  --d-inter-fond: #0d0e10;
+  --d-inter-bord: #55585d;
+  --d-inter-on: linear-gradient(180deg, #7d6942, #5a4a2c);
+  --d-inter-on-bord: #a48a57;
+  --d-inter-poignee: linear-gradient(180deg, #a9acb1, #7c7f84);
+  --d-inter-poignee-on: linear-gradient(180deg, #ecedee 0%, #c3c5c9 48%, #a5a8ad 100%);
+  --d-inter-poignee-bord: #141415;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #3a3c40;
+  --d-selection-barre: #cfd1d4;
+  --d-carte-pad: 10px 17px 9px;
+  --d-carte-e1: 2px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #b4b7bc 0%, #85888d 45%, #5d6065 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #d6d8db, #9ea1a6 45%, #74777c);
+  --d-carte-bord-journal: linear-gradient(180deg, #e0c88f, #a88c52 45%, #74602f);
+  --d-carte-bord-choisi: linear-gradient(180deg, #fff3d6, #e3c98f 45%, #b0914f);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffc966, #e0a030 45%, #a26d12);
+  --d-carte-fente: #0b0b0c;
+  --d-carte-plaque: #26282b;
+  --d-carte-plaque-fait: #1c1d20;
+  --d-carte-lustre: 6%;
+  --d-carte-ombre: 22%;
+  --d-carte-deco: var(--d-orn) left 3px top 62% / 10px 10px no-repeat, var(--d-orn) right 3px top 62% / 10px 10px no-repeat;
+  --d-carte-h: #b4b7bc;
+  --d-carte-t: #f3f1eb;
+  --d-carte-l: #d3d0c9;
+  --d-titre-texte: #f1efe9;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='#232427' stroke='#b4b7bc' stroke-width='1.2'/%3E%3Cpath d='M5 9.2 7.8 12 13 6.3' fill='none' stroke='#a8d6a0' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-lien-jointure: miter;
+  --d-lien-dessous-aff: inline;
+  --d-lien-dessous: #6f7277;
+  --d-lien-dessous-l: 5;
+  --d-lien-dessous-tirets: 8 3;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: #a9acb1;
+  --d-lien: #121314;
+  --d-lien-l: 1.6;
+  --d-lien-tirets: 6 5;
+  --d-lien-decal: -1;
+  --d-lien-bout: butt;
+  --d-lien-fait: #121314;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="forge"][data-pack][data-theme] .at-c { clip-path: polygon(0 9px, 9px 9px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 9px, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 9px), 0 calc(100% - 9px)); }
+html[data-design="forge"][data-pack][data-theme] .at-c::before { clip-path: polygon(0 9px, 9px 9px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 9px, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 9px), 0 calc(100% - 9px)); }
+html[data-design="forge"][data-pack][data-theme] .at-c::after { clip-path: polygon(0 9px, 9px 9px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 9px, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 9px), 0 calc(100% - 9px)); }
+html[data-design="forge"][data-pack][data-theme] .at-titre { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+html[data-design="forge"][data-pack][data-theme] .at-titre::before { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
+html[data-design="forge"][data-pack][data-theme] .at-titre::after { clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }

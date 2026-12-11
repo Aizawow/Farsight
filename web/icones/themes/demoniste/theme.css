@@ -1,0 +1,143 @@
+/* Farsight, thème Démoniste : ombre et gangrène : cartes aux coins coupés, sceau gangrené pour une étape faite, liens violets à cœur vert.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="demoniste"] {
+  color-scheme: dark;
+  --fs-fond: #110d14;
+  --fs-fond-haut: #1b171d;
+  --fs-panneau: #17111b;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #27222b;
+  --fs-barre-bas: #100c12;
+  --fs-bloc: #1f1724;
+  --fs-survol: #2c2531;
+  --fs-selection: #354032;
+  --fs-bordure: #46304f;
+  --fs-bordure-forte: #74647b;
+  --fs-separateur: #33243a;
+  --fs-accent: #8fe36b;
+  --fs-accent-clair: #c8f7ae;
+  --fs-texte: #efe8f2;
+  --fs-secondaire: #cdbfd4;
+  --fs-attenue: #a091a8;
+  --fs-lien: #a8ec84;
+  --fs-succes: #8fe36b;
+  --fs-succes-fond: #232b20;
+  --fs-succes-bord: #568344;
+  --fs-danger: #f0a0a0;
+  --fs-danger-fond: #302228;
+  --fs-danger-bord: #8c5e61;
+  --fs-bouton: #28202d;
+  --fs-bouton-survol: #352e3a;
+  --fs-bouton-actif: #3e9a28;
+  --fs-bouton-inactif: #150f18;
+  --fs-principal-haut: #7ed957;
+  --fs-principal-bas: #3e9a28;
+  --fs-principal-survol: #a5e489;
+  --fs-encre: #0b1407;
+  --fs-champ: #0e0a10;
+  --fs-piste: #0e0a10;
+  --fs-poignee: #7ed957;
+  --fs-inter-off: #1c1520;
+  --fs-inter-on: #3e9a28;
+  --fs-inter-poignee-off: #a091a8;
+  --fs-defilement-rail: #0f0c12;
+  --fs-defilement-poignee: #624f69;
+  --fs-bulle: #1e1822;
+  --fs-badge: #1f1724;
+  --fs-badge-info: #252a40;
+  --fs-badge-magique: #37264a;
+  --fs-halo: rgb(143 227 107 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(17 13 20 / 82%);
+  --pk-dose-panneau: 30%;
+  --pk-dose-bloc: 16%;
+  --pk-dose-lecture: 56%;
+  --at-trait-forme: droit;
+  --d-police: "Copperplate Gothic Bold", "Copperplate Gothic Light", Bahnschrift, sans-serif;
+  --d-etirement: normal;
+  --d-casse: uppercase;
+  --d-esp: .06em;
+  --d-esp-onglet: .05em;
+  --d-poids: 400;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1 9 5 5 9 1 5z' fill='#1d2a15' stroke='#8fe36b' stroke-width='1'/%3E%3Ccircle cx='5' cy='5' r='1.2' fill='#8fe36b'/%3E%3C/svg%3E");
+  --d-orn-actif: none;
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #55395f;
+  --d-fen-ombre: inset 0 0 0 1px #0b080d, inset 0 0 0 2px rgb(143 227 107 / 5%), 0 3px 12px rgb(0 0 0 / 60%);
+  --d-plaque: linear-gradient(180deg, #382744 0%, #2b1e35 55%, #22182a 100%);
+  --d-plaque-survol: linear-gradient(180deg, #452f53 0%, #352541 55%, #2a1d33 100%);
+  --d-plaque-bord: #5e436b;
+  --d-plaque-bord-survol: #8a63a0;
+  --d-plaque-texte: #f2e9f6;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(255 255 255 / 8%), inset 0 -1px 0 rgb(0 0 0 / 55%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 75%);
+  --d-enfonce: #1c1422;
+  --d-actif: linear-gradient(180deg, #9be678 0%, #5fbf3c 55%, #3e9a28 100%);
+  --d-actif-bord: #c8f7ae;
+  --d-actif-texte: #0b1407;
+  --d-actif-ombre-texte: 0 1px 0 rgb(255 255 255 / 30%);
+  --d-actif-ombre: inset 0 1px 0 rgb(255 255 255 / 40%), 0 0 10px rgb(143 227 107 / 35%);
+  --d-bascule-on: linear-gradient(180deg, #5fbf3c, #3e9a28);
+  --d-bascule-on-bord: #c8f7ae;
+  --d-bascule-on-texte: #0b1407;
+  --d-champ-bord: #55395f;
+  --d-chevron: #a8ec84;
+  --d-inter-fond: #0b080d;
+  --d-inter-bord: #55395f;
+  --d-inter-on: linear-gradient(180deg, #5fbf3c, #3e9a28);
+  --d-inter-on-bord: #c8f7ae;
+  --d-inter-poignee: linear-gradient(180deg, #a091a8, #6f6276);
+  --d-inter-poignee-on: linear-gradient(180deg, #e8ffd8, #a8ec84);
+  --d-inter-poignee-bord: #0b080d;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #3a2842;
+  --d-selection-barre: #8fe36b;
+  --d-carte-pad: 10px 16px 9px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #a885bd 0%, #6c4d7e 50%, #46304f 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #c3a2d6, #8a669f 50%, #5b3f69);
+  --d-carte-bord-journal: linear-gradient(180deg, #e9d79a, #b99d55 50%, #7f6a35);
+  --d-carte-bord-choisi: linear-gradient(180deg, #d8ffc4, #8fe36b 50%, #4f9a30);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffd27a, #e0a030 50%, #a26d12);
+  --d-carte-fente: #0b080d;
+  --d-carte-plaque: #221a28;
+  --d-carte-plaque-fait: #1a141f;
+  --d-carte-lustre: 5%;
+  --d-carte-ombre: 22%;
+  --d-carte-deco: none;
+  --d-carte-h: #b6a4c0;
+  --d-carte-t: #f6f0f9;
+  --d-carte-l: #d6cbdc;
+  --d-titre-texte: #f6f0f9;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='#1a1220' stroke='#8fe36b' stroke-width='1.1'/%3E%3Cpath d='M9 2.6 14.6 12.4H3.4z' fill='none' stroke='#5e3f70' stroke-width='.9'/%3E%3Cpath d='M5.7 9.3 8 11.5 12.4 6.7' fill='none' stroke='#c8f7ae' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-lien-jointure: miter;
+  --d-lien-dessous-aff: inline;
+  --d-lien-dessous: #5e3f70;
+  --d-lien-dessous-l: 4;
+  --d-lien-dessous-tirets: 10 3;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: #7d5a92;
+  --d-lien: #8fe36b;
+  --d-lien-l: 1;
+  --d-lien-tirets: 10 3;
+  --d-lien-decal: 0;
+  --d-lien-bout: butt;
+  --d-lien-fait: #c8f7ae;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="demoniste"][data-pack][data-theme] .at-c { clip-path: polygon(0 12.0px, 12.0px 0, calc(100% - 12.0px) 0, 100% 12.0px, 100% calc(100% - 12.0px), calc(100% - 12.0px) 100%, 12.0px 100%, 0 calc(100% - 12.0px)); }
+html[data-design="demoniste"][data-pack][data-theme] .at-c::before { clip-path: polygon(0 11.41px, 11.41px 0, calc(100% - 11.41px) 0, 100% 11.41px, 100% calc(100% - 11.41px), calc(100% - 11.41px) 100%, 11.41px 100%, 0 calc(100% - 11.41px)); }
+html[data-design="demoniste"][data-pack][data-theme] .at-c::after { clip-path: polygon(0 10.24px, 10.24px 0, calc(100% - 10.24px) 0, 100% 10.24px, 100% calc(100% - 10.24px), calc(100% - 10.24px) 100%, 10.24px 100%, 0 calc(100% - 10.24px)); }
+html[data-design="demoniste"][data-pack][data-theme] .at-titre { clip-path: polygon(0 10.0px, 10.0px 0, calc(100% - 10.0px) 0, 100% 10.0px, 100% calc(100% - 10.0px), calc(100% - 10.0px) 100%, 10.0px 100%, 0 calc(100% - 10.0px)); }
+html[data-design="demoniste"][data-pack][data-theme] .at-titre::before { clip-path: polygon(0 9.41px, 9.41px 0, calc(100% - 9.41px) 0, 100% 9.41px, 100% calc(100% - 9.41px), calc(100% - 9.41px) 100%, 9.41px 100%, 0 calc(100% - 9.41px)); }
+html[data-design="demoniste"][data-pack][data-theme] .at-titre::after { clip-path: polygon(0 8.24px, 8.24px 0, calc(100% - 8.24px) 0, 100% 8.24px, 100% calc(100% - 8.24px), calc(100% - 8.24px) 100%, 8.24px 100%, 0 calc(100% - 8.24px)); }

@@ -1,0 +1,143 @@
+/* Farsight, thème Arcane : ardoise nuit, cartouches aux coins creusés, rune pour une étape faite, liens en constellation.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="arcane"] {
+  color-scheme: dark;
+  --fs-fond: #12111c;
+  --fs-fond-haut: #1b1b25;
+  --fs-panneau: #181726;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #282735;
+  --fs-barre-bas: #11101a;
+  --fs-bloc: #201e31;
+  --fs-survol: #2d2c3d;
+  --fs-selection: #3e375a;
+  --fs-bordure: #3f3a63;
+  --fs-bordure-forte: #6f6b8a;
+  --fs-separateur: #2f2c4b;
+  --fs-accent: #b79cff;
+  --fs-accent-clair: #e2d6ff;
+  --fs-texte: #ece8fb;
+  --fs-secondaire: #c4bde0;
+  --fs-attenue: #9a92bb;
+  --fs-lien: #c9b4ff;
+  --fs-succes: #a7e3b5;
+  --fs-succes-fond: #272e31;
+  --fs-succes-bord: #648470;
+  --fs-danger: #f2a3b3;
+  --fs-danger-fond: #312531;
+  --fs-danger-bord: #8d616f;
+  --fs-bouton: #292739;
+  --fs-bouton-survol: #363446;
+  --fs-bouton-actif: #6a50c4;
+  --fs-bouton-inactif: #161522;
+  --fs-principal-haut: #9a80ee;
+  --fs-principal-bas: #6a50c4;
+  --fs-principal-survol: #b8a6f3;
+  --fs-encre: #ffffff;
+  --fs-champ: #0e0e16;
+  --fs-piste: #0e0e16;
+  --fs-poignee: #9a80ee;
+  --fs-inter-off: #1d1b2c;
+  --fs-inter-on: #6a50c4;
+  --fs-inter-poignee-off: #9a92bb;
+  --fs-defilement-rail: #100f19;
+  --fs-defilement-poignee: #5c587a;
+  --fs-bulle: #1f1e2d;
+  --fs-badge: #201e31;
+  --fs-badge-info: #26304b;
+  --fs-badge-magique: #372b54;
+  --fs-halo: rgb(183 156 255 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(18 17 28 / 82%);
+  --pk-dose-panneau: 30%;
+  --pk-dose-bloc: 16%;
+  --pk-dose-lecture: 56%;
+  --at-trait-forme: courbe;
+  --d-police: "Perpetua Titling MT", Cinzel, Georgia, serif;
+  --d-etirement: normal;
+  --d-casse: uppercase;
+  --d-esp: .08em;
+  --d-esp-onglet: .06em;
+  --d-poids: 700;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='#d9caff'/%3E%3C/svg%3E");
+  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .5 6 4 9.5 5 6 6 5 9.5 4 6 .5 5 4 4z' fill='#d9caff'/%3E%3C/svg%3E");
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 2px;
+  --d-rayon-fen: 2px;
+  --d-fen-bord: #4a4478;
+  --d-fen-ombre: inset 0 0 0 1px #0c0b14, inset 0 0 0 2px rgb(183 156 255 / 6%), 0 3px 12px rgb(0 0 0 / 55%);
+  --d-plaque: linear-gradient(180deg, #302b4c 0%, #24203a 55%, #1c192e 100%);
+  --d-plaque-survol: linear-gradient(180deg, #3c3660 0%, #2d2848 55%, #221f38 100%);
+  --d-plaque-bord: #5a5390;
+  --d-plaque-bord-survol: #8a7fd0;
+  --d-plaque-texte: #efe9ff;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(226 214 255 / 10%), inset 0 -1px 0 rgb(0 0 0 / 50%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 70%);
+  --d-enfonce: #18162a;
+  --d-actif: linear-gradient(180deg, #a28af0 0%, #7a5fd6 55%, #5f45b8 100%);
+  --d-actif-bord: #cdbbff;
+  --d-actif-texte: #ffffff;
+  --d-actif-ombre-texte: 0 1px 0 rgb(0 0 0 / 45%);
+  --d-actif-ombre: inset 0 1px 0 rgb(255 255 255 / 30%), 0 0 8px rgb(183 156 255 / 35%);
+  --d-bascule-on: linear-gradient(180deg, #7a5fd6, #5f45b8);
+  --d-bascule-on-bord: #cdbbff;
+  --d-bascule-on-texte: #ffffff;
+  --d-champ-bord: #4a4478;
+  --d-chevron: #c9b4ff;
+  --d-inter-fond: #0d0c16;
+  --d-inter-bord: #4a4478;
+  --d-inter-on: linear-gradient(180deg, #7a5fd6, #5a41ad);
+  --d-inter-on-bord: #b79cff;
+  --d-inter-poignee: linear-gradient(180deg, #9a92bb, #6d6690);
+  --d-inter-poignee-on: linear-gradient(180deg, #ffffff, #d9ccff);
+  --d-inter-poignee-bord: #0d0c16;
+  --d-inter-rayon: 2px;
+  --d-bloc-bord: #352f56;
+  --d-selection-barre: #b79cff;
+  --d-carte-pad: 10px 15px 9px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #d4c4ff 0%, #8c74da 50%, #5a46a0 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #ece4ff, #a892ee 50%, #7058c0);
+  --d-carte-bord-journal: linear-gradient(180deg, #e9d79a, #b99d55 50%, #7f6a35);
+  --d-carte-bord-choisi: linear-gradient(180deg, #ffffff, #e2d6ff 50%, #b79cff);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffd27a, #e0a030 50%, #a26d12);
+  --d-carte-fente: #0d0c16;
+  --d-carte-plaque: #1f1d31;
+  --d-carte-plaque-fait: #191828;
+  --d-carte-lustre: 6%;
+  --d-carte-ombre: 20%;
+  --d-carte-deco: none;
+  --d-carte-h: #b3a8dc;
+  --d-carte-t: #f4f0ff;
+  --d-carte-l: #d2cbea;
+  --d-titre-texte: #f4f0ff;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.6' fill='#211d38' stroke='#c8b6ff' stroke-width='1.1'/%3E%3Ccircle cx='9' cy='9' r='5.4' fill='none' stroke='#6a50c4' stroke-width='.7' stroke-dasharray='1 1.6'/%3E%3Cpath d='M5.7 9.3 8 11.5 12.4 6.7' fill='none' stroke='#e2d6ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --d-lien-jointure: round;
+  --d-lien-dessous-aff: inline;
+  --d-lien-dessous: #3d3768;
+  --d-lien-dessous-l: 1;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: #6a5fae;
+  --d-lien: #b49cff;
+  --d-lien-l: 2.6;
+  --d-lien-tirets: 0.1 7;
+  --d-lien-decal: 0;
+  --d-lien-bout: round;
+  --d-lien-fait: #e2d6ff;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="arcane"][data-pack][data-theme] .at-c { -webkit-mask: radial-gradient(circle at 0px 0px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at 100% 0px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at 0px 100%, #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at 0px 0px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at 100% 0px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at 0px 100%, #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; }
+html[data-design="arcane"][data-pack][data-theme] .at-c::before { -webkit-mask: radial-gradient(circle at -1px -1px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) -1px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -1px calc(100% + 1px), #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) calc(100% + 1px), #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at -1px -1px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) -1px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -1px calc(100% + 1px), #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) calc(100% + 1px), #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; }
+html[data-design="arcane"][data-pack][data-theme] .at-c::after { -webkit-mask: radial-gradient(circle at -3px -3px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) -3px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -3px calc(100% + 3px), #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) calc(100% + 3px), #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at -3px -3px, #0000 8px, #000 8.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) -3px, #0000 8px, #000 8.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -3px calc(100% + 3px), #0000 8px, #000 8.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) calc(100% + 3px), #0000 8px, #000 8.6px) right bottom / 51% 51% no-repeat; }
+html[data-design="arcane"][data-pack][data-theme] .at-titre { -webkit-mask: radial-gradient(circle at 0px 0px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at 100% 0px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at 0px 100%, #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at 0px 0px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at 100% 0px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at 0px 100%, #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; }
+html[data-design="arcane"][data-pack][data-theme] .at-titre::before { -webkit-mask: radial-gradient(circle at -1px -1px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) -1px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -1px calc(100% + 1px), #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) calc(100% + 1px), #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at -1px -1px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) -1px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -1px calc(100% + 1px), #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 1px) calc(100% + 1px), #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; }
+html[data-design="arcane"][data-pack][data-theme] .at-titre::after { -webkit-mask: radial-gradient(circle at -3px -3px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) -3px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -3px calc(100% + 3px), #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) calc(100% + 3px), #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; mask: radial-gradient(circle at -3px -3px, #0000 7px, #000 7.6px) left top / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) -3px, #0000 7px, #000 7.6px) right top / 51% 51% no-repeat, radial-gradient(circle at -3px calc(100% + 3px), #0000 7px, #000 7.6px) left bottom / 51% 51% no-repeat, radial-gradient(circle at calc(100% + 3px) calc(100% + 3px), #0000 7px, #000 7.6px) right bottom / 51% 51% no-repeat; }

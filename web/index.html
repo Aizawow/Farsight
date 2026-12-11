@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farsight</title>
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261226c">
+<link rel="stylesheet" href="themes.css?v=20261227a">
 <link rel="icon" href="farsight.svg">
+<script src="theme.js?v=20261226b"></script>
 </head>
 <body class="charge">
 <!-- écran de chargement : tant que les données ne sont pas toutes là, rien n'est cliquable (app.js, charger) -->
@@ -24,6 +26,19 @@
   <label class="petit">Zone <select id="zone"></select></label>
   <button id="suivre" class="bascule" title="La carte suit la zone où tu es">Suivre ma position</button>
   <span class="langue" id="langue"><button data-l="en">EN</button><button data-l="fr">FR</button></span>
+  <label class="petit">Thème <select id="theme">
+    <option value="uni">Uni</option>
+    <option value="grimoire">Grimoire</option>
+    <option value="forge">Forge</option>
+    <option value="givre">Givre</option>
+    <option value="arcane">Arcane</option>
+    <option value="sylve">Sylve</option>
+    <option value="titan">Titan</option>
+    <option value="druide">Druide</option>
+    <option value="paladin">Paladin</option>
+    <option value="demoniste">Démoniste</option>
+    <option value="chaman">Chaman</option>
+  </select></label>
   <a class="petit lien" href="calibrage.html" target="_blank">Lecture du jeu</a>
   <button id="majBtn" class="maj-dispo" hidden>Une mise à jour est disponible</button>
   <span class="petit version-app" id="versionApp"></span>
@@ -47,7 +62,7 @@
 <main>
   <section class="carte-bloc" id="carteBloc">
     <div class="carte-titre">
-      <nav class="vues" id="vues"><button data-v="carte">Carte</button><button data-v="talents">Talents</button><button data-v="legacy">Legacy</button><button data-v="donjons">Donjons</button><button data-v="simc">Simulation Craft</button></nav>
+      <nav class="vues" id="vues"><button data-v="carte">Carte</button><button data-v="talents">Talents</button><button data-v="legacy">Legacy</button><button data-v="donjons">Donjons</button><button data-v="attune" data-en="Attune">Accès</button><button data-v="simc">Simulation Craft</button></nav>
       <span id="titreCarte"><span id="carteNom">-</span> <span class="petit" id="carteInfo"></span> <span class="etages" id="etages" hidden></span></span>
       <span class="legende petit" id="legende">
         <span><i class="pt joueur"></i><b class="nom-perso" id="legendeToi">toi</b></span>
@@ -81,6 +96,8 @@
     <div class="vue-simc" id="vueSimc" hidden></div>
     <div class="dj-liste" id="djListe" hidden></div>
     <div class="dj-panneau" id="djPanneau" hidden></div>
+    <div class="at-liste" id="atListe" hidden></div>
+    <div class="at-vue" id="atVue" hidden></div>
     <div class="bulle" id="bulle" hidden></div>
     <div class="fiche-q" id="ficheQ" hidden></div>
   </section>
@@ -187,9 +204,9 @@
   </aside>
 </main>
 
-<script src="langue.js?v=20261219x"></script>
-<script src="app.js?v=20261220a"></script>
-<script src="monde.js?v=20261219z"></script>
+<script src="langue.js?v=20261226a"></script>
+<script src="app.js?v=20261221a"></script>
+<script src="monde.js?v=20261226c"></script>
 <script src="rendre.js?v=20261215a"></script>
 <script src="modules.js?v=20261219t"></script>
 <script src="rares.js?v=20261219y"></script>
@@ -197,10 +214,11 @@
 <script src="simc.js?v=20261219w"></script>
 <script src="simc_ws.js?v=20261219x"></script>
 <script src="atelier.js?v=20261219n"></script>
-<script src="donjons.js?v=20261218g"></script>
+<script src="donjons.js?v=20261223c"></script>
 <script src="champs.js?v=20261219a"></script>
 <script src="journal.js?v=20261220c"></script>
-<script src="talents.js?v=20261219u"></script>
+<script src="talents.js?v=20261223b"></script>
+<script src="attune.js?v=20261227a"></script>
 <script src="maj.js?v=20261219p"></script>
 <!-- infobulles de Wowhead : les stats d'un objet au survol de son lien wowhead.com/forever/item=... -->
 <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>

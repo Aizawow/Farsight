@@ -1,0 +1,143 @@
+/* Farsight, thème Givre : glace et argent : tablettes facettées (coins coupés à 45°), flocon pour une étape faite, fissures de givre.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="givre"] {
+  color-scheme: dark;
+  --fs-fond: #0f161d;
+  --fs-fond-haut: #191f26;
+  --fs-panneau: #15202a;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #253039;
+  --fs-barre-bas: #0e141b;
+  --fs-bloc: #1b2834;
+  --fs-survol: #293540;
+  --fs-selection: #324858;
+  --fs-bordure: #34506a;
+  --fs-bordure-forte: #677c8f;
+  --fs-separateur: #283d50;
+  --fs-accent: #8fc7ea;
+  --fs-accent-clair: #cfeaff;
+  --fs-texte: #e8f1f8;
+  --fs-secondaire: #b9cad8;
+  --fs-attenue: #8ea3b5;
+  --fs-lien: #9fd3f5;
+  --fs-succes: #9fe0c0;
+  --fs-succes-fond: #233234;
+  --fs-succes-bord: #5e8577;
+  --fs-danger: #f0a0a0;
+  --fs-danger-fond: #2e292f;
+  --fs-danger-bord: #8b6265;
+  --fs-bouton: #24313c;
+  --fs-bouton-survol: #323e48;
+  --fs-bouton-actif: #8fbfe0;
+  --fs-bouton-inactif: #131d26;
+  --fs-principal-haut: #e8f6ff;
+  --fs-principal-bas: #8fbfe0;
+  --fs-principal-survol: #eff9ff;
+  --fs-encre: #0c1a26;
+  --fs-champ: #0c1217;
+  --fs-piste: #0c1217;
+  --fs-poignee: #e8f6ff;
+  --fs-inter-off: #18242f;
+  --fs-inter-on: #4d7ea3;
+  --fs-inter-poignee-off: #8ea3b5;
+  --fs-defilement-rail: #0e141a;
+  --fs-defilement-poignee: #526a80;
+  --fs-bulle: #1c2730;
+  --fs-badge: #1b2834;
+  --fs-badge-info: #22374d;
+  --fs-badge-magique: #333356;
+  --fs-halo: rgb(143 199 234 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(15 22 29 / 82%);
+  --pk-dose-panneau: 32%;
+  --pk-dose-bloc: 18%;
+  --pk-dose-lecture: 58%;
+  --at-trait-forme: droit;
+  --d-police: "Tw Cen MT", "Century Gothic", sans-serif;
+  --d-etirement: normal;
+  --d-casse: uppercase;
+  --d-esp: .12em;
+  --d-esp-onglet: .1em;
+  --d-poids: 600;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='#21384b' stroke='#cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='#cfeaff'/%3E%3C/svg%3E");
+  --d-orn-actif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5z' fill='#21384b' stroke='#cfeaff' stroke-width='1'/%3E%3Cpath d='M5 3 7 5 5 7 3 5z' fill='#cfeaff'/%3E%3C/svg%3E");
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #3f617f;
+  --d-fen-ombre: inset 0 0 0 1px #0a1016, inset 0 1px 0 2px rgb(207 234 255 / 6%), 0 3px 12px rgb(0 0 0 / 55%);
+  --d-plaque: linear-gradient(180deg, #2a4256 0%, #1d3042 55%, #172736 100%);
+  --d-plaque-survol: linear-gradient(180deg, #355169 0%, #253b50 55%, #1c3042 100%);
+  --d-plaque-bord: #4b6f8e;
+  --d-plaque-bord-survol: #7fa9cc;
+  --d-plaque-texte: #e6f3ff;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(207 234 255 / 14%), inset 0 -1px 0 rgb(0 0 0 / 50%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 70%);
+  --d-enfonce: #14212d;
+  --d-actif: linear-gradient(180deg, #f0f9ff 0%, #c4e2f6 50%, #95c3e3 100%);
+  --d-actif-bord: #e6f5ff;
+  --d-actif-texte: #0c1a26;
+  --d-actif-ombre-texte: 0 1px 0 rgb(255 255 255 / 50%);
+  --d-actif-ombre: inset 0 1px 0 #fff, 0 0 8px rgb(143 199 234 / 35%);
+  --d-bascule-on: linear-gradient(180deg, #4d7ea3, #345c7d);
+  --d-bascule-on-bord: #8fc7ea;
+  --d-bascule-on-texte: #f0f9ff;
+  --d-champ-bord: #3f617f;
+  --d-chevron: #9fd3f5;
+  --d-inter-fond: #0b1219;
+  --d-inter-bord: #3f617f;
+  --d-inter-on: linear-gradient(180deg, #4d7ea3, #345c7d);
+  --d-inter-on-bord: #8fc7ea;
+  --d-inter-poignee: linear-gradient(180deg, #8ea3b5, #61788c);
+  --d-inter-poignee-on: linear-gradient(180deg, #f0f9ff, #b8dcf4);
+  --d-inter-poignee-bord: #0c1a26;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #2c4459;
+  --d-selection-barre: #cfeaff;
+  --d-carte-pad: 9px 14px 8px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 2px;
+  --d-carte-bord: linear-gradient(180deg, #d6eeff 0%, #86b8dc 50%, #4f80a6 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #f2faff, #a9d3f0 50%, #6c9cc2);
+  --d-carte-bord-journal: linear-gradient(180deg, #e9d79a, #b99d55 50%, #7f6a35);
+  --d-carte-bord-choisi: linear-gradient(180deg, #ffffff, #cfeaff 50%, #9fd3f5);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffd27a, #e0a030 50%, #a26d12);
+  --d-carte-fente: #0a1219;
+  --d-carte-plaque: #1a2a38;
+  --d-carte-plaque-fait: #142029;
+  --d-carte-lustre: 7%;
+  --d-carte-ombre: 20%;
+  --d-carte-deco: none;
+  --d-carte-h: #9fc0da;
+  --d-carte-t: #f0f8ff;
+  --d-carte-l: #cad9e6;
+  --d-titre-texte: #eef8ff;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.2 15.8 5.1v7.8L9 16.8 2.2 12.9V5.1z' fill='#17293a' stroke='#cfeaff' stroke-width='1.1'/%3E%3Cpath d='M5.6 9.3 8 11.6 12.5 6.6' fill='none' stroke='#cfeaff' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-lien-jointure: miter;
+  --d-lien-dessous-aff: none;
+  --d-lien-dessous: none;
+  --d-lien-dessous-l: 0;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: none;
+  --d-lien: #7fb2d6;
+  --d-lien-l: 1.6;
+  --d-lien-tirets: 10 3 2 3;
+  --d-lien-decal: 0;
+  --d-lien-bout: butt;
+  --d-lien-fait: #d6eeff;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="givre"][data-pack][data-theme] .at-c { clip-path: polygon(0 10.0px, 10.0px 0, calc(100% - 10.0px) 0, 100% 10.0px, 100% calc(100% - 10.0px), calc(100% - 10.0px) 100%, 10.0px 100%, 0 calc(100% - 10.0px)); }
+html[data-design="givre"][data-pack][data-theme] .at-c::before { clip-path: polygon(0 9.41px, 9.41px 0, calc(100% - 9.41px) 0, 100% 9.41px, 100% calc(100% - 9.41px), calc(100% - 9.41px) 100%, 9.41px 100%, 0 calc(100% - 9.41px)); }
+html[data-design="givre"][data-pack][data-theme] .at-c::after { clip-path: polygon(0 8.83px, 8.83px 0, calc(100% - 8.83px) 0, 100% 8.83px, 100% calc(100% - 8.83px), calc(100% - 8.83px) 100%, 8.83px 100%, 0 calc(100% - 8.83px)); }
+html[data-design="givre"][data-pack][data-theme] .at-titre { clip-path: polygon(0 8.0px, 8.0px 0, calc(100% - 8.0px) 0, 100% 8.0px, 100% calc(100% - 8.0px), calc(100% - 8.0px) 100%, 8.0px 100%, 0 calc(100% - 8.0px)); }
+html[data-design="givre"][data-pack][data-theme] .at-titre::before { clip-path: polygon(0 7.41px, 7.41px 0, calc(100% - 7.41px) 0, 100% 7.41px, 100% calc(100% - 7.41px), calc(100% - 7.41px) 100%, 7.41px 100%, 0 calc(100% - 7.41px)); }
+html[data-design="givre"][data-pack][data-theme] .at-titre::after { clip-path: polygon(0 6.83px, 6.83px 0, calc(100% - 6.83px) 0, 100% 6.83px, 100% calc(100% - 6.83px), calc(100% - 6.83px) 100%, 6.83px 100%, 0 calc(100% - 6.83px)); }

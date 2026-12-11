@@ -35,6 +35,11 @@ async function chargerMonde() {
   const zs = Object.values(j.zones);
   MONDE.lim = { x0: Math.min(...zs.map((r) => r.x)) - 150, x1: Math.max(...zs.map((r) => r.x + r.w)) + 150,
     y0: Math.min(...zs.map((r) => r.y)) - 150, y1: Math.max(...zs.map((r) => r.y + r.h)) + 150 };
+  // partie propre de l'image du monde : ses bords sont un parchemin déchiré et brûlé (pointes en haut et en bas, coins
+  // enroulés), qu'on ne montre jamais, même dézoomé au maximum
+  const N = MONDE.net = { x0: MONDE.W * 0.025, x1: MONDE.W * 0.98, y0: MONDE.H * 0.086, y1: MONDE.H * 0.922 };
+  const L = MONDE.lim;
+  L.x0 = Math.max(L.x0, N.x0); L.x1 = Math.min(L.x1, N.x1); L.y0 = Math.max(L.y0, N.y0); L.y1 = Math.min(L.y1, N.y1);
   MONDE.pret = true;
 }
 
@@ -45,7 +50,7 @@ function planifierDessin() {
 }
 const tailleSvg = () => { const r = $("carteSvg").getBoundingClientRect(); return [r.width || 1, r.height || 1]; };
 // dézoom maximal : toute la terre connue, mais jamais plus large ni plus haut que l'image du fond (sinon une bande vide)
-const ppuMin = () => { const [w, h] = tailleSvg(), L = MONDE.lim; return Math.max(Math.min(w / (L.x1 - L.x0), h / (L.y1 - L.y0)), w / MONDE.W, h / MONDE.H); };
+const ppuMin = () => { const [w, h] = tailleSvg(), L = MONDE.lim, N = MONDE.net; return Math.max(Math.min(w / (L.x1 - L.x0), h / (L.y1 - L.y0)), w / (N.x1 - N.x0), h / (N.y1 - N.y0)); };
 // jusqu'à 1,6 pixel d'écran par pixel des tuiles les plus fines d'OpenMap (16 par unité) ; avec la mini-carte du
 // jeu, bien plus près (1,5 pixel d'écran par pixel de ses tuiles de 512 sur 12 unités : à peu près 64 par unité)
 function ppuMax() { return Math.max(MONDE.tu ? (MONDE.mini ? 64 : 16 * 1.6) / MONDE.tu.sx : PPU_MAX, ppuMin() * ZOOM_MAX_MONDE); }
@@ -61,9 +66,10 @@ function appliquerCamera() {
   const C = MONDE.cam;
   C.ppu = borne(C.ppu, ppuMin(), ppuMax());
   const [w, h] = tailleSvg(), L = MONDE.lim, vw = w / C.ppu, vh = h / C.ppu;
-  // vue plus grande que la terre connue : centrée dessus, mais gardée dans l'image du fond (0..W, 0..H)
-  C.cx = vw >= L.x1 - L.x0 ? borne((L.x0 + L.x1) / 2, vw / 2, MONDE.W - vw / 2) : borne(C.cx, L.x0 + vw / 2, L.x1 - vw / 2);
-  C.cy = vh >= L.y1 - L.y0 ? borne((L.y0 + L.y1) / 2, vh / 2, MONDE.H - vh / 2) : borne(C.cy, L.y0 + vh / 2, L.y1 - vh / 2);
+  // vue plus grande que la terre connue : centrée dessus, mais gardée dans la partie propre de l'image (MONDE.net)
+  const N = MONDE.net;
+  C.cx = vw >= L.x1 - L.x0 ? borne((L.x0 + L.x1) / 2, N.x0 + vw / 2, N.x1 - vw / 2) : borne(C.cx, L.x0 + vw / 2, L.x1 - vw / 2);
+  C.cy = vh >= L.y1 - L.y0 ? borne((L.y0 + L.y1) / 2, N.y0 + vh / 2, N.y1 - vh / 2) : borne(C.cy, L.y0 + vh / 2, L.y1 - vh / 2);
   const v = vueMonde();
   $("carteSvg").setAttribute("viewBox", `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
   montrerZoom(C.ppu / ppuMin());
@@ -244,7 +250,9 @@ function majImages(v) {
     return l;
   };
   synchroImages(g.querySelector(".tuiles-base"), tuiles("fond", 0.5, true));
-  const nivF = NIV.fond.find((p) => p >= pxu * 0.9) ?? NIV.fond.at(-1);
+  // les tuiles 4 et 8 du fond sont une autre image, floue (côtes étalées) : la carte peinte nette (niveau 2, et moins)
+  // reste affichée jusqu'à ce que les zones peintes soient entièrement opaques (zoom 4,5) et la recouvrent
+  const nivF = zoom < 4.5 ? NIV.fond.find((p) => p >= Math.min(pxu * 0.9, 2)) : NIV.fond.find((p) => p >= pxu * 0.9) ?? NIV.fond.at(-1);
   synchroImages(g.querySelector(".tuiles-fond"), nivF === 0.5 ? [] : tuiles("fond", nivF));
   const nivZ = NIV.zones.find((p) => p >= pxu * 0.9) ?? NIV.zones.at(-1);
   const gz = g.querySelector(".tuiles-zones");

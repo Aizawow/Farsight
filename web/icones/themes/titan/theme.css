@@ -1,0 +1,143 @@
+/* Farsight, thème Titan : granit et or : tablettes aux angles taillés, incrustation d'or pour une étape faite, rainures géométriques.
+   Fichier produit par D:\Claude Projects\WoW Forever\themes_design\generer.py : le modifier là, pas ici.
+   Les formes communes sont dans web/themes.css (moteur des formes, variables --d-*). */
+
+html[data-design="titan"] {
+  color-scheme: dark;
+  --fs-fond: #131313;
+  --fs-fond-haut: #1c1c1c;
+  --fs-panneau: #1a1a19;
+  --fs-voile-haut: rgb(255 255 255 / 0%);
+  --fs-voile-bas: rgb(0 0 0 / 0%);
+  --fs-barre-haut: #2a2a29;
+  --fs-barre-bas: #111111;
+  --fs-bloc: #222220;
+  --fs-survol: #2f2f2d;
+  --fs-selection: #463f2c;
+  --fs-bordure: #4d4a43;
+  --fs-bordure-forte: #7a7772;
+  --fs-separateur: #393732;
+  --fs-accent: #d7b45a;
+  --fs-accent-clair: #f0dc9c;
+  --fs-texte: #eeebe4;
+  --fs-secondaire: #c8c3b8;
+  --fs-attenue: #9d988c;
+  --fs-lien: #e0c172;
+  --fs-succes: #a8d6a0;
+  --fs-succes-fond: #282e27;
+  --fs-succes-bord: #657e61;
+  --fs-danger: #eba494;
+  --fs-danger-fond: #312725;
+  --fs-danger-bord: #8a635a;
+  --fs-bouton: #2b2b29;
+  --fs-bouton-survol: #383836;
+  --fs-bouton-actif: #b8933f;
+  --fs-bouton-inactif: #171716;
+  --fs-principal-haut: #f2dc96;
+  --fs-principal-bas: #b8933f;
+  --fs-principal-survol: #f6e6b6;
+  --fs-encre: #1a150a;
+  --fs-champ: #0f0f0f;
+  --fs-piste: #0f0f0f;
+  --fs-poignee: #f2dc96;
+  --fs-inter-off: #1f1f1d;
+  --fs-inter-on: #a9842f;
+  --fs-inter-poignee-off: #9d988c;
+  --fs-defilement-rail: #111111;
+  --fs-defilement-poignee: #68655f;
+  --fs-bulle: #212120;
+  --fs-badge: #222220;
+  --fs-badge-info: #27333d;
+  --fs-badge-magique: #392e47;
+  --fs-halo: rgb(215 180 90 / 16%);
+  --fs-ombre: 0 2px 6px rgb(0 0 0 / 60%);
+  --fs-ombre-flottante: 0 10px 28px rgb(0 0 0 / 75%);
+  --fs-voile-modal: rgb(19 19 19 / 82%);
+  --pk-dose-panneau: 32%;
+  --pk-dose-bloc: 16%;
+  --pk-dose-lecture: 56%;
+  --at-trait-forme: droit;
+  --d-police: "Trajan Pro", "Perpetua Titling MT", Georgia, serif;
+  --d-etirement: normal;
+  --d-casse: uppercase;
+  --d-esp: .1em;
+  --d-esp-onglet: .08em;
+  --d-poids: 700;
+  --d-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.2 8.8 5 5 8.8 1.2 5z' fill='#d7b45a' stroke='#7d6229' stroke-width='.8'/%3E%3C/svg%3E");
+  --d-orn-actif: none;
+  --d-orn-t: 10px;
+  --d-orn-p: 9px;
+  --d-rayon: 0px;
+  --d-rayon-fen: 0px;
+  --d-fen-bord: #5a564c;
+  --d-fen-ombre: inset 0 0 0 1px #0a0a09, inset 0 0 0 2px rgb(215 180 90 / 7%), 0 3px 12px rgb(0 0 0 / 55%);
+  --d-plaque: linear-gradient(180deg, #3b3a36 0%, #2d2c29 55%, #242321 100%);
+  --d-plaque-survol: linear-gradient(180deg, #47453f 0%, #363531 55%, #2b2a27 100%);
+  --d-plaque-bord: #5e5a50;
+  --d-plaque-bord-survol: #a08a52;
+  --d-plaque-texte: #f1ead8;
+  --d-plaque-ombre-texte: 0 1px 0 #000;
+  --d-relief: inset 0 1px 0 rgb(255 255 255 / 8%), inset 0 -1px 0 rgb(0 0 0 / 55%);
+  --d-creux: inset 0 1px 3px rgb(0 0 0 / 75%);
+  --d-enfonce: #1e1d1b;
+  --d-actif: linear-gradient(180deg, #f5e3a6 0%, #d8b55c 55%, #ad8a35 100%);
+  --d-actif-bord: #f8e8b2;
+  --d-actif-texte: #1a150a;
+  --d-actif-ombre-texte: 0 1px 0 rgb(255 255 255 / 40%);
+  --d-actif-ombre: inset 0 1px 0 #fff6d8, 0 1px 3px rgb(0 0 0 / 70%);
+  --d-bascule-on: linear-gradient(180deg, #b8933f, #8a6c2a);
+  --d-bascule-on-bord: #f0dc9c;
+  --d-bascule-on-texte: #fff8e6;
+  --d-champ-bord: #55524a;
+  --d-chevron: #e0c172;
+  --d-inter-fond: #0d0d0c;
+  --d-inter-bord: #55524a;
+  --d-inter-on: linear-gradient(180deg, #b8933f, #8a6c2a);
+  --d-inter-on-bord: #f0dc9c;
+  --d-inter-poignee: linear-gradient(180deg, #a7a296, #7a766c);
+  --d-inter-poignee-on: linear-gradient(180deg, #f5e3a6, #d2ad52);
+  --d-inter-poignee-bord: #0d0d0c;
+  --d-inter-rayon: 0px;
+  --d-bloc-bord: #3c3a35;
+  --d-selection-barre: #d7b45a;
+  --d-carte-pad: 10px 16px 9px;
+  --d-carte-e1: 1px;
+  --d-carte-e2: 3px;
+  --d-carte-bord: linear-gradient(180deg, #ecd28c 0%, #b8933f 50%, #7d6229 100%);
+  --d-carte-bord-survol: linear-gradient(180deg, #fbe7ae, #d2ad52 50%, #95752f);
+  --d-carte-bord-journal: linear-gradient(180deg, #d9e2ea, #9eabb7 50%, #6a7682);
+  --d-carte-bord-choisi: linear-gradient(180deg, #fff8e0, #f0dc9c 50%, #d7b45a);
+  --d-carte-bord-ici: linear-gradient(180deg, #ffbf80, #e07a30 50%, #a24e12);
+  --d-carte-fente: #0c0c0b;
+  --d-carte-plaque: #262624;
+  --d-carte-plaque-fait: #1d1d1c;
+  --d-carte-lustre: 6%;
+  --d-carte-ombre: 22%;
+  --d-carte-deco: none;
+  --d-carte-h: #bdb29a;
+  --d-carte-t: #f4efe2;
+  --d-carte-l: #d4cebf;
+  --d-titre-texte: #f5e6b8;
+  --d-coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1 17 9 9 17 1 9z' fill='#d2ad52' stroke='#7d6229' stroke-width='1'/%3E%3Cpath d='M5.7 9.2 8 11.4 12.4 6.8' fill='none' stroke='#1a150a' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E");
+  --d-lien-jointure: miter;
+  --d-lien-dessous-aff: inline;
+  --d-lien-dessous: #070707;
+  --d-lien-dessous-l: 4.5;
+  --d-lien-dessous-tirets: none;
+  --d-lien-dessous-bout: butt;
+  --d-lien-dessous-fait: #070707;
+  --d-lien: #a8873a;
+  --d-lien-l: 1.3;
+  --d-lien-tirets: none;
+  --d-lien-decal: 0;
+  --d-lien-bout: butt;
+  --d-lien-fait: #f0dc9c;
+}
+
+/* découpe des cartes d'étapes et de la plaque du nom du donjon, couche par couche */
+html[data-design="titan"][data-pack][data-theme] .at-c { clip-path: polygon(0 13.0px, 13.0px 0, 100% 0, 100% calc(100% - 13.0px), calc(100% - 13.0px) 100%, 0 100%); }
+html[data-design="titan"][data-pack][data-theme] .at-c::before { clip-path: polygon(0 12.41px, 12.41px 0, 100% 0, 100% calc(100% - 12.41px), calc(100% - 12.41px) 100%, 0 100%); }
+html[data-design="titan"][data-pack][data-theme] .at-c::after { clip-path: polygon(0 11.24px, 11.24px 0, 100% 0, 100% calc(100% - 11.24px), calc(100% - 11.24px) 100%, 0 100%); }
+html[data-design="titan"][data-pack][data-theme] .at-titre { clip-path: polygon(0 11.0px, 11.0px 0, 100% 0, 100% calc(100% - 11.0px), calc(100% - 11.0px) 100%, 0 100%); }
+html[data-design="titan"][data-pack][data-theme] .at-titre::before { clip-path: polygon(0 10.41px, 10.41px 0, 100% 0, 100% calc(100% - 10.41px), calc(100% - 10.41px) 100%, 0 100%); }
+html[data-design="titan"][data-pack][data-theme] .at-titre::after { clip-path: polygon(0 9.24px, 9.24px 0, 100% 0, 100% calc(100% - 9.24px), calc(100% - 9.24px) 100%, 0 100%); }

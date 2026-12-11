@@ -237,6 +237,15 @@ function coucheDonjon(c, m, W, H, K) {
         + (poss ? `<g class="poss-badge" transform="translate(${t / 2},${-t / 2})"><circle r="6.5"/><text y="3.6">?</text></g>` : "") + `</g>`;
     }
   }
+  // PNJ de service dans le donjon (Annora, maître des enchanteurs d'Uldaman ; marchands) : toujours montrés
+  if (etage) for (const [cle, sous] of Object.entries(D.dj.services || {})) {
+    for (const [x, y] of D.dj.pos[cle]?.[m] || []) {
+      const i = marqueursDj.push({ type: "service", cle, sous }) - 1;
+      const ico = /trainer|^master /i.test(sous) ? "formateur_metier" : /repair/i.test(sous) ? "reparation" : "marchand";
+      svg += `<g class="objdj service" data-dj="${i}" data-cle="${cle}" data-url="${lienWowhead("npc", cle.split(":")[1])}" transform="${place(x, y)}">`
+        + `<circle class="halo" r="14"/>${image(ico, 24)}</g>`;
+    }
+  }
   // repères de ForeverDungeonJournal pour les quêtes cochées : où la rendre, quoi ramasser, utiliser ou explorer
   if (etage && coche("voirObjectifs")) {
     const cochees = new Map(quetesCochees(etage.d, c).map((q) => [q.id, q]));
@@ -279,6 +288,11 @@ function bulleDonjon(el, k) {
         return `<div class="ligne ${t === "bloque" ? q.coul : t}">[${q.e.lv || "?"}] <a class="quete" href="${URL_WH}quest=${q.id}" target="_blank" rel="noopener">${esc(q.e.n)}</a> <span class="petit">· ${quoi}`
           + (q.fini ? L(" (objectif rempli)", " (objective done)") : q.statut === "journal" ? L(" (en cours)", " (in progress)") : q.statut === "bloque" ? ` (${esc(q.raison)})` : "") + `</span></div>`;
       }).join(""));
+    return;
+  }
+  if (k.type === "service") {
+    const fr = { "Master Enchanter": "Maître des enchanteurs", "Engineering Supplies": "Fournitures d'ingénierie" };
+    bulle(el, `<div class="qui">${esc(nomCle(k.cle))}</div><div class="ligne">${esc(LANGUE === "fr" ? fr[k.sous] || k.sous : k.sous)}</div>`);
     return;
   }
   if (k.type === "pin") {
@@ -472,9 +486,12 @@ function detecterDonjon() {
   if (et) {
     if (djAuto !== et.d) {
       djAuto = et.d; djSuivre = true;
+      if (typeof atFermerRappel === "function") atFermerRappel();
       if (vue !== "donjons") { vueAvantDj = vue; changerVue("donjons"); }
     }
   } else if (djAuto != null) {
+    // en sortant : rappel de ce qui reste à faire dedans pour l'onglet Accès
+    if (typeof atRappelSortie === "function") atRappelSortie(djAuto);
     djAuto = null;
     if (vue === "donjons" && vueAvantDj) changerVue(vueAvantDj);
     vueAvantDj = null;
@@ -836,6 +853,7 @@ function dessinerDonjonsVue() {
   const pan = $("djPanneau");
   pan.innerHTML = p;
   pan.querySelector("[data-ici]")?.addEventListener("click", () => { djSuivre = true; VUE.m = null; dessiner(); });
+  if (typeof atBrancherAFaire === "function") atBrancherAFaire(pan);
   pan.querySelector("#djRares").onchange = (ev) => { djRares = ev.target.checked; localStorage.setItem("fr_djRares", JSON.stringify(djRares)); dessiner(); };
   pan.querySelectorAll("[data-plier]").forEach((el) => el.onclick = (ev) => {
     if (ev.target.closest("a")) return;

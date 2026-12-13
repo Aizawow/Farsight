@@ -1,5 +1,5 @@
 -- Farsight : objet fourni par une quête de Forever (bouton d'objet de quête).
--- GÉNÉRÉ par ForeverRoute_Compagnon\base\construire_addon.py d'après ForeverDB 2026-11-26 (GPL-3.0) : [questID] = itemID.
+-- GÉNÉRÉ par Farsight\base\construire_addon.py d'après ForeverDB 2026-11-26 (GPL-3.0) : [questID] = itemID.
 local _, ns = ...
 
 ns.QUEST_ITEMS = {

@@ -1,5 +1,5 @@
 -- Farsight : monstres à cibler pour les quêtes de Forever (macro « FS Cible » sur les quêtes du journal).
--- GÉNÉRÉ par ForeverRoute_Compagnon\base\construire_addon.py d'après ForeverDB 2026-11-26 (GPL-3.0) : ne pas éditer à la main.
+-- GÉNÉRÉ par Farsight\base\construire_addon.py d'après ForeverDB 2026-11-26 (GPL-3.0) : ne pas éditer à la main.
 -- [questID] = { { anglais, français[, objet lâché] }, ... } : objectifs « tuer », puis monstres qui lâchent les objets demandés (avec l'objet, pour les retirer quand l'objectif est rempli), puis autres cibles.
 local _, ns = ...
 

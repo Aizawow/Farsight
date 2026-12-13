@@ -20,7 +20,7 @@ const SC_SLOTS = [1, 2, 3, 15, 5, 9, 10, 6, 7, 8, 11, 12, 13, 14, 16, 17, 18];
 const SC_REP = LX(["Haï", "Hostile", "Inamical", "Neutre", "Amical", "Honoré", "Révéré", "Exalté"],
   ["Hated", "Hostile", "Unfriendly", "Neutral", "Friendly", "Honored", "Revered", "Exalted"]);
 const SC_DEFAUT = { duree: 180, incant: 85, armure: true, gemmes: true, potion: 13444, evoc: true, innervate: false, coc: true, ib: true, bouclier: 100, iter: 1000,
-  src: { donjon: true, quete: true, rep: true, metier: true, vendeur: true, monde: false }, phase: "prebis", raids: {},
+  src: { donjon: true, quete: true, rep: true, metier: true, vendeur: true, monde: false, jcj: false }, phase: "prebis", raids: {},
   buffs: { 23028: true }, debuffs: {}, conso: {}, hors: {}, lootDonjon: "", lootClasse: true, wsOff: {}, wsSoins: "raid",
   wsVar: 5, wsExec: 20, wsCibles: 1, wsReact: 100, wsBoss: "", wsMoment: "", wsSaison: "", wsEau: false };
 // phases du contenu : les raids dont le butin compte pour le meilleur ensemble (noms des raids comme dans les données ;
@@ -584,7 +584,7 @@ function scCandidats(c, r) {
     const id = +ids;
     const srcs = (o.src || []).filter((x) => x.t === "raid" ? scRaidOk(r, x.i) : x.t === "quete" ? questeOk(x)
       : x.t === "donjon" ? r.src.donjon && scDonjonOk(r, x.i) : r.src[x.t] && !(camp && x.side && x.side !== 3 && x.side !== camp));
-    if (!srcs.length || (o.nr || 0) > 60 || o.pvp) continue;   // o.pvp : demande un rang PvP, jamais proposé
+    if (!srcs.length || (o.nr || 0) > 60 || (o.pvp && !r.src.jcj)) continue;   // o.pvp : demande un rang JcJ, seulement avec l'option JcJ
     for (const slot of EMPLACEMENTS[o.inv] || []) (parSlot[slot] ??= []).push({ id, o, srcs });
   }
   return parSlot;
@@ -603,12 +603,54 @@ function scNomsLangue() {
 const SC_METIERS_FR = { Alchemy: "Alchimie", Blacksmithing: "Forge", Cooking: "Cuisine", Enchanting: "Enchantement",
   Engineering: "Ingénierie", "First Aid": "Secourisme", Fishing: "Pêche", Herbalism: "Herboristerie",
   Leatherworking: "Travail du cuir", Mining: "Minage", Skinning: "Dépeçage", Tailoring: "Couture" };
+// noms français des sets (table ItemSet du jeu, base\sets_fr.py)
+let SC_SETS_FR = {};
+fetch("data/base/sets_fr.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { SC_SETS_FR = j || {}; }).catch(() => {});
+// suite de quêtes de l'onglet Accès qui contient chaque quête (clé, accès, raid, set de donjon, classe, donjon)
+let SC_QUETE_ATT = null;
+function scSuiteDe(q) {
+  if (!SC_QUETE_ATT && typeof ATT !== "undefined" && ATT?.att) {
+    SC_QUETE_ATT = {};
+    for (const a of ATT.att) for (const e of a.et) if (["q", "prendre", "rendre"].includes(e.k)) SC_QUETE_ATT[e.v] ??= a;
+  }
+  return SC_QUETE_ATT?.[q] || null;
+}
+// à quoi sert une quête source : JcJ, pièce de set, classe, métier, raid, événement, suite de l'onglet Accès ;
+// sinon la zone où elle commence
+function scButQuete(x) {
+  const l = [];
+  if (x.pvp) l.push(L("quête JcJ", "PvP quest"));
+  if (x.set) l.push(L(`pièce du set « ${SC_SETS_FR[x.set] || x.set} »`, `${x.set} set piece`));
+  if (x.cl) {
+    const cls = Object.entries(CLASSE_BIT).filter(([, b]) => x.cl & b).map(([k]) => CLASSE_NOM[k] ? L(...CLASSE_NOM[k]) : k);
+    if (cls.length && cls.length < 9) l.push(L(`quête de classe ${cls.join(" ou ")}`, `${cls.join(" or ")} class quest`));
+  }
+  if (x.met) l.push(L(`quête de métier ${String(METIER[x.met] || x.met).toLowerCase()}`, `${METIER[x.met] || x.met} quest`));
+  if (x.raid) l.push(L(`quête du raid ${lieu(x.raid)}`, `${lieu(x.raid)} raid quest`));
+  if (x.evt) l.push(L("quête d'événement", "event quest"));
+  const a = scSuiteDe(x.q);
+  if (a && !(a.cat === "classe" && x.cl)) {
+    if (a.cat === "donjons") l.push(L(`quête du donjon ${atNomDj(a.dj) || atTitre(a)}`, `${atNomDj(a.dj) || atTitre(a)} dungeon quest`));
+    else l.push(atTitre(a));
+  }
+  if (!l.length) {
+    const cle = (D.donneurDe?.[x.q] || [])[0], g = cle && D.donneurs[cle], z = g && lieuDe(g.pts);
+    if (z?.nom) l.push(L(`quête de ${z.nom}`, `${z.nom} quest`));
+  }
+  return l;
+}
 function scSourceTexte(x, s) {
   const pct = (p) => p ? ` ${(p / 100).toLocaleString(LOCALE, { maximumFractionDigits: p < 100 ? 2 : 1 })} %` : "";
-  if (x.t === "donjon" || x.t === "raid" || x.t === "monde") return `${esc(scNomRaid(x.i))}${x.m ? L(" : ", ", ") + esc(pnjFr(x.m)) : ""}${pct(x.p)}`
-    + (x.tk ? L(" (token, à échanger chez Loren Ravenlock, mont Hyjal)", " (token, redeemed at Loren Ravenlock, Mount Hyjal)") : "");
+  if (x.t === "donjon" || x.t === "raid" || x.t === "monde") return `${esc(x.tk && x.i === "Forever raids" ? L("Raids de Forever", "Forever raids") : scNomRaid(x.i))}${x.m ? L(" : ", ", ") + esc(pnjFr(x.m)) : ""}${pct(x.p)}`
+    + (x.tk ? (x.i === "Forever raids"
+      ? L(" (jeton, son boss pas encore connu ; à échanger chez Loren Ravenlock, mont Hyjal)", " (token, its boss not known yet; redeemed at Loren Ravenlock, Mount Hyjal)")
+      : L(" (lâche le jeton, à échanger chez Loren Ravenlock, mont Hyjal)", " (drops the token, redeemed at Loren Ravenlock, Mount Hyjal)")) : "")
+    // pièce T0.5 : le boss lâche la pièce T0 du même emplacement, à donner à Mokvar (Orgrimmar) ou Deliana (Forgefer)
+    + (x.ech ? L(` (lâche « ${esc((LANGUE === "fr" && SC.nomsFr?.item?.[x.ech[0]]) || x.ech[1])} », à échanger chez ${(x.chez || []).map((n) => esc(pnjFr(n))).join(" ou ")})`,
+      ` (drops "${esc(x.ech[1])}", traded at ${(x.chez || []).map(esc).join(" or ")})`) : "");
   if (x.t === "quete") {
-    let t = `${L("Quête", "Quest")} « ${esc((LANGUE === "fr" && QUETES_FR[x.q]?.[0]) || x.n)} »${x.raid ? ` (${esc(lieu(x.raid))})` : ""}`;
+    const but = scButQuete(x);
+    let t = `${L("Quête", "Quest")} « ${esc((LANGUE === "fr" && QUETES_FR[x.q]?.[0]) || x.n)} »${but.length ? ` <span class="sc-but">(${but.map(esc).join(", ")})</span>` : ""}`;
     if (x.rq) {
       const rep = (s.reps || []).find((z) => z.id === x.rq[0]);
       const pal = [[42000, 7], [21000, 6], [9000, 5], [3000, 4], [0, 3]].find(([v]) => x.rq[1] >= v)?.[1] ?? 3;
@@ -1141,9 +1183,90 @@ async function scModele(place, m) {
 // bouton EN / FR : noms des objets dans la nouvelle langue, onglet redessiné
 window.addEventListener("langue", () => { scNomsLangue(); SC.cle = null; dessinerSimcVue(); });
 
+// équipement d'essai : objets cliqués dans « Objets des sources cochées », posés sur le personnage pour le simuler
+// ({ emplacement: objet }, 0 = emplacement vidé) ; gardé par personnage jusqu'à « Remettre mon équipement »
+function scEssai() {
+  const p = persoVu();
+  if (SC.essaiPerso !== p) {
+    SC.essaiPerso = p;
+    try { SC.essai = JSON.parse(localStorage.getItem(`fr_sc_essai_${p}`) || "{}") || {}; } catch { SC.essai = {}; }
+  }
+  return SC.essai;
+}
+function scSauverEssai() {
+  try {
+    localStorage.setItem(`fr_sc_essai_${persoVu()}`, JSON.stringify(SC.essai || {}));
+    localStorage.setItem(`fr_sc_essai_avant_${persoVu()}`, JSON.stringify(SC.essaiAvant ?? null));
+  } catch { /* stockage indisponible */ }
+}
+// équipement d'avant « Équiper cet ensemble » (le bouton « Déséquiper » le remet), par personnage
+function scEssaiAvant() {
+  scEssai();
+  if (SC.essaiAvantPerso !== persoVu()) {
+    SC.essaiAvantPerso = persoVu();
+    try { SC.essaiAvant = JSON.parse(localStorage.getItem(`fr_sc_essai_avant_${persoVu()}`) || "null"); } catch { SC.essaiAvant = null; }
+  }
+  return SC.essaiAvant;
+}
+// pose tout le meilleur ensemble (objets et enchantements) sur le personnage, en gardant l'équipement d'avant
+function scEquiperEnsemble(ens, s0) {
+  const orig = new Map(s0.equip.map((x) => [x[0], x]));
+  if (scEssaiAvant() == null) SC.essaiAvant = { ...scEssai() };
+  const e = {};
+  for (const [k, y] of Object.entries(ens)) {
+    const sl = +k, o = orig.get(sl);
+    if (y?.id) { if (!o || o[1] !== y.id || (o[2] || 0) !== (y.e || 0)) e[sl] = [y.id, y.e || 0]; }
+    else if (o) e[sl] = 0;
+  }
+  if (scObjet(ens[16]?.id)?.inv === 17 && orig.has(17)) e[17] = 0;
+  SC.essai = e;
+  scSauverEssai();
+  SC.cle = null;
+}
+function scDesequiperEnsemble() {
+  SC.essai = scEssaiAvant() || {};
+  SC.essaiAvant = null;
+  scSauverEssai();
+  SC.cle = null;
+}
+function scAvecEssai(c) {
+  const e = c?.s?.equip ? scEssai() : null;
+  if (!e || !Object.keys(e).length) return c;
+  const eq = new Map(c.s.equip.map((x) => [x[0], x]));
+  for (const [k, v] of Object.entries(e)) {
+    // objet seul (l'enchantement de l'emplacement reste) ou [objet, enchantement] (meilleur ensemble équipé)
+    const sl = +k, avant = eq.get(sl), [id, ench] = Array.isArray(v) ? v : [v, null];
+    if (id) eq.set(sl, [sl, id, ench ?? (avant?.[2] || 0), 0]);
+    else eq.delete(sl);
+  }
+  return { ...c, s: { ...c.s, equip: [...eq.values()].sort((a, b) => a[0] - b[0]) } };
+}
+// pose un objet sur le personnage : emplacement choisi sur la fiche, sinon celui où il gagne le plus, sinon la pièce la
+// plus faible des deux (anneaux, bijoux) ; une arme à deux mains vide la main gauche
+function scEquiperEssai(id, s0, s, res) {
+  const o = scObjet(id), sls = EMPLACEMENTS[o?.inv] || [];
+  if (!sls.length) return;
+  const actuel = new Map(s.equip.map((x) => [x[0], x[1]]));
+  let sl = sls.includes(SC.slot) ? SC.slot : null;
+  if (!sl && sls.length > 1) {
+    const d = res?.essayerDetail?.(id);
+    if (d?.length) sl = d.slice().sort((a, b) => b[1] - a[1])[0][0];
+    else sl = sls.find((k) => !actuel.get(k)) || sls.slice().sort((a, b) => (scObjet(actuel.get(a))?.il || 0) - (scObjet(actuel.get(b))?.il || 0))[0];
+  }
+  sl ??= sls[0];
+  const e = scEssai(), orig = new Map(s0.equip.map((x) => [x[0], x[1]]));
+  if (orig.get(sl) === id) delete e[sl]; else e[sl] = id;
+  if (o.inv === 17) e[17] = 0;
+  else if (sl === 17 && scObjet(actuel.get(16))?.inv === 17) e[16] = 0;
+  else if (sl === 16 && e[17] === 0) delete e[17];
+  scSauverEssai();
+  SC.cle = null;
+}
+
 function dessinerSimcVue() {
   const el = $("vueSimc");
-  const c = MOD.dernierC;
+  const c0 = MOD.dernierC;
+  const c = scAvecEssai(c0);
   if (!SC.donnees) {
     if (!SC.charge) {
       SC.charge = true;
@@ -1293,6 +1416,7 @@ function dessinerSimcVue() {
         "items crafted with raid reagents bought at the auction house (Malleable Essence of Nature, Scale of Onyxia)"))}</div>` : "")
     + bascule("src:vendeur", r.src.vendeur, "", L("Vendeurs", "Vendors"))
     + (wsOn ? bascule("src:monde", !!r.src.monde, "", L("Butin du monde", "World drops"), L("objets lâchés au hasard hors des donjons", "random drops outside dungeons")) : "")
+    + bascule("src:jcj", !!r.src.jcj, "", L("JcJ", "PvP"), L("rangs JcJ, champs de bataille et leurs intendants", "PvP ranks, battlegrounds and their quartermasters"))
     + `<div class="sc-mini">Raids</div>${raids}</div>`);
   const nBuffs = SC.donnees.buffs.filter((b) => r.buffs[b.sp]).length + (SC.donnees.debuffs || []).filter((b) => r.debuffs[b.sp]).length;
   const nConsos = SC.donnees.conso.filter((x) => (x.g === "buff" || x.g === "huile") && r.conso[x.id]).length;
@@ -1381,7 +1505,9 @@ function dessinerSimcVue() {
     const dO = res.dOpt, d0 = res.d0;
     const gO = dO.gain?.g ?? dO.dg / d0.dg - 1;
     dessous = carte("ens", `${L("Meilleur ensemble", "Best set")} <span class="sc-gain" title="${scDps(gO * dps0)}">${scPct(gO)}${dO.gain?.err != null ? ` <small class="sc-err">± ${chiffre(dO.gain.err * 100, 2)}</small>` : ""}</span>`,
-      `<div class="sc-ens">${SC_SLOTS.filter((sl) => res.ens[sl]?.id).map((sl) => {
+      `<div class="sc-ens-btns"><button class="sc-essai-raz" id="scEnsEquiper" title="${L("Met tous ces objets et leurs enchantements sur ton personnage, pour le simuler avec", "Puts all these items and their enchants on your character, to simulate with them")}">${L("Équiper cet ensemble", "Equip this set")}</button>`
+      + `<button class="sc-essai-raz" id="scEnsDeseq"${scEssaiAvant() == null ? " disabled" : ""} title="${L("Remet l'équipement que tu avais avant d'équiper cet ensemble", "Puts back the gear you had before equipping this set")}">${L("Déséquiper", "Unequip")}</button></div>`
+      + `<div class="sc-ens">${SC_SLOTS.filter((sl) => res.ens[sl]?.id).map((sl) => {
         const y = res.ens[sl];
         const change = y.id !== res.depart[sl]?.id;
         // à droite de l'icône : l'emplacement, puis le nom de l'objet sur la ligne de l'icône, enchantement et source dessous
@@ -1409,6 +1535,7 @@ function dessinerSimcVue() {
     if (o && !lignesT.has(id)) lignesT.set(id, { id, o, srcs: [{ t: "donjon", i: dj, m: mob, p: pc }] });
   }
   const porteIds = new Set(Object.values(porte).map((x) => x.id));
+  const nEssai = Object.values(scEssai()).filter(Boolean).length;
   const emplGen = (sl) => sl === 11 || sl === 12 ? L("Doigt", "Finger") : sl === 13 || sl === 14 ? L("Bijou", "Trinket") : NOM_EMPL[sl] || "";
   const toutes = [...lignesT.values()].map((x) => ({ ...x, empl: emplGen((EMPLACEMENTS[x.o.inv] || [])[0]),
     src: scSourceTexte(x.srcs[0], s).replace(/<[^>]+>/g, ""), g: porteIds.has(x.id) ? 0 : res?.essayer ? res.essayer(x.id) : null }));
@@ -1427,14 +1554,19 @@ function dessinerSimcVue() {
       : gain(x.g, x.o.st, res.essayerErr?.(x.id), res.estime?.(x.id));
   const tableau = carte("tab", `${L("Objets des sources cochées", "Items from the ticked sources")}`,
     `<div class="sc-tab-tete">${bascule("lootClasse", r.lootClasse, "", L("Butin des donjons : seulement pour ta classe", "Dungeon loot: only for your class"))}`
-    + (!res ? `<span class="petit">${L("Lance la simulation pour voir le gain de chaque objet.", "Run the simulation to see the gain of each item.")}</span>` : "") + `</div>`
+    + (!res ? `<span class="petit">${L("Lance la simulation pour voir le gain de chaque objet.", "Run the simulation to see the gain of each item.")}</span>` : "")
+    + `<span class="petit">${L("Clique un objet pour l'équiper sur ton personnage.", "Click an item to equip it on your character.")}</span></div>`
+    + (nEssai ? `<div class="sc-essai">${L(`Équipement d'essai : ${nEssai} pièce${nEssai > 1 ? "s" : ""} changée${nEssai > 1 ? "s" : ""}. Lance la simulation pour voir ton résultat avec.`,
+      `Test gear: ${nEssai} piece${nEssai > 1 ? "s" : ""} changed. Run the simulation to see your result with it.`)}`
+      + ` <button class="sc-essai-raz" id="scEssaiRaz">${L("Remettre mon équipement", "Put my gear back")}</button></div>` : "")
     + `<div class="sc-filtres"><button class="sc-filtre${filtres.size ? "" : " on"}" data-empl="">${L("Tous", "All")}</button>`
     + emplsDispo.map((e) => `<button class="sc-filtre${filtres.has(e) ? " on" : ""}" data-empl="${esc(e)}">${esc(e)}</button>`).join("") + `</div>`
     + `<table class="sc-table${res ? " avec-gain" : ""}"><thead><tr>${th("n", L("Objet", "Item"))}${th("e", L("Emplacement", "Slot"))}${th("il", L("Niveau", "Level"), "num")}`
-    + `${th("src", L("Source", "Source"))}${th("g", L("Gain", "Gain"), "num")}</tr></thead><tbody>`
-    + lignes.map((x) => `<tr><td><span class="sc-ligne">${icone(x.id, 22)}${lienO(x.id)}${possede(x.id)}${fxNon(x.id)}</span></td><td>${esc(x.empl)}</td><td class="num">${x.o.il || ""}</td>`
+    + `${th("src", L("Source", "Source"))}${th("g", L("Gain", "Gain"), "num")}<th class="sc-wh">Wowhead</th></tr></thead><tbody>`
+    + lignes.map((x) => `<tr class="sc-equiper" data-equiper="${x.id}" title="${L("Clique pour l'équiper sur ton personnage", "Click to equip it on your character")}">`
+      + `<td><span class="sc-ligne">${icone(x.id, 22)}${lienO(x.id)}${possede(x.id)}${fxNon(x.id)}</span></td><td>${esc(x.empl)}</td><td class="num">${x.o.il || ""}</td>`
       + `<td class="sc-tab-src" title="${esc(x.srcs.map((y) => scSourceTexte(y, s).replace(/<[^>]+>/g, "")).join(" · "))}">${esc(x.src)}${x.srcs.length > 1 ? ` <span class="petit">+${x.srcs.length - 1}</span>` : ""}</td>`
-      + `<td class="num">${gainT(x)}</td></tr>`).join("")
+      + `<td class="num">${gainT(x)}</td><td class="sc-wh"><a class="sc-wh-lien" href="${lienWowhead("item", x.id)}" target="_blank" rel="noopener" title="${L("Ouvrir sur Wowhead", "Open on Wowhead")}">Wowhead ↗</a></td></tr>`).join("")
     + `</tbody></table>`, "sc-tableau", `${lignes.length}`);
 
   // --- colonne de droite : bouton, résultat, réglages
@@ -1447,6 +1579,8 @@ function dessinerSimcVue() {
     + vars.map((x) => `<option value="${x.cle}"${x.cle === varWs?.cle ? " selected" : ""}>${esc(wsNomVar(x))}</option>`).join("") + `</select></div>` : "";
   let droite = choixSpec + choixVar + `<div class="sc-lancer-ligne">` + `<button class="sc-lancer${perime ? " relancer" : ""}${SC.calcul ? " calcul" : ""}" id="scLancer"${SC.progres ? ` style="--prog:${SC.progres.pct}%"` : ""}${perime ? ` title="${L("Ton équipement ou les réglages ont changé depuis la dernière simulation.", "Your gear or the settings changed since the last simulation.")}"` : ""}${(ancien && t.sp == null) || !moteur || sousNiv ? " disabled" : ""}>${SC.calcul ? SC.progres?.txt || L("Calcul…", "Computing…") : perime ? L("Relancer la simulation", "Run the simulation again") : L("Lancer la simulation", "Run the simulation")}</button>`
     + `<label class="sc-iter" title="${L("Nombre de combats simulés : plus il y en a, plus le résultat est précis (et plus c'est long)", "Number of simulated fights: more is more precise (and slower)")}"><input type="number" data-sc="iter" min="100" max="10000" step="100" value="${scIterations(r)}"> ${L("combats", "fights")}</label></div>`
+    // barre de progression de l'étape en cours, sous le bouton (pleine, couleur du thème, pourcentage écrit)
+    + (SC.calcul ? `<div class="sc-prog" id="scProg"><i style="width:${SC.progres?.pct || 0}%"></i><span>${SC.progres?.pct || 0} %</span></div>` : "")
     + (sousNiv ? `<div class="sc-alerte sc-sousniv">${L(`Ton personnage est niveau ${s.level}. La simulation ne sait simuler que le niveau 60 (sorts, talents et stats d'un personnage 60) : un chiffre maintenant serait celui d'un personnage 60, pas le tien.`,
       `Your character is level ${s.level}. The simulation can only sim level 60 (spells, talents and stats of a level 60 character): a number now would be a level 60 character's, not yours.`)}`
       + ` <button id="scForcer" class="sc-forcer">${L("Simuler quand même au niveau 60", "Sim at level 60 anyway")}</button></div>` : "")
@@ -1532,6 +1666,21 @@ function dessinerSimcVue() {
     if (!e) SC.filtres.clear(); else if (SC.filtres.has(e)) SC.filtres.delete(e); else SC.filtres.add(e);
     dessinerSimcVue();
   });
+  // clic sur une ligne d'objet : équipé sur le personnage (le lien Wowhead garde son infobulle au survol, il s'ouvre par
+  // la dernière colonne)
+  el.querySelectorAll(".sc-table tr[data-equiper]").forEach((x) => x.onclick = (ev) => {
+    if (ev.target.closest(".sc-wh-lien")) return;
+    ev.preventDefault();
+    if (SC.calcul) return;
+    scEquiperEssai(+x.dataset.equiper, c0.s, s, res);
+    dessinerSimcVue();
+  });
+  const raz = el.querySelector("#scEssaiRaz");
+  if (raz) raz.onclick = () => { SC.essai = {}; SC.essaiAvant = null; scSauverEssai(); SC.cle = null; dessinerSimcVue(); };
+  const ensEq = el.querySelector("#scEnsEquiper");
+  if (ensEq) ensEq.onclick = () => { if (!SC.calcul && res?.ens) { scEquiperEnsemble(res.ens, c0.s); dessinerSimcVue(); } };
+  const ensDe = el.querySelector("#scEnsDeseq");
+  if (ensDe) ensDe.onclick = () => { if (!SC.calcul) { scDesequiperEnsemble(); dessinerSimcVue(); } };
   el.querySelectorAll(".sc-table th[data-tri]").forEach((x) => x.onclick = () => {
     const k = x.dataset.tri, t0 = SC.tri || { c: "g", d: -1 };
     SC.tri = { c: k, d: t0.c === k ? -t0.d : (k === "g" || k === "il" ? -1 : 1) };
@@ -1585,6 +1734,8 @@ function dessinerSimcVue() {
       SC.progres = { txt: `${lib}${n > 1 ? ` ${f}/${n}` : "…"}`, pct: n > 0 ? Math.round(f / n * 100) : 0 };
       const b = document.getElementById("scLancer");
       if (b) { b.textContent = SC.progres.txt; b.style.setProperty("--prog", SC.progres.pct + "%"); }
+      const pb = document.getElementById("scProg");
+      if (pb) { pb.querySelector("i").style.width = SC.progres.pct + "%"; pb.querySelector("span").textContent = SC.progres.pct + " %"; }
     };
     SC.erreur = null;
     try {

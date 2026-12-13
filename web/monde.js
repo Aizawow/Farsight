@@ -66,10 +66,16 @@ function appliquerCamera() {
   const C = MONDE.cam;
   C.ppu = borne(C.ppu, ppuMin(), ppuMax());
   const [w, h] = tailleSvg(), L = MONDE.lim, vw = w / C.ppu, vh = h / C.ppu;
-  // vue plus grande que la terre connue : centrée dessus, mais gardée dans la partie propre de l'image (MONDE.net)
+  // vue plus grande que la terre connue : la terre reste entière à l'écran (la vue peut bouger entre ses deux bords),
+  // gardée dans la partie propre de l'image (MONDE.net) ; plus petite : la vue reste sur la terre. Les deux cas se
+  // rejoignent quand la vue a la taille de la terre : en zoomant, la caméra ne saute plus d'un cas à l'autre
   const N = MONDE.net;
-  C.cx = vw >= L.x1 - L.x0 ? borne((L.x0 + L.x1) / 2, N.x0 + vw / 2, N.x1 - vw / 2) : borne(C.cx, L.x0 + vw / 2, L.x1 - vw / 2);
-  C.cy = vh >= L.y1 - L.y0 ? borne((L.y0 + L.y1) / 2, N.y0 + vh / 2, N.y1 - vh / 2) : borne(C.cy, L.y0 + vh / 2, L.y1 - vh / 2);
+  const cadrer = (c, a0, a1, n0, n1, v) => {
+    if (!Number.isFinite(c)) c = (a0 + a1) / 2;
+    return v >= a1 - a0 ? borne(borne(c, a1 - v / 2, a0 + v / 2), n0 + v / 2, n1 - v / 2) : borne(c, a0 + v / 2, a1 - v / 2);
+  };
+  C.cx = cadrer(C.cx, L.x0, L.x1, N.x0, N.x1, vw);
+  C.cy = cadrer(C.cy, L.y0, L.y1, N.y0, N.y1, vh);
   const v = vueMonde();
   $("carteSvg").setAttribute("viewBox", `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
   montrerZoom(C.ppu / ppuMin());
@@ -99,7 +105,7 @@ function majFocus() {
     if (z && z !== zoneChoisie && !MONDE.vol && MONDE.zones[z].w * MONDE.cam.ppu >= VOIR_QUETES * 0.8) { zoneChoisie = z; localStorage.setItem("fr_zone", z); dessiner(); }
   }, 150);
 }
-// garder : un zoom (molette, boutons, saisie) garde le suivi du personnage ; un glisser l'arrête
+// garder : un zoom avant (molette, boutons, saisie) garde le suivi du personnage ; un zoom arrière ou un glisser l'arrête
 function utilisateurBouge(garder) {
   if (garder && suiviPerso) { MONDE.vol = null; return; }
   MONDE.glisse = null;
@@ -115,6 +121,7 @@ function utilisateurBouge(garder) {
 let suiviPerso = localStorage.getItem("fr_suiviPerso") === "1", cibleArmee = false;
 function poserSuivi(on) {
   suiviPerso = on; localStorage.setItem("fr_suiviPerso", on ? "1" : "0");
+  MONDE.suiviJ = null;                     // le premier relevé suivi pose la caméra sur le personnage
   $("cibleBtn")?.classList.toggle("suivi", on);
   if (on) { suivre = true; localStorage.setItem("fr_suivre", "1"); }
 }
@@ -133,11 +140,17 @@ function dureeGlisse(nouveau) {
   return GLISSE.ecart;
 }
 function glisserCamera(wx, wy) {
-  const C = MONDE.cam, g = MONDE.glisse;
+  const C = MONDE.cam, g = MONDE.glisse, j = MONDE.suiviJ;
   if (g && g.ax === wx && g.ay === wy) return;                     // même relevé : le glissement en cours continue
+  // le personnage n'a pas bougé depuis le dernier relevé : la caméra reste où elle est (un zoom ou un dessin ne la
+  // recentre pas d'un coup, par exemple quand on zoome depuis le dézoom maximal où elle ne pouvait pas être sur lui)
+  if (j && j.x === wx && j.y === wy) return;
+  MONDE.suiviJ = { x: wx, y: wy };
   if (!g && C.cx === wx && C.cy === wy) return;
   const duree = dureeGlisse(true), v = vueMonde();
-  if (!Number.isFinite(C.cx) || Math.hypot(wx - C.cx, wy - C.cy) > Math.max(v.w, v.h) * 0.25) {
+  // posé d'un coup seulement au premier relevé ou quand le personnage saute loin (téléport, autre zone) ; sinon la
+  // caméra glisse, même si elle était loin de lui
+  if (!Number.isFinite(C.cx) || !j || Math.hypot(wx - j.x, wy - j.y) > Math.max(v.w, v.h) * 0.25) {
     MONDE.glisse = null; C.cx = wx; C.cy = wy; return;
   }
   const moi = (MONDE.glisse = { dx: C.cx, dy: C.cy, ax: wx, ay: wy, t0: performance.now(), duree });
@@ -208,7 +221,7 @@ function poserZoom(pct) {
   const f = pct / 100;
   if (!(f > 0)) return;
   const s = $("carteSvg").getBoundingClientRect(), a = s.left + s.width / 2, b = s.top + s.height / 2;
-  utilisateurBouge(true);
+  utilisateurBouge(modeMonde() ? ppuMin() * f >= MONDE.cam.ppu : f >= VUE.z);   // dézoomer arrête le suivi
   if (modeMonde()) zoomerMonde(ppuMin() * f / MONDE.cam.ppu, a, b);
   else zoomerSimple(borne(f, 1, ZMAX) / VUE.z, a, b);
 }
@@ -687,14 +700,24 @@ function zoomerMonde(f, clientX, clientY) {
   appliquerCamera(); planifierDessin(); majFocus();
 }
 
+// en suivi : le point de l'écran où est le personnage. Le zoom se fait sur lui sans le déplacer à l'écran (avant, sur
+// le centre : dézoomé au maximum, la caméra ne pouvait pas être sur lui, et elle partait d'un coup vers lui en zoomant)
+function ecranPerso() {
+  const p = posPerso(), r = p && modeMonde() ? monde(p.pz) : null;
+  if (!r) return null;
+  const s = $("carteSvg").getBoundingClientRect(), v = vueMonde(), C = MONDE.cam;
+  return [s.left + (r.x + p.x / 100 * r.w - v.x) * C.ppu, s.top + (r.y + p.y / 100 * r.h - v.y) * C.ppu];
+}
+
 function brancherZoom() {
   const s = $("carteSvg");
   s.addEventListener("wheel", (ev) => {
     ev.preventDefault();
-    utilisateurBouge(true);
     const f = Math.pow(1.0018, -ev.deltaY);
-    // en suivi, on zoome sur le personnage (le centre) et pas sous la souris
-    const r0 = s.getBoundingClientRect(), [zx, zy] = suiviPerso ? [r0.left + r0.width / 2, r0.top + r0.height / 2] : [ev.clientX, ev.clientY];
+    // zoom avant : le suivi du personnage continue ; zoom arrière (vue d'ensemble) : il s'arrête
+    utilisateurBouge(f >= 1);
+    // en suivi, on zoome sur le personnage et pas sous la souris
+    const r0 = s.getBoundingClientRect(), [zx, zy] = suiviPerso ? ecranPerso() || [r0.left + r0.width / 2, r0.top + r0.height / 2] : [ev.clientX, ev.clientY];
     if (modeMonde()) zoomerMonde(f, zx, zy); else zoomerSimple(f, zx, zy);
   }, { passive: false });
   let glisse = null, bouge = false;
@@ -730,7 +753,7 @@ function brancherZoom() {
     }
   }, true);
   const centre = () => { const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const bouton = (f) => () => { utilisateurBouge(true); const [a, b] = centre(); if (modeMonde()) zoomerMonde(f, a, b); else zoomerSimple(f, a, b); };
+  const bouton = (f) => () => { utilisateurBouge(f >= 1); const [a, b] = (suiviPerso && ecranPerso()) || centre(); if (modeMonde()) zoomerMonde(f, a, b); else zoomerSimple(f, a, b); };
   $("zoomPlus").onclick = bouton(1.5);
   $("zoomMoins").onclick = bouton(1 / 1.5);
   const zv = $("zoomVal");

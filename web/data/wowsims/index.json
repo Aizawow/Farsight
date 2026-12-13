@@ -9,10 +9,10 @@
    "role": "dps",
    "fichier": "mage_arcane.siml",
    "essai": {
-    "dps": 829.5,
+    "dps": 832.5,
     "hps": 14.7,
     "dtps": 0,
-    "threat": 728.7,
+    "threat": 731.8,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -168,10 +168,10 @@
    "role": "dps",
    "fichier": "mage_feu.siml",
    "essai": {
-    "dps": 944.7,
-    "hps": 13.8,
+    "dps": 945.4,
+    "hps": 13.6,
     "dtps": 0,
-    "threat": 943.6,
+    "threat": 944.9,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -327,10 +327,10 @@
    "role": "dps",
    "fichier": "mage_givrefeu.siml",
    "essai": {
-    "dps": 902.5,
-    "hps": 12.6,
+    "dps": 904.1,
+    "hps": 12.2,
     "dtps": 0,
-    "threat": 928.7,
+    "threat": 930.4,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -486,10 +486,10 @@
    "role": "dps",
    "fichier": "mage_givre.siml",
    "essai": {
-    "dps": 869.3,
-    "hps": 12.1,
+    "dps": 872.4,
+    "hps": 12.3,
     "dtps": 0,
-    "threat": 888.6,
+    "threat": 891.8,
     "tmi": 0
    },
    "spec": "ClassMage",
@@ -648,7 +648,7 @@
     "dps": 884.5,
     "hps": 0,
     "dtps": 6.6,
-    "threat": 902.3,
+    "threat": 902.5,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -801,10 +801,10 @@
    "role": "dps",
    "fichier": "druide_chat.siml",
    "essai": {
-    "dps": 1003.5,
+    "dps": 1000.6,
     "hps": 0,
-    "dtps": 9.8,
-    "threat": 743.8,
+    "dtps": 10.0,
+    "threat": 741.8,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -1049,11 +1049,11 @@
    "role": "tank",
    "fichier": "druide_ours.siml",
    "essai": {
-    "dps": 580.8,
-    "hps": 84.3,
-    "dtps": 376.4,
-    "threat": 1865.8,
-    "tmi": 0.6
+    "dps": 586.6,
+    "hps": 84.4,
+    "dtps": 396.1,
+    "threat": 1884.6,
+    "tmi": 0.7
    },
    "spec": "ClassDruid",
    "options": [
@@ -1320,10 +1320,10 @@
    "role": "dps",
    "fichier": "chasseur_bm.siml",
    "essai": {
-    "dps": 952.4,
+    "dps": 951.4,
     "hps": 0,
-    "dtps": 9.6,
-    "threat": 649.7,
+    "dtps": 9.7,
+    "threat": 648.7,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -1358,10 +1358,10 @@
     },
     {
      "s": "consumables",
-     "n": "minor_mana_oil",
+     "n": "lesser_mana_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20745
+     "id": 20747
     },
     {
      "s": "consumables",
@@ -1556,10 +1556,10 @@
    "role": "dps",
    "fichier": "chasseur_pre.siml",
    "essai": {
-    "dps": 971.7,
+    "dps": 970.9,
     "hps": 0,
-    "dtps": 9.7,
-    "threat": 856.6,
+    "dtps": 9.6,
+    "threat": 855.0,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -1594,10 +1594,10 @@
     },
     {
      "s": "consumables",
-     "n": "minor_mana_oil",
+     "n": "lesser_mana_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20745
+     "id": 20747
     },
     {
      "s": "consumables",
@@ -1792,10 +1792,10 @@
    "role": "dps",
    "fichier": "chasseur_survie.siml",
    "essai": {
-    "dps": 813.9,
+    "dps": 816.0,
     "hps": 0,
-    "dtps": 10.7,
-    "threat": 836.9,
+    "dtps": 10.9,
+    "threat": 838.9,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -1830,10 +1830,10 @@
     },
     {
      "s": "consumables",
-     "n": "minor_mana_oil",
+     "n": "lesser_mana_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20745
+     "id": 20747
     },
     {
      "s": "consumables",
@@ -2028,10 +2028,10 @@
    "role": "dps",
    "fichier": "chasseur_survie_tissage.siml",
    "essai": {
-    "dps": 1064.7,
-    "hps": 15.4,
-    "dtps": 13.5,
-    "threat": 1094.6,
+    "dps": 1075.9,
+    "hps": 14.7,
+    "dtps": 13.2,
+    "threat": 1106.4,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -2264,10 +2264,10 @@
    "role": "dps",
    "fichier": "chasseur_survie_melee.siml",
    "essai": {
-    "dps": 1000.8,
-    "hps": 45.3,
-    "dtps": 12.8,
-    "threat": 801.5,
+    "dps": 1001.5,
+    "hps": 45.4,
+    "dtps": 12.4,
+    "threat": 802.2,
     "tmi": 0
    },
    "spec": "ClassHunter",
@@ -2501,9 +2501,9 @@
    "fichier": "paladin_sacre.siml",
    "essai": {
     "dps": 0,
-    "hps": 299.1,
+    "hps": 298.9,
     "dtps": 0,
-    "threat": 88.6,
+    "threat": 88.5,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -2581,11 +2581,11 @@
    "role": "tank",
    "fichier": "paladin_prot.siml",
    "essai": {
-    "dps": 529.2,
-    "hps": 25.4,
-    "dtps": 783.0,
-    "threat": 1784.3,
-    "tmi": 35.8
+    "dps": 488.5,
+    "hps": 24.2,
+    "dtps": 394.8,
+    "threat": 1643.7,
+    "tmi": 15.5
    },
    "spec": "ClassPaladin",
    "options": [
@@ -2619,10 +2619,10 @@
     },
     {
      "s": "consumables",
-     "n": "brilliant_wizard_oil",
+     "n": "wizard_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20749
+     "id": 20750
     },
     {
      "s": "consumables",
@@ -2854,10 +2854,10 @@
    "role": "dps",
    "fichier": "paladin_vindicte.siml",
    "essai": {
-    "dps": 968.9,
-    "hps": 26.7,
+    "dps": 973.3,
+    "hps": 27.2,
     "dtps": 7.7,
-    "threat": 794.5,
+    "threat": 798.0,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -3118,10 +3118,10 @@
    "role": "dps",
    "fichier": "paladin_vindicte_horion.siml",
    "essai": {
-    "dps": 940.2,
-    "hps": 24.4,
-    "dtps": 8.0,
-    "threat": 773.1,
+    "dps": 938.5,
+    "hps": 24.6,
+    "dtps": 8.1,
+    "threat": 771.5,
     "tmi": 0
    },
    "spec": "ClassPaladin",
@@ -3390,9 +3390,9 @@
    "fichier": "pretre_disc.siml",
    "essai": {
     "dps": 0,
-    "hps": 233.2,
+    "hps": 240.3,
     "dtps": 0,
-    "threat": 127.6,
+    "threat": 133.5,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -3413,10 +3413,10 @@
     },
     {
      "s": "consumables",
-     "n": "brilliant_mana_oil",
+     "n": "lesser_mana_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20748
+     "id": 20747
     },
     {
      "s": "consumables",
@@ -3526,9 +3526,9 @@
    "fichier": "pretre_sacre.siml",
    "essai": {
     "dps": 0,
-    "hps": 714.0,
-    "dtps": 8.9,
-    "threat": 370.0,
+    "hps": 706.2,
+    "dtps": 8.7,
+    "threat": 366.0,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -3549,10 +3549,10 @@
     },
     {
      "s": "consumables",
-     "n": "brilliant_mana_oil",
+     "n": "lesser_mana_oil",
      "k": "mh_imbue",
      "g": "item",
-     "id": 20748
+     "id": 20747
     },
     {
      "s": "consumables",
@@ -3662,9 +3662,9 @@
    "fichier": "druide_resto.siml",
    "essai": {
     "dps": 0,
-    "hps": 615.7,
+    "hps": 613.2,
     "dtps": 9.8,
-    "threat": 315.6,
+    "threat": 314.3,
     "tmi": 0
    },
    "spec": "ClassDruid",
@@ -3749,9 +3749,9 @@
    "fichier": "chaman_resto.siml",
    "essai": {
     "dps": 0,
-    "hps": 731.8,
-    "dtps": 8.9,
-    "threat": 327.8,
+    "hps": 731.1,
+    "dtps": 8.7,
+    "threat": 327.5,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -3879,8 +3879,8 @@
    "essai": {
     "dps": 0,
     "hps": 712.6,
-    "dtps": 8.6,
-    "threat": 319.6,
+    "dtps": 8.8,
+    "threat": 319.4,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4006,10 +4006,10 @@
    "role": "dps",
    "fichier": "pretre_ombre.siml",
    "essai": {
-    "dps": 906.0,
-    "hps": 103.2,
-    "dtps": 5.8,
-    "threat": 668.7,
+    "dps": 903.3,
+    "hps": 102.9,
+    "dtps": 5.7,
+    "threat": 666.8,
     "tmi": 0
    },
    "spec": "ClassPriest",
@@ -4174,10 +4174,10 @@
    "role": "dps",
    "fichier": "voleur.siml",
    "essai": {
-    "dps": 998.2,
+    "dps": 993.5,
     "hps": 0,
     "dtps": 0,
-    "threat": 708.7,
+    "threat": 705.4,
     "tmi": 0
    },
    "spec": "ClassRogue",
@@ -4361,10 +4361,10 @@
    "role": "dps",
    "fichier": "voleur_attaque.siml",
    "essai": {
-    "dps": 829.8,
+    "dps": 828.3,
     "hps": 0,
     "dtps": 0,
-    "threat": 589.2,
+    "threat": 588.1,
     "tmi": 0
    },
    "spec": "ClassRogue",
@@ -4548,10 +4548,10 @@
    "role": "dps",
    "fichier": "chaman_elem.siml",
    "essai": {
-    "dps": 876.7,
+    "dps": 881.6,
     "hps": 0,
-    "dtps": 4.6,
-    "threat": 808.0,
+    "dtps": 4.7,
+    "threat": 813.2,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4704,10 +4704,10 @@
    "role": "dps",
    "fichier": "chaman_amelio.siml",
    "essai": {
-    "dps": 1059.1,
+    "dps": 1054.8,
     "hps": 0,
-    "dtps": 8.3,
-    "threat": 772.1,
+    "dtps": 8.4,
+    "threat": 768.8,
     "tmi": 0
    },
    "spec": "ClassShaman",
@@ -4988,10 +4988,10 @@
    "role": "dps",
    "fichier": "demo_afflic.siml",
    "essai": {
-    "dps": 977.3,
-    "hps": 77.5,
-    "dtps": 10.0,
-    "threat": 813.0,
+    "dps": 976.8,
+    "hps": 77.6,
+    "dtps": 10.1,
+    "threat": 812.5,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5207,10 +5207,10 @@
    "role": "dps",
    "fichier": "demo_demono_feu.siml",
    "essai": {
-    "dps": 956.7,
+    "dps": 956.9,
     "hps": 0.5,
     "dtps": 9.1,
-    "threat": 763.2,
+    "threat": 763.3,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5426,10 +5426,10 @@
    "role": "dps",
    "fichier": "demo_demono_ombre.siml",
    "essai": {
-    "dps": 956.2,
+    "dps": 956.5,
     "hps": 0,
     "dtps": 11.5,
-    "threat": 802.1,
+    "threat": 802.3,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5645,10 +5645,10 @@
    "role": "dps",
    "fichier": "demo_destru.siml",
    "essai": {
-    "dps": 908.4,
+    "dps": 908.7,
     "hps": 0,
     "dtps": 10.7,
-    "threat": 734.9,
+    "threat": 735.2,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -5864,10 +5864,10 @@
    "role": "dps",
    "fichier": "demo_sm_ruine.siml",
    "essai": {
-    "dps": 822.0,
+    "dps": 821.2,
     "hps": 36.0,
     "dtps": 8.9,
-    "threat": 674.9,
+    "threat": 674.3,
     "tmi": 0
    },
    "spec": "ClassWarlock",
@@ -6083,10 +6083,10 @@
    "role": "dps",
    "fichier": "guerrier_armes.siml",
    "essai": {
-    "dps": 920.7,
+    "dps": 917.7,
     "hps": 0,
-    "dtps": 2.7,
-    "threat": 737.7,
+    "dtps": 2.8,
+    "threat": 735.2,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6256,10 +6256,10 @@
    "role": "dps",
    "fichier": "guerrier_fureur.siml",
    "essai": {
-    "dps": 971.5,
+    "dps": 980.1,
     "hps": 0,
     "dtps": 3.1,
-    "threat": 820.9,
+    "threat": 827.9,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6436,10 +6436,10 @@
    "role": "dps",
    "fichier": "guerrier_fureur_2m.siml",
    "essai": {
-    "dps": 965.9,
-    "hps": 12.1,
-    "dtps": 3.0,
-    "threat": 802.4,
+    "dps": 964.1,
+    "hps": 12.0,
+    "dtps": 3.1,
+    "threat": 800.3,
     "tmi": 0
    },
    "spec": "ClassWarrior",
@@ -6609,11 +6609,11 @@
    "role": "tank",
    "fichier": "guerrier_prot.siml",
    "essai": {
-    "dps": 557.8,
-    "hps": 1.2,
-    "dtps": 342.0,
-    "threat": 1826.0,
-    "tmi": 2.1
+    "dps": 561.4,
+    "hps": 1.0,
+    "dtps": 357.7,
+    "threat": 1835.8,
+    "tmi": 2.3
    },
    "spec": "ClassWarrior",
    "options": [
@@ -7193,9 +7193,9 @@
    "Dynamite Ev-Lan II",
    "Ez-Thro Dynamite II"
   ],
-  "item:20745": [
-   "Huile de mana mineure",
-   "Minor Mana Oil"
+  "item:20747": [
+   "Huile de mana inférieure",
+   "Lesser Mana Oil"
   ],
   "item:9206": [
    "Elixir des géants",
@@ -7236,10 +7236,6 @@
   "item:13935": [
    "Pain de saumon",
    "Baked Salmon"
-  ],
-  "item:20749": [
-   "Huile de sorcier brillante",
-   "Brilliant Wizard Oil"
   ],
   "item:21546": [
    "Elixir de maîtrise du feu supérieure",
@@ -7289,10 +7285,6 @@
    "Thé du soleil",
    "Sunny Tea"
   ],
-  "item:20748": [
-   "Huile de mana brillante",
-   "Brilliant Mana Oil"
-  ],
   "item:250351": [
    "Élixir du grizzly",
    "Elixir of the Grizzly"
@@ -7320,10 +7312,6 @@
   "item:249870": [
    "Thé des sages",
    "Sage's Tea"
-  ],
-  "item:20747": [
-   "Huile de mana inférieure",
-   "Lesser Mana Oil"
   ],
   "item:9264": [
    "Elixir de Puissance de l'ombre",

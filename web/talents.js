@@ -197,28 +197,28 @@ function cadreLegacy(contenu) {
     + `<b class="${reste ? "leg-reste" : "leg-ok"}">${places}</b> ${L(places > 1 ? "placés" : "placé", "spent")}`
     + `<span class="petit">${reste ? L(` · encore ${reste} à placer`, ` · ${reste} left to spend`) : L(" · tous tes points", " · all your points")}`
     + L(` (${LEG_PERSO} au plus par personnage)`, ` (max ${LEG_PERSO} per character)`) + `</span></span>`;
-  return `<div class="leg-fen"><div class="leg-tete"><div class="leg-titre"><span class="leg-blason"><b>${gagnes ?? "?"}</b></span><h2>Legacy</h2></div>`
+  return `<div class="leg-fen"><div class="leg-tete"><div class="leg-titre"><span class="leg-blason"><b>${gagnes ?? "?"}</b></span><h2>${L("Héritage", "Legacy")}</h2></div>`
     + `<nav class="leg-onglets">${onglet("recompenses", "◆", L("Récompenses", "Rewards"))}${onglet("defis", "★", L("Défis", "Challenges"))}${onglet("arbres", "⌥", L("Arbres", "Trees"))}</nav>`
-    + `<div class="leg-stats"><span class="leg-stat">${L("Points Legacy du compte", "Account Legacy Points")}`
+    + `<div class="leg-stats"><span class="leg-stat">${L("Points d'héritage du compte", "Account Legacy Points")}`
     + ` <b class="leg-or">${gagnes ?? "?"}</b> <span class="petit">${L("sur", "of")} ${LEG_TOTAL}</span></span>${perso}</div></div>`
     + `<div class="leg-zone">${contenu}</div></div>`;
 }
 function htmlRecompenses() {
   const defis = defisLegacy();
-  if (!defis) return `<div class="vide">${L("Défis Legacy pas encore relevés : choisis un personnage, puis /reload en jeu.", "Legacy challenges not read yet: pick a character, then /reload in game.")}</div>`;
+  if (!defis) return `<div class="vide">${L("Défis d'héritage pas encore relevés : choisis un personnage, puis /reload en jeu.", "Legacy challenges not read yet: pick a character, then /reload in game.")}</div>`;
   chargerDefsHf();
   const g = defis.filter((a) => a.f).length;
-  return `<div class="leg-recomp"><div class="leg-gros-blason"><b>${g}</b><span>${L("Points Legacy", "Legacy Points")}</span></div>`
+  return `<div class="leg-recomp"><div class="leg-gros-blason"><b>${g}</b><span>${L("Points d'héritage", "Legacy Points")}</span></div>`
     + `<div class="leg-piste"><i style="width:${Math.min(100, g / LEG_TOTAL * 100).toFixed(1)}%"></i>`
     + LEG_RECOMP.map(([p]) => `<span class="leg-jalon${g >= p ? " ok" : ""}" style="left:${(p / LEG_TOTAL * 100).toFixed(1)}%">${p}</span>`).join("") + `</div>`
     + `<div class="leg-cartes">${LEG_RECOMP.map(([p, n, t]) => `<div class="leg-carte${g >= p ? " ok" : ""}"><span class="leg-losange">${p}</span>`
       + `<a class="leg-rec-nom" href="${T.legFr?.recompenses?.[n] ? lienWowhead("item", T.legFr.recompenses[n].id) : "#"}" target="_blank" rel="noopener"><b>${esc((LANGUE === "fr" && T.legFr?.recompenses?.[n]?.fr) || n)}</b></a><span class="petit">${L(t[0], t[1])}</span>${g >= p ? `<span class="leg-coche">✔</span>` : `<span class="petit">${L(`encore ${p - g} point${p - g > 1 ? "s" : ""}`, `${p - g} more point${p - g > 1 ? "s" : ""}`)}</span>`}</div>`).join("")}</div>`
-    + `<div class="petit leg-note">${L("Récompenses du compte, à réclamer auprès d'Innkeeper Wiley à Ratchet. Un point par défi Legacy accompli, sur tout le compte ; chaque personnage en place 16 dans ses propres arbres.",
+    + `<div class="petit leg-note">${L("Récompenses du compte, à réclamer auprès de Wiley l'aubergiste à Ratchet. Un point par défi d'héritage accompli, sur tout le compte ; chaque personnage en place 16 dans ses propres arbres.",
       "Account rewards, claimed from Innkeeper Wiley in Ratchet. One point per Legacy challenge completed, account-wide; each character spends 16 in its own trees.")}</div></div>`;
 }
 function htmlDefis() {
   const defis = defisLegacy();
-  if (!defis) return `<div class="vide">${L("Défis Legacy pas encore relevés : choisis un personnage, puis /reload en jeu.", "Legacy challenges not read yet: pick a character, then /reload in game.")}</div>`;
+  if (!defis) return `<div class="vide">${L("Défis d'héritage pas encore relevés : choisis un personnage, puis /reload en jeu.", "Legacy challenges not read yet: pick a character, then /reload in game.")}</div>`;
   chargerDefsHf();
   const compte = (cats) => { const l = defis.filter((a) => cats.includes(a.cat)); return `<span class="leg-n">${l.filter((a) => a.f).length}/${l.length}</span>`; };
   const gauche = `<div class="leg-gauche"><input type="search" id="legRecherche" placeholder="${L("Rechercher", "Search")}">`
@@ -237,13 +237,41 @@ function htmlDefis() {
     const desc = descDefi(a);
     const crit = a.c?.length > 1 ? a.c : [];
     const nOk = crit.filter((x) => x[1]).length;
-    const manque = crit.filter((x) => !x[1]).map((x) => x[0]);
+    // critères (boss, zones) : nom français du PNJ ou du lieu quand Farsight l'a
+    const nomCrit = (n) => legCritFr(n);
+    const manque = crit.filter((x) => !x[1]).map((x) => nomCrit(x[0]));
     return `<div class="leg-defi${a.f ? " fait" : ""}" data-txt="${esc((nomDefi(a) + " " + a.n + " " + desc).toLowerCase())}">${icDefi(a)}`
       + `<div class="leg-defi-t"><b>${esc(nomDefi(a))}</b><span class="petit">${esc(desc)}</span>`
       + (crit.length ? `<span class="petit leg-crit"${manque.length ? ` title="${esc(L("Reste : ", "Left: ") + manque.join(", "))}"` : ""}>${nOk} / ${crit.length}${!a.f && manque.length ? ` · ${L("reste", "left")} ${esc(manque.slice(0, 4).join(", "))}${manque.length > 4 ? " …" : ""}` : ""}</span>` : "")
       + `</div><span class="leg-pt">1</span></div>`;
   };
   return `<div class="leg-defis">${gauche}<div class="leg-liste">${liste.map(carte).join("") || `<div class="vide">${L("Aucun défi.", "No challenge.")}</div>`}</div></div>`;
+}
+// critères des défis en français : textes du client (legacy_fr.json), ailes des donjons et métiers de l'addon
+// NaowhForever (frFR), boss et lieux de Farsight ; un nom que rien ne traduit reste tel quel
+const LEG_CRIT_FR = {
+  "Stratholme: Live": "Stratholme : Vivants", "Stratholme: Dead": "Stratholme : Morts-vivants",
+  "Dire Maul: East": "Hache-Tripes : Est", "Dire Maul: North": "Hache-Tripes : Nord", "Dire Maul: West": "Hache-Tripes : Ouest",
+  "Scarlet Monastery: Graveyard": "Monastère Écarlate : Cimetière", "Scarlet Monastery: Library": "Monastère Écarlate : Bibliothèque",
+  "Scarlet Monastery: Armory": "Monastère Écarlate : Armurerie", "Scarlet Monastery: Cathedral": "Monastère Écarlate : Cathédrale",
+  "Explorer": "Exploration d'Azeroth",
+};
+const LEG_METIERS_FR = { Alchemy: "alchimie", Blacksmithing: "forge", Enchanting: "enchantement", Engineering: "ingénierie",
+  Leatherworking: "travail du cuir", Tailoring: "couture" };
+const LEG_REP_FR = { "the Frostwolf Clan": "du clan Loup-de-givre", "The Defilers": "des Profanateurs",
+  "the Warsong Outriders": "des voltigeurs Chanteguerre", "the Darkspear Raiders": "des chevaucheurs sombrelances" };
+function legCritFr(n) {
+  if (LANGUE !== "fr") return n;
+  if (LEG_CRIT_FR[n]) return LEG_CRIT_FR[n];
+  if (/ or /.test(n)) return n.split(/ or /).map(legCritFr).join(" ou ");
+  let m = n.match(/^(\d+) (\w+) Skill$/);
+  if (m && LEG_METIERS_FR[m[2]]) return `${m[1]} points en ${LEG_METIERS_FR[m[2]]}`;
+  m = n.match(/^Reach exalted reputation with (.+)$/);
+  if (m) return LEG_REP_FR[m[1]] ? `Être exalté auprès ${LEG_REP_FR[m[1]]}` : n;
+  m = n.match(/^Complete Field of Honor: Week (\d+)$/);
+  if (m) return `Champ d'honneur : semaine ${m[1]}`;
+  const p = pnjFr(n);
+  return p !== n ? p : lieu(n);
 }
 function brancherLegacy() {
   const el = $("vueTalents");
@@ -373,13 +401,13 @@ function dessinerArbres(arbres, clePlan, maxi, corpsSeul) {
       + prochains.slice(0, 20).map((e, i) => {
         const nd = infoNoeud(arbres, e.nid).nd;
         const quand = i < libres ? `<span class="tag journal">${L("maintenant", "now")}</span>`
-          : legacy ? `<span class="petit">${L("point Legacy suivant", "next Legacy point")}</span>` : `<span class="petit">${niveau() ? `${L("niveau", "level")} ${niveau() + (i - libres) + 1}` : ""}</span>`;
+          : legacy ? `<span class="petit">${L("point d'héritage suivant", "next Legacy point")}</span>` : `<span class="petit">${niveau() ? `${L("niveau", "level")} ${niveau() + (i - libres) + 1}` : ""}</span>`;
         return `<div class="etape${i < libres ? " courante" : ""}"><span class="num">${e.num}.</span><img class="leg" src="talents/icones/${nd.entrees[0]?.ic}.png">`
           + `<span><b>${esc(nomNoeud(nd))}</b> ${e.r}/${maxNoeud(nd)} ${quand}${e.why ? `<br><span class="petit">${esc(e.why)}</span>` : ""}</span></div>`;
       }).join("") + `</div>` : `<div class="vide">${L("Plan terminé.", "Plan complete.")}</div>`;
   }
 
-  const corps = `<div class="tal-haut"><div class="arbres">${html.join("")}</div>${panneauMesBuilds(arbres, clePlan, maxi, plan)}</div>`
+  const corps = `<div class="tal-haut"><div class="arbres">${html.join("")}</div><div class="tal-droite">${htmlMajBuilds()}${panneauMesBuilds(arbres, clePlan, maxi, plan)}</div></div>`
     + `<div class="carteau talents-bas">${bas}</div>`;
   if (corpsSeul && $("talCorps")) {
     // pendant qu'on glisse le curseur : seuls l'arbre et la liste changent, le curseur reste le même élément
@@ -414,6 +442,8 @@ function dessinerArbres(arbres, clePlan, maxi, corpsSeul) {
   const selSource = $("talSource");
   if (selSource && !corpsSeul) selSource.onchange = () => { localStorage.setItem("fr_source_" + clePlan, selSource.value); dessinerVue(true); };
   brancherMesBuilds(arbres, clePlan, maxi, plan, changerPlan);
+  brancherMajBuilds();
+  if (!VB) vbLire().then(() => { vbRedessiner(); if (VB?.en_cours) vbSuivre(); });
   $("vueTalents").querySelectorAll(".liste-plan .etape").forEach((el) => el.onclick = () => {
     jusqua[clePlan] = +el.dataset.pas; dessinerVue(true, "liste");   // clic sur une ligne : l'arbre tel qu'à ce point
   });
@@ -555,7 +585,9 @@ function listePresets(arbres, clePlan, maxi, plan) {
         const pareil = actif && p.length === plan.length && p.every((x, i) => x === plan[i]);
         const d = date(pr.date);
         html += `<button class="preset${actif ? " actif" : ""}" data-pr="${esc(pr.id)}"><b>${esc(L(pr.n, pr.n_en || pr.n))}</b>`
-          + `<small>${[pr.repartition && esc(pr.repartition), d, pr.ordre && L("ordre par niveau", "level order"), actif && !pareil && L("modifié", "edited")].filter(Boolean).join(" · ")}</small></button>`;
+          + `<small>${[pr.repartition && esc(pr.repartition), d, pr.ordre && L("ordre par niveau", "level order"), actif && !pareil && L("modifié", "edited")].filter(Boolean).join(" · ")}</small>`
+          + (pr.maj_auto ? `<small class="mb-ok">${L("Mis à jour automatiquement le", "Updated automatically on")} ${date(pr.maj_auto)}</small>`
+            : vbPage(pr.page || pr.url)?.change && !vbPage(pr.page || pr.url)?.auto ? `<small class="mb-mal">${L("La page source a changé", "The source page changed")}</small>` : "") + `</button>`;
       }
     }
     const pr = ici.find((x) => x.id === choisi);
@@ -592,7 +624,7 @@ function panneauMesBuilds(arbres, clePlan, maxi, plan) {
     + (vide ? `<div class="petit">${aide}</div>` : "");
   for (const g of groupes) {
     const l = m[g] || [];
-    if (groupes.length > 1) h += `<div class="sous-titre">${esc(g === "Legacy" ? "Legacy" : nomSpec(g))} <span class="petit">${l.length}/${MAX_MES}</span></div>`;
+    if (groupes.length > 1) h += `<div class="sous-titre">${esc(g === "Legacy" ? L("Héritage", "Legacy") : nomSpec(g))} <span class="petit">${l.length}/${MAX_MES}</span></div>`;
     l.forEach((b, i) => {
       const pareil = b.plan.length === plan.length && b.plan.every((x, j) => x === plan[j]);
       h += `<div class="mon-build${ouvert === b.id && pareil ? " actif" : ""}" data-g="${esc(g)}" data-i="${i}">`
@@ -620,7 +652,7 @@ function brancherMesBuilds(arbres, clePlan, maxi, plan, changerPlan) {
     const l = (m[g] ||= []);
     if (l.length >= MAX_MES) return msg(L(`Déjà ${MAX_MES} : supprimes-en un`, `Already ${MAX_MES}: delete one`));
     const id = "mb" + Date.now();
-    l.push({ id, nom: `${g === "Legacy" ? "Legacy" : nomSpec(g)} ${l.length + 1}`, plan: [...plan] });
+    l.push({ id, nom: `${g === "Legacy" ? L("Héritage", "Legacy") : nomSpec(g)} ${l.length + 1}`, plan: [...plan] });
     garderMes(clePlan, m);
     localStorage.setItem("fr_monbuild_" + clePlan, id);
     dessinerVue(true);
@@ -666,4 +698,102 @@ function brancherMesBuilds(arbres, clePlan, maxi, plan, changerPlan) {
       dessinerVue(true);
     };
   });
+}
+
+// ------------------------------------------------------------------ vérification des sources des builds
+// Bouton au-dessus de « Mes builds » : le serveur (builds_verif.py) lit chaque page d'où viennent les presets et dit
+// si elle a changé depuis le relevé (date annoncée par la page, ou liens de calculateur de talents différents).
+// Pendant la vérification : barre de chargement, pages lues / total et temps écoulé. Ensuite : date de la
+// vérification, pages modifiées (avec leurs builds), pages que le site a refusé de montrer.
+let VB = null;                     // dernier état reçu de /api/builds/etat
+let vbSuivi = 0;                   // minuterie de l'avancement
+const vbDate = (iso, heure) => {
+  if (!iso) return "";
+  const d = new Date(iso.length <= 10 ? iso + "T12:00:00" : iso);
+  return d.toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" })
+    + (heure ? " " + L("à", "at") + " " + d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" }) : "");
+};
+async function vbLire() {
+  try { VB = await fetch("/api/builds/etat", { cache: "no-store" }).then((r) => r.json()); } catch { VB = VB || { erreur: true }; }
+  return VB;
+}
+// page modifiée d'un preset (pour l'avertissement dans la liste des presets)
+const vbPage = (url) => VB?.dernier?.pages?.[url];
+function htmlMajBuilds() {
+  const e = VB;
+  let h = `<div class="maj-builds" id="majBuilds">`;
+  if (e?.en_cours) {
+    const pc = e.total ? Math.round((e.fait / e.total) * 100) : 0;
+    const s = Math.max(0, Math.round(Date.now() / 1000 - e.debut));
+    h += `<button class="mb-verif" disabled><span class="mb-tourne"></span>${L("Vérification en cours…", "Checking…")}</button>`
+      + `<div class="mb-barre"><i style="width:${pc}%"></i></div>`
+      + `<div class="petit">${L(`${e.fait} pages sur ${e.total} · ${s} s`, `${e.fait} of ${e.total} pages · ${s} s`)}</div>`;
+    return h + `</div>`;
+  }
+  h += `<button class="mb-verif">${L("Vérifier s'il y a des mises à jour des builds", "Check for build updates")}</button>`;
+  if (e?.releve) h += `<div class="petit">${L("Builds relevés le", "Builds collected on")} ${vbDate(e.releve)}</div>`;
+  if (e?.maj_auto) h += `<div class="petit">${L("Dernière mise à jour automatique le", "Last automatic update on")} ${vbDate(e.maj_auto)}</div>`;
+  const d = e?.dernier;
+  if (e?.erreur) h += `<div class="petit mb-mal">${L("Farsight ne répond pas : relance-le.", "Farsight is not answering: restart it.")}</div>`;
+  else if (!d?.pages) h += `<div class="petit">${L("Jamais vérifié.", "Never checked.")}</div>`;
+  else {
+    const l = Object.entries(d.pages).filter(([u]) => u !== "_erreur");
+    // nom d'un preset d'après sa classe et son id
+    const nomPr = (cle, id) => { const pr = (T.builds?.[cle] || []).find((x) => x.id === id); return pr ? L(pr.n, pr.n_en || pr.n) : id; };
+    const auto = l.filter(([, p]) => p.auto && p.statut === "ok" && ((p.maj || []).length || (p.nouveaux || []).length));
+    const retires = l.filter(([, p]) => (p.retires || []).length);
+    const main = l.filter(([, p]) => !p.auto && p.statut === "ok" && p.change);
+    const pasLues = l.filter(([, p]) => p.statut !== "ok");
+    h += `<div class="petit">${L("Vérifié le", "Checked on")} ${vbDate(d.verifie, true)} · ${l.length} ${L("pages", "pages")}</div>`;
+    if (d.pages._erreur) h += `<div class="petit mb-mal">${esc(d.pages._erreur.erreur || "")}</div>`;
+    const lien = (u, p) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.source)}</a>`;
+    if (auto.length) {
+      const n = d.maj_auto || auto.reduce((t, [, p]) => t + (p.maj || []).length + (p.nouveaux || []).length, 0);
+      h += `<div class="mb-ok">${L(`${n} build${n > 1 ? "s mis" : " mis"} à jour automatiquement :`, `${n} build${n > 1 ? "s" : ""} updated automatically:`)}</div><ul class="mb-liste">`
+        + auto.map(([u, p]) => {
+          const cle = (id) => (p.ids.find((x) => x[1] === id) || [Object.keys(T.builds || {}).find((c) => (T.builds[c] || []).some((x) => x.id === id))])[0];
+          const noms = [...(p.maj || []).map((id) => nomPr(cle(id), id)), ...(p.nouveaux || []).map((id) => `${nomPr(cle(id), id)} (${L("nouveau", "new")})`)];
+          return `<li>${lien(u, p)} · ${esc(noms.join(", "))}</li>`;
+        }).join("") + `</ul>`;
+    }
+    if (retires.length) h += `<div class="petit mb-mal">${L("Plus sur la page, gardés quand même :", "No longer on the page, kept anyway:")} ${esc(retires.flatMap(([, p]) => p.retires).join(", "))}</div>`;
+    if (main.length) {
+      h += `<div class="mb-mal">${L(`${main.length} page${main.length > 1 ? "s ont" : " a"} changé sur un site que Farsight ne sait pas lire seul : à mettre à jour avec Claude.`,
+        `${main.length} page${main.length > 1 ? "s have" : " has"} changed on a site Farsight can't read by itself: update with Claude.`)}</div><ul class="mb-liste">`
+        + main.map(([u, p]) => `<li>${lien(u, p)} · ${esc([...new Set(p.builds)].slice(0, 3).join(", "))}${p.builds.length > 3 ? "…" : ""}`
+          + `<br><span class="petit">${p.modifie && p.raisons?.includes("date") ? L(`page modifiée le ${vbDate(p.modifie)}`, `page edited on ${vbDate(p.modifie)}`) : L("les liens de talents de la page ont changé", "the page's talent links changed")}</span></li>`).join("") + `</ul>`;
+    }
+    if (!auto.length && !main.length) h += `<div class="mb-ok">${L("Aucun changement : les builds sont à jour.", "No change: the builds are up to date.")}</div>`;
+    if (pasLues.length) h += `<div class="petit">${L(`${pasLues.length} page${pasLues.length > 1 ? "s n'ont" : " n'a"} pas pu être lue${pasLues.length > 1 ? "s" : ""} (${[...new Set(pasLues.map(([, p]) => p.source))].join(", ")}).`,
+      `${pasLues.length} page${pasLues.length > 1 ? "s" : ""} could not be read (${[...new Set(pasLues.map(([, p]) => p.source))].join(", ")}).`)}</div>`;
+  }
+  return h + `</div>`;
+}
+function vbRedessiner() {
+  const b = $("majBuilds");
+  if (!b) return;
+  b.outerHTML = htmlMajBuilds();
+  brancherMajBuilds();
+}
+function brancherMajBuilds() {
+  const b = $("majBuilds")?.querySelector(".mb-verif:not([disabled])");
+  if (b) b.onclick = async () => {
+    await fetch("/api/builds/verifier", { method: "POST", body: "{}" }).catch(() => {});
+    VB = { ...(VB || {}), en_cours: true, fait: 0, total: VB?.total || 0, debut: Date.now() / 1000 };
+    vbRedessiner();
+    vbSuivre();
+  };
+}
+function vbSuivre() {
+  clearTimeout(vbSuivi);
+  vbSuivi = setTimeout(async () => {
+    const avant = VB?.en_cours;
+    await vbLire();
+    if (VB?.en_cours) { vbRedessiner(); vbSuivre(); }
+    else if (avant) {
+      // fini : les builds mis à jour sont relus, et la liste des presets redessinée
+      T.builds = await fetch("data/presets_builds.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => T.builds);
+      dessinerVue(true);
+    }
+  }, 700);
 }

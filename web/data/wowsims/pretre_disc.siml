@@ -37,7 +37,7 @@ gear:
 consumables:
   food sunny_tea
   conjured demonic_rune
-  mh_imbue brilliant_mana_oil
+  mh_imbue lesser_mana_oil
   elixir elixir_of_the_grizzly,
       elixir_of_cunning,
       elixir_of_the_owl,

@@ -247,8 +247,9 @@ function wsCandidats(c, r, cls, tous) {
   const parSlot = {};
   for (const [ids, o] of Object.entries(WS.obj.objets)) {
     if (!tous && !wsPeutPorter(o, cls)) continue;
+    if (o.pvp && !r.src.jcj && !tous) continue;   // objet JcJ (rang, champ de bataille) : seulement avec l'option JcJ
     const srcs = (o.src || []).filter((x) => x.t === "raid" ? scRaidOk(r, x.i)
-      : x.t === "quete" ? !faites.has(x.q) && !(x.cl && !(x.cl & bit)) && cote(x) && (x.raid ? scRaidOk(r, x.raid) : r.src.quete)
+      : x.t === "quete" ? !faites.has(x.q) && !(x.cl && !(x.cl & bit)) && cote(x) && !(x.pvp && !r.src.jcj) && (x.raid ? scRaidOk(r, x.raid) : r.src.quete)
         : x.t === "donjon" ? r.src.donjon && scDonjonOk(r, x.i)
           : x.t === "monde" ? !!r.src.monde
             // fabriqué avec des matériaux de raid (Malleable Essence of Nature...) : seulement avec l'option
@@ -659,6 +660,42 @@ async function wsCalculer(c, r, progres = () => {}) {
   await wsCourir(ctx, [{ ens: bestEns }], L("Meilleur ensemble", "Best set"), progres);
   const sB = noteEns(bestEns);
   if (sB == null || sB < S0) bestEns = { ...depart }; else bestS = sB;
+
+  // 5b. bonus d'ensemble (set) : une pièce seule n'en montre aucun, il faut porter 2, 3, 5 pièces ensemble. Chaque
+  // ensemble dont au moins 2 emplacements ont une pièce candidate est simulé en entier (la meilleure pièce estimée
+  // par emplacement), puis en retirant à chaque fois la pièce qui apporte le moins, jusqu'à 2 pièces
+  const parSet = {};
+  for (const [sl, l] of Object.entries(parSlot)) for (const cd of l) {
+    const nom = wsInfo(cd.id)?.set;
+    if (nom) ((parSet[nom] ??= {})[sl] ??= []).push(cd.id);
+  }
+  const essaisSet = [];
+  for (const [nom, slots] of Object.entries(parSet)) {
+    if (Object.keys(slots).length < 2) continue;
+    const epB = epEns(bestEns);
+    // meilleure pièce de l'ensemble pour chaque emplacement, la plus utile d'abord
+    let pieces = Object.entries(slots).map(([sl, ids]) => {
+      const l = ids.map((id) => { const n = poser(bestEns, +sl, id); return n ? { sl: +sl, id, v: epEns(n) - epB } : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
+      return l[0];
+    }).filter(Boolean).sort((a, b) => b.v - a.v);
+    // deux pièces du même ensemble sur les deux anneaux ou les deux bijoux : une seule fois la même pièce
+    pieces = pieces.filter((p, i) => !pieces.slice(0, i).some((q) => WS_AUTRE[p.sl] === q.sl && wsMemePiece(q.id, p.id)));
+    for (let k = pieces.length; k >= 2; k--) {
+      let ens = { ...bestEns }, ok = 0;
+      for (const p of pieces.slice(0, k)) {
+        if (ens[p.sl]?.id === p.id) { ok++; continue; }
+        const n = poser(ens, p.sl, p.id);
+        if (n) { ens = n; ok++; }
+      }
+      if (ok >= 2 && JSON.stringify(ens) !== JSON.stringify(bestEns)) essaisSet.push({ ens, nom, nb: k });   // pas « k » : c'est la clé du cache de wsCourir
+    }
+  }
+  if (essaisSet.length) {
+    await wsCourir(ctx, essaisSet, L("Bonus d'ensemble", "Set bonuses"), progres);
+    const top = essaisSet.map((t) => ({ t, s: note(res(t)) })).filter((y) => y.s != null && y.s > bestS + 1e-9).sort((a, b) => b.s - a.s)[0];
+    if (top) { bestEns = top.t.ens; bestS = top.s; }
+  }
+
   for (let tour = 0; tour < 4; tour++) {
     const essais = [];
     const epB = epEns(bestEns);

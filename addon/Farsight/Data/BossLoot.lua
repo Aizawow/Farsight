@@ -1,5 +1,5 @@
 -- Farsight : boss de donjon qui lâchent un objet de quête (alerte « n'oublie pas de ramasser »).
--- GÉNÉRÉ par ForeverRoute_Compagnon\base\construire_addon.py d'après donjons.json et ForeverDB 2026-11-26 : ne pas éditer à la main.
+-- GÉNÉRÉ par Farsight\base\construire_addon.py d'après donjons.json et ForeverDB 2026-11-26 : ne pas éditer à la main.
 -- [npcID] = { en = nom, fr = nom, { questID, itemID, objet anglais, objet français }, ... }
 local _, ns = ...
 

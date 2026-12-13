@@ -325,6 +325,7 @@ function traduireLieux() {
 }
 // noms des PNJ, objets du monde et boss en français quand ils en ont un (data/base/pnj_fr.json, base\noms_pnj_fr.py)
 let PNJ_FR = {};
+let EN_FR_ATT = {};   // noms anglais restés dans les textes de l'onglet Attune -> français (data/base/en_fr_attune.json)
 function traduirePnj() {
   const poser = (x, cle) => { if (!x) return; x.nEn ??= x.n; x.n = (LANGUE === "fr" && PNJ_FR[cle]) || x.nEn; };
   for (const [cle, g] of Object.entries(D.donneurs)) poser(g, cle);
@@ -1054,6 +1055,7 @@ async function charger() {
   D.services = await fetch("data/base/services.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
   if (typeof chargerRares === "function") await chargerRares();
   PNJ_FR = await fetch("data/base/pnj_fr.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
+  EN_FR_ATT = await fetch("data/base/en_fr_attune.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
   traduirePnj();
   dessinerServices();
   etapeChargement(0.88, "Personnages", "Characters");

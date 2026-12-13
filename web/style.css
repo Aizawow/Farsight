@@ -1412,3 +1412,63 @@ html[data-theme="parchemin"] { --tex: url("icones/theme/tex_parchemin.jpg"); --t
 .at-leg-c { display: inline-block; width: 14px; height: 12px; border-radius: 3px; border: 2px solid; }
 .at-leg-c.fait { border-color: var(--q-vert); } .at-leg-c.ici { border-color: #ffb21e; }
 .at-info { margin: 2px 0; color: var(--gris, #b8b8b8); font-style: italic; }
+
+/* ---- guide de donjon en trois parties : quêtes directes, suites avant le donjon, quêtes prises dedans */
+.at-secs { width: max-content; min-width: 100%; transform-origin: 0 0; display: flex; flex-direction: column; gap: 30px; }
+.at-secs .at-arbre-in { margin: 0; transform: none; }
+.at-sec-t { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 700; color: var(--or); }
+.at-sec-t::after { content: ""; flex: 1; border-top: 2px solid var(--or); opacity: .55; }
+.at-sec-s { margin: 2px 0 14px; font-size: 13px; color: var(--gris); }
+.at-sec-dedans .at-sec-t { color: #c89cff; }
+.at-sec-dedans .at-sec-t::after { border-color: #c89cff; }
+.at-sec-suite .at-sec-t { color: var(--bleu); }
+.at-sec-suite .at-sec-t::after { border-color: var(--bleu); }
+.at-blocs { display: flex; align-items: flex-start; gap: 34px; }
+.at-bloc.hors { padding-left: 28px; border-left: 2px dashed var(--bord); }
+.at-bloc-t { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--texte); }
+/* l'en-tête d'une colonne passe à la ligne à la largeur de ses cartes, sans l'élargir */
+.at-bloc-t { width: 0; min-width: 100%; font-weight: 600; line-height: 1.35; }
+.at-bloc-t .at-qn { color: var(--texte); font-weight: 700; }
+/* colonne de droite des talents : vérification des sources au-dessus de « Mes builds » */
+.tal-droite { flex: none; width: 210px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.tal-droite .mes-builds { width: auto; flex: 1 1 0; min-height: 120px; }
+.leg-fen .tal-droite { width: 240px; }
+.maj-builds { background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.maj-builds .mb-verif { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-weight: 600; }
+.maj-builds .mb-verif[disabled] { cursor: default; opacity: .85; }
+.mb-tourne { width: 12px; height: 12px; border: 2px solid var(--bord); border-top-color: #E2C27A; border-radius: 50%; animation: mbTourne .8s linear infinite; flex: none; }
+@keyframes mbTourne { to { transform: rotate(360deg); } }
+.mb-barre { height: 6px; background: var(--fond, #111); border: 1px solid var(--bord); border-radius: 4px; overflow: hidden; }
+.mb-barre i { display: block; height: 100%; background: #E2C27A; transition: width .5s; }
+.mb-ok { color: #7fd17f; font-size: 12.5px; }
+.mb-mal { color: #f0a35e; font-size: 12.5px; }
+.mb-liste { margin: 0; padding-left: 16px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow: auto; }
+.mb-liste a { color: #E2C27A; }
+/* Attune : suite de quêtes indispensable pour la clé du donjon (Cité de Dalaran) */
+.at-sec-t.at-sec-cle span { color: #ff6b5e; }
+.at-sec-s.at-sec-cle { color: #ff8a7e; font-weight: 600; }
+
+/* Attune : entrée finie, nom en vert comme le compteur des donjons */
+.at-l.fini .at-n { color: var(--q-vert); }
+
+/* Simulation Craft : barre de progression sous le bouton (le voile sur le bouton ne se voyait pas selon le thème) */
+.sc-prog { position: relative; height: 18px; margin-top: 6px; border: 1px solid #A8844A; border-radius: 4px; background: rgba(0,0,0,.55); overflow: hidden; }
+.sc-prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(180deg, #e2c27a, #a8844a); transition: width .2s; }
+.sc-prog span { position: relative; display: block; text-align: center; line-height: 16px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+html[data-pack][data-theme] .sc-prog { border-color: var(--fs-accent); }
+html[data-pack][data-theme] .sc-prog i { background: linear-gradient(180deg, var(--fs-accent-clair), var(--fs-accent)); }
+
+/* Simulation Craft : à quoi sert la quête source (JcJ, set, classe...) */
+.sc-but { color: #c9b98f; font-style: italic; }
+
+/* Simulation Craft : colonne Wowhead en dernier, clic sur une ligne = équiper (équipement d'essai) */
+.sc-table th.sc-wh { width: 7em; cursor: default; }
+.sc-table td.sc-wh { white-space: nowrap; }
+.sc-wh-lien { color: #8fb3d9; text-decoration: none; font-size: .9em; }
+.sc-wh-lien:hover { color: #cfe3f7; text-decoration: underline; }
+.sc-table tr.sc-equiper { cursor: pointer; }
+.sc-essai { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 8px; padding: 6px 10px; border: 1px solid var(--fs-accent, #A8844A); border-radius: 4px; background: rgba(168,132,74,.10); color: #e8dcc0; }
+.sc-essai-raz { cursor: pointer; padding: 3px 10px; border: 1px solid var(--fs-accent, #A8844A); border-radius: 3px; background: transparent; color: var(--fs-accent-clair, #E2C27A); font: inherit; }
+.sc-essai-raz:hover { background: rgba(168,132,74,.2); }
+.sc-ens-btns { display: flex; gap: 10px; margin: 2px 0 8px; }
+.sc-essai-raz:disabled { opacity: .4; cursor: default; }

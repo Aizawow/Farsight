@@ -1,5 +1,5 @@
 -- Farsight : quêtes à faire dans chaque donjon (annonce dans la discussion quand on en prend une).
--- GÉNÉRÉ par ForeverRoute_Compagnon\base\construire_quetes_donjon_addon.py d'après l'onglet Accès : ne pas éditer à la main.
+-- GÉNÉRÉ par Farsight\base\construire_quetes_donjon_addon.py d'après l'onglet Accès : ne pas éditer à la main.
 -- [donjon] = { en = nom, fr = nom, { quête, camp (1 Alliance, 2 Horde, 3 les deux), races, classes }, ... }
 local _, ns = ...
 
